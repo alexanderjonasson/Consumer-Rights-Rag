@@ -42,3 +42,7 @@ select = ["E", "F", "I", "B", "UP"]
 
 [tool.mypy]
 strict = true
+
+[tool.pytest.ini_options]
+# Lets tests import the eval package from the project root
+pythonpath = ["."]

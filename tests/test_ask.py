@@ -143,6 +143,7 @@ def generator_with(parse: Any) -> ClaudeGenerator:
     return ClaudeGenerator(cast(anthropic.Anthropic, fake_client), "test-model")
 
 
+USAGE = SimpleNamespace(input_tokens=100, output_tokens=20)
 PASSAGE = RetrievedChunk(
     chunk_id=7, document="lag.txt", page=2, text="Ångerrätt 14 dagar", score=0.9
 )
@@ -154,11 +155,13 @@ def test_claude_generator_returns_parsed_answer() -> None:
 
     def parse(**kwargs: Any) -> SimpleNamespace:
         sent.update(kwargs)
-        return SimpleNamespace(parsed_output=answer, stop_reason="end_turn")
+        return SimpleNamespace(parsed_output=answer, stop_reason="end_turn", usage=USAGE)
 
-    assert generator_with(parse).generate("Hur länge?", [PASSAGE]) == answer
+    generator = generator_with(parse)
+    assert generator.generate("Hur länge?", [PASSAGE]) == answer
     assert sent["model"] == "test-model"
     assert sent["output_format"] is GeneratedAnswer
+    assert generator.input_tokens == 100
 
 
 def test_claude_generator_maps_timeout() -> None:
@@ -180,7 +183,7 @@ def test_claude_generator_maps_connection_error() -> None:
 
 def test_claude_generator_raises_when_nothing_parsed() -> None:
     def parse(**_: Any) -> SimpleNamespace:
-        return SimpleNamespace(parsed_output=None, stop_reason="refusal")
+        return SimpleNamespace(parsed_output=None, stop_reason="refusal", usage=USAGE)
 
     with pytest.raises(GenerationError, match="refusal"):
         generator_with(parse).generate("Hur länge?", [PASSAGE])

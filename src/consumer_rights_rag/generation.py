@@ -50,13 +50,16 @@ def build_user_message(question: str, passages: list[RetrievedChunk]) -> str:
 class ClaudeGenerator:
     def __init__(self, client: anthropic.Anthropic, model: str) -> None:
         self._client = client
-        self._model = model
+        self.model = model
+        # Running totals, so the evaluation can report what a run actually cost
+        self.input_tokens = 0
+        self.output_tokens = 0
 
     def generate(self, question: str, passages: list[RetrievedChunk]) -> GeneratedAnswer:
         try:
             # parse() asks the API for JSON matching GeneratedAnswer and validates it
             response = self._client.messages.parse(
-                model=self._model,
+                model=self.model,
                 max_tokens=4000,
                 system=SYSTEM_PROMPT,
                 messages=[{"role": "user", "content": build_user_message(question, passages)}],
@@ -69,6 +72,8 @@ class ClaudeGenerator:
         except anthropic.APIError as error:
             raise GenerationError(f"Language model request failed: {error}") from error
 
+        self.input_tokens += response.usage.input_tokens
+        self.output_tokens += response.usage.output_tokens
         if response.parsed_output is None:  # refusal or hit max_tokens
             raise GenerationError(f"No answer from the model (stop_reason={response.stop_reason})")
         return response.parsed_output

@@ -1,0 +1,31 @@
+{"id": "kkl-01", "question": "Hur länge har säljaren ansvar för fel på en vara jag har köpt?", "document": "sfs-2022-260.txt", "evidence": ["som visar sig inom tre år från denna tidpunkt"]}
+{"id": "kkl-02", "question": "Om ett fel visar sig efter ett år, måste jag själv bevisa att felet fanns redan när jag fick varan?", "document": "sfs-2022-260.txt", "evidence": ["Ett fel som visar sig inom två år efter det att varan avlämnades"]}
+{"id": "kkl-03", "question": "Hur snabbt måste jag klaga till butiken när jag märker ett fel på varan?", "document": "sfs-2022-260.txt", "evidence": ["En reklamation som görs inom två månader efter det att konsumenten märkt felet"]}
+{"id": "kkl-04", "question": "När måste butiken leverera min vara om vi inte har bestämt något datum?", "document": "sfs-2022-260.txt", "evidence": ["ska avlämnandet ske utan onödigt dröjsmål och senast 30 dagar"]}
+{"id": "kkl-05", "question": "Vem står risken om varan går sönder innan jag har fått den?", "document": "sfs-2022-260.txt", "evidence": ["Risken för varan går över på konsumenten när varan avlämnas."]}
+{"id": "kkl-06", "question": "Vad kan jag kräva av säljaren om varan är trasig?", "document": "sfs-2022-260.txt", "evidence": ["avhjälpande, omleverans, prisavdrag eller ersättning för att avhjälpa felet"]}
+{"id": "kkl-07", "question": "Får jag häva köpet om leveransen är försenad?", "document": "sfs-2022-260.txt", "evidence": ["Konsumenten får häva köpet om näringsidkarens dröjsmål är av väsentlig betydelse"]}
+{"id": "kkl-08", "question": "Får jag vänta med att betala när varan är felaktig?", "document": "sfs-2022-260.txt", "evidence": ["Konsumenten får hålla inne så mycket av betalningen som behövs"]}
+{"id": "kkl-09", "question": "När har jag rätt till prisavdrag eller att häva köpet om varan är felaktig?", "document": "sfs-2022-260.txt", "evidence": ["Konsumenten har rätt att kräva prisavdrag som svarar mot felet"]}
+{"id": "kkl-10", "question": "Vem betalar transporten av varan fram till att jag får den?", "document": "sfs-2022-260.txt", "evidence": ["ska näringsidkaren svara för transportkostnader"]}
+{"id": "dal-01", "question": "Hur länge har jag ångerrätt när jag handlar på nätet?", "document": "sfs-2005-59.txt", "evidence": ["inom 14 dagar från den dag som anges i"]}
+{"id": "dal-02", "question": "Från vilken dag räknas ångerfristen när jag köper en vara?", "document": "sfs-2005-59.txt", "evidence": ["börjar ångerfristen löpa den dag då konsumenten får varan i sin besittning"]}
+{"id": "dal-03", "question": "Vem betalar returfrakten om jag ångrar ett köp på nätet?", "document": "sfs-2005-59.txt", "evidence": ["senast inom 14 dagar på egen bekostnad lämna eller sända tillbaka varan"]}
+{"id": "dal-04", "question": "Hur snabbt måste företaget betala tillbaka pengarna när jag har ångrat mig?", "document": "sfs-2005-59.txt", "evidence": ["senast inom 14 dagar från den dag då näringsidkaren tog emot konsumentens meddelande"]}
+{"id": "dal-05", "question": "Har jag ångerrätt på en vara som är specialgjord efter mina önskemål?", "document": "sfs-2005-59.txt", "evidence": ["avser en vara som har tillverkats enligt konsumentens anvisningar"]}
+{"id": "dal-06", "question": "Kan jag ångra ett köp av färsk mat som snabbt blir dålig?", "document": "sfs-2005-59.txt", "evidence": ["avser en vara som snabbt kan försämras eller bli för gammal"]}
+{"id": "dal-07", "question": "Vad gäller om säljaren aldrig berättade om min ångerrätt?", "document": "sfs-2005-59.txt", "evidence": ["Rätten att ångra sig upphör dock senast ett år"]}
+{"id": "dal-08", "question": "Måste jag betala något om jag har använt varan mer än nödvändigt innan jag ångrade köpet?", "document": "sfs-2005-59.txt", "evidence": ["en varas värdeminskning i den mån den beror på att konsumenten hanterat varan"]}
+{"id": "dal-09", "question": "Är jag bunden av en beställning på en webbplats om det inte framgick att den kostade pengar?", "document": "sfs-2005-59.txt", "evidence": ["bunden av en beställning som medför en betalningsförpliktelse"]}
+{"id": "ktl-01", "question": "Hur mycket får en hantverkare gå över ett ungefärligt pris?", "document": "sfs-1985-716.txt", "evidence": ["priset dock inte överskridas med mer än 15 procent"]}
+{"id": "ktl-02", "question": "Hur lång tid har jag på mig att reklamera en dålig bilreparation?", "document": "sfs-1985-716.txt", "evidence": ["Reklamation får dock inte ske senare än tre år"]}
+{"id": "ktl-03", "question": "Hur länge kan jag reklamera fel på arbete som gjorts på mitt hus?", "document": "sfs-1985-716.txt", "evidence": ["i vatten eller på andra fasta saker, tio år efter det att uppdraget avslutades"]}
+{"id": "ktl-04", "question": "Vad gäller om hantverkaren upptäcker att mer arbete behöver göras?", "document": "sfs-1985-716.txt", "evidence": ["skall näringsidkaren underrätta konsumenten och begära dennes anvisningar"]}
+{"id": "ktl-05", "question": "Vad måste jag betala om jag avbeställer en tjänst innan den är klar?", "document": "sfs-1985-716.txt", "evidence": ["näringsidkaren rätt till ersättning för den del av tjänsten som redan har utförts"]}
+{"id": "ktl-06", "question": "Hur ska en hantverkare utföra arbetet enligt lagen?", "document": "sfs-1985-716.txt", "evidence": ["Näringsidkaren skall utföra tjänsten fackmässigt."]}
+{"id": "none-01", "question": "Hur lång uppsägningstid har jag på min hyreslägenhet?", "document": null, "evidence": []}
+{"id": "none-02", "question": "Vilken momssats gäller för restaurangmat?", "document": null, "evidence": []}
+{"id": "none-03", "question": "Har jag rätt till ersättning när mitt flyg blir försenat?", "document": null, "evidence": []}
+{"id": "none-04", "question": "Hur många semesterdagar har jag rätt till per år?", "document": null, "evidence": []}
+{"id": "none-05", "question": "Hur bestrider jag en parkeringsbot?", "document": null, "evidence": []}
+{"id": "none-06", "question": "Hur ansöker jag om bostadsbidrag?", "document": null, "evidence": []}

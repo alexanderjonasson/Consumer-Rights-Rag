@@ -1,6 +1,6 @@
 # 0004: Fixed-size character chunking with overlap, per page
 
-**Status.** Draft. Size and overlap are starting values, to be compared in the step 3 evaluation.
+**Status.** Accepted. 1000/200 beat 500/100 on hit@5 (0.80 vs 0.64), see ADR 0007.
 
 **Context.** Laws are too long to embed as one vector, and the model (ADR 0003) truncates input after 512 tokens. Citations must point to an exact page and character range.
 

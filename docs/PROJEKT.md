@@ -1,6 +1,6 @@
 # Projekt: RAG-tjänst för svensk konsumenträtt
 
-> Status: steg 2 klart i kod (/ask med källhänvisningar). Nästa: steg 3, utvärdering.
+> Status: steg 3 klart för sökning (hit@5 0.80). Svarsmåtten väntar på första betalda körningen. Nästa: steg 4, frontend.
 
 ## Valt projekt
 

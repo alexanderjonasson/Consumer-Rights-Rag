@@ -1,0 +1,13 @@
+# 0007: Evaluation suite and the chunk size it chose
+
+**Status.** Accepted. Retrieval numbers measured 2026-12-10; answer metrics pending the first paid run.
+
+**Context.** Changes to chunking, top-k or prompt must be judged by numbers, not by trying a few questions. The suite must run locally, and the paid part must be optional.
+
+**Decision.** `eval/golden.jsonl` holds 31 consumer-worded questions over the three consolidated laws (riksdagen.se text): 25 answerable, 6 unanswerable. Each answerable question carries a verbatim evidence snippet of at most 100 characters, checked against the law text by a test. A retrieved chunk is a hit if it contains the snippet (whitespace-insensitive), so ground truth does not depend on chunk boundaries. Metrics: hit@k (free); with `--generate`: refusal rate on unanswerable, false refusals, citation correctness (a cited chunk contains the evidence), groundedness by a `claude-haiku-5-5` judge. Results go to `eval/results/`. The eval uses its own database, `rag_eval`.
+
+**Results (e5-small, 20 % overlap).** hit@5: 1000 chars 0.80, 500 chars 0.64. hit@3: 0.60 and 0.52. Every snippet fits inside some chunk in both settings, so misses are real retrieval misses. Kept: 1000/200, top_k 5.
+
+**Alternatives.** Chunk ids as ground truth (break when chunking changes). Only an LLM judge (costly, less reproducible). Ragas or similar (another dependency for four simple metrics).
+
+**Consequences.** Cheap to rerun after every change. Questions and snippets were written for this project, which risks bias toward the wording of the law; 25 questions give coarse numbers (one question is 4 points).
