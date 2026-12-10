@@ -11,8 +11,10 @@ from sqlalchemy.orm import Session
 from consumer_rights_rag.config import Settings, get_settings
 from consumer_rights_rag.db import get_session
 from consumer_rights_rag.embedding import get_embedder
+from consumer_rights_rag.generation import GeneratedAnswer, GenerationError, get_generator
 from consumer_rights_rag.main import app
 from consumer_rights_rag.models import EMBEDDING_DIM
+from consumer_rights_rag.retrieval import RetrievedChunk
 
 # Needs the database from docker-compose.yml. rag_test is separate from dev data.
 TEST_DATABASE_URL = os.environ.get(
@@ -49,15 +51,39 @@ class FakeEmbedder:
 
     def __init__(self) -> None:
         self.calls: list[list[str]] = []
+        self.query_vector = [0.1] * EMBEDDING_DIM
 
     def embed_passages(self, texts: list[str]) -> list[list[float]]:
         self.calls.append(texts)
         return [[0.1] * EMBEDDING_DIM for _ in texts]
 
+    def embed_query(self, text: str) -> list[float]:
+        return self.query_vector
+
+
+class FakeGenerator:
+    """Stands in for Claude: returns a set answer (or raises) and records what it was sent."""
+
+    def __init__(self) -> None:
+        self.answer = GeneratedAnswer(answer="Svar.", cited_chunk_ids=[])
+        self.error: GenerationError | None = None
+        self.calls: list[tuple[str, list[RetrievedChunk]]] = []
+
+    def generate(self, question: str, passages: list[RetrievedChunk]) -> GeneratedAnswer:
+        self.calls.append((question, passages))
+        if self.error:
+            raise self.error
+        return self.answer
+
 
 @pytest.fixture
 def fake_embedder() -> FakeEmbedder:
     return FakeEmbedder()
+
+
+@pytest.fixture
+def fake_generator() -> FakeGenerator:
+    return FakeGenerator()
 
 
 @pytest.fixture
@@ -68,10 +94,14 @@ def settings() -> Settings:
 
 @pytest.fixture
 def client(
-    db_session: Session, fake_embedder: FakeEmbedder, settings: Settings
+    db_session: Session,
+    fake_embedder: FakeEmbedder,
+    fake_generator: FakeGenerator,
+    settings: Settings,
 ) -> Iterator[TestClient]:
     app.dependency_overrides[get_session] = lambda: db_session
     app.dependency_overrides[get_embedder] = lambda: fake_embedder
     app.dependency_overrides[get_settings] = lambda: settings
+    app.dependency_overrides[get_generator] = lambda: fake_generator
     yield TestClient(app)
     app.dependency_overrides.clear()

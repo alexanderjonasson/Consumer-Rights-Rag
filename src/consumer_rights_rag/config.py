@@ -1,5 +1,6 @@
 from functools import lru_cache
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -14,6 +15,11 @@ class Settings(BaseSettings):
     chunk_size: int = 1000
     chunk_overlap: int = 200
     max_upload_bytes: int = 10_000_000
+    top_k: int = 5
+    # Read from ANTHROPIC_API_KEY in .env. Only /ask needs it.
+    anthropic_api_key: SecretStr | None = None
+    anthropic_model: str = "claude-opus-5-5"
+    anthropic_timeout_seconds: float = 30.0
 
 
 @lru_cache

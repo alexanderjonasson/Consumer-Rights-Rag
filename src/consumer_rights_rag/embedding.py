@@ -12,6 +12,8 @@ MODEL_NAME = "intfloat/multilingual-e5-small"
 class Embedder(Protocol):
     def embed_passages(self, texts: list[str]) -> list[list[float]]: ...
 
+    def embed_query(self, text: str) -> list[float]: ...
+
 
 class FastEmbedEmbedder:
     """Local embedding model (ADR 0003). Loading it takes seconds, so create it once."""
@@ -31,6 +33,10 @@ class FastEmbedEmbedder:
     def embed_passages(self, texts: list[str]) -> list[list[float]]:
         # e5 models are trained with a "passage: " prefix on documents and "query: " on questions
         return [vector.tolist() for vector in self._model.embed([f"passage: {t}" for t in texts])]
+
+    def embed_query(self, text: str) -> list[float]:
+        vector: list[float] = next(iter(self._model.embed([f"query: {text}"]))).tolist()
+        return vector
 
 
 @lru_cache
