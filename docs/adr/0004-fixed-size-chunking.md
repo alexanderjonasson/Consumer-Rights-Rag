@@ -1,0 +1,11 @@
+# 0004: Fixed-size character chunking with overlap, per page
+
+**Status.** Draft. Size and overlap are starting values, to be compared in the step 3 evaluation.
+
+**Context.** Laws are too long to embed as one vector, and the model (ADR 0003) truncates input after 512 tokens. Citations must point to an exact page and character range.
+
+**Decision.** `chunk_text` splits each page separately into chunks of a fixed number of characters, where neighbours share `overlap` characters. Starting values: size 1000, overlap 200. Every chunk stores `page`, `start_offset` and `end_offset`, and `text[start_offset:end_offset]` always equals the chunk text. Empty or whitespace-only input gives no chunks; `overlap >= size` is rejected so the loop always ends.
+
+**Alternatives.** Sentence or paragraph splitting (natural boundaries, uneven length). Splitting on the law's own structure, one chunk per § (likely best for law text; a candidate for the step 3 comparison). Semantic chunking with a model (costly, harder to test). Token-based sizes (exact against the 512 limit, but ties the chunker to one tokenizer).
+
+**Consequences.** Simple, deterministic and fully unit-tested, and gives a baseline to measure against. Chunks can cut sentences and paragraphs mid-way; overlap softens this. A chunk never spans two pages, so page tails can be short. Measured on the SFS 2022:260 PDF (2026-12-10): 71 chunks over 19 pages, 58–285 tokens per chunk (mean 220) with the e5 tokenizer, none near the 512 limit.
