@@ -1,6 +1,6 @@
 # Projekt: RAG-tjänst för svensk konsumenträtt
 
-> Status: steg 3 klart (hit@5 0.80, förankring 0.955, alla obesvarbara vägrade). Nästa: steg 4, frontend.
+> Status: steg 4 klart (frontend + Playwright). Nästa: steg 5, CI, Docker och README.
 
 ## Valt projekt
 

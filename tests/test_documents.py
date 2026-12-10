@@ -91,3 +91,10 @@ def test_rejects_too_large_file(client: TestClient, settings: Settings) -> None:
     response = upload(client, "lag.txt", b"x" * 11)
 
     assert response.status_code == 413
+
+
+def test_list_documents_returns_uploads_with_chunk_counts(client: TestClient) -> None:
+    assert client.get("/documents").json() == []
+    client.post("/documents", files={"file": ("a.txt", b"x" * 120, "text/plain")})
+
+    assert client.get("/documents").json() == [{"id": 1, "filename": "a.txt", "chunk_count": 3}]

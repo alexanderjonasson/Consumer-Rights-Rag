@@ -3,6 +3,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, HTTPException, Request, UploadFile
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from consumer_rights_rag.config import Settings, get_settings
@@ -18,6 +19,7 @@ from consumer_rights_rag.generation import (
     get_generator,
 )
 from consumer_rights_rag.ingestion import NoTextError, ingest_document
+from consumer_rights_rag.models import Chunk, Document
 from consumer_rights_rag.retrieval import search
 
 app = FastAPI(title="Consumer Rights RAG")
@@ -94,6 +96,17 @@ def upload_document(
     except NoTextError as error:
         raise HTTPException(status_code=422, detail=str(error)) from error
     return DocumentOut(id=document.id, filename=document.filename, chunk_count=len(document.chunks))
+
+
+@app.get("/documents")
+def list_documents(session: Annotated[Session, Depends(get_session)]) -> list[DocumentOut]:
+    rows = session.execute(
+        select(Document.id, Document.filename, func.count(Chunk.id))
+        .outerjoin(Chunk)
+        .group_by(Document.id)
+        .order_by(Document.id)
+    ).all()
+    return [DocumentOut(id=i, filename=name, chunk_count=count) for i, name, count in rows]
 
 
 @app.post("/ask")
