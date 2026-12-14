@@ -50,8 +50,8 @@ jobs:
           path: /home/runner/.cache/fastembed
           key: fastembed-multilingual-e5-small
 
-      # Regression gate. Linux CI measures 0.72 (Windows 0.80): several answers sit within
-      # 0.003 similarity of the top-5 cut-off, likely moved by CPU-level float differences
+      # Regression gate. GitHub's runner measures 0.72 where the dev machine measures 0.80 with
+      # identical code, model and libraries: runner hardware reorders near-tied results (ADR 0007)
       - run: uv run python -m eval.run --config chunk1000 --min-hit-at-k 0.70
 
       - uses: actions/upload-artifact@v7
