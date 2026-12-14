@@ -37,8 +37,13 @@ LAWS = ["sfs-2022-260.txt", "sfs-2005-59.txt", "sfs-1985-716.txt"]
 EVAL_DATABASE_URL = os.environ.get(
     "EVAL_DATABASE_URL", "postgresql+psycopg://postgres:postgres@localhost:5437/rag_eval"
 )
-# Settings compared; same 20 % overlap so only the size differs (ADR 0007)
-CONFIGS = {"chunk1000": (1000, 200), "chunk500": (500, 100)}
+# (size, overlap, by_section); same 20 % overlap so only the size differs (ADR 0007).
+# "section" uses size and overlap only to split sections longer than 1000 characters.
+CONFIGS = {
+    "chunk1000": (1000, 200, False),
+    "chunk500": (500, 100, False),
+    "section": (1000, 200, True),
+}
 JUDGE_MODEL = "claude-haiku-5-5"
 
 
@@ -149,6 +154,7 @@ def run_config(
     *,
     chunk_size: int,
     chunk_overlap: int,
+    by_section: bool,
     top_k: int,
     generator: ClaudeGenerator | None,
     judge: Judge | None,
@@ -159,7 +165,13 @@ def run_config(
     for name in LAWS:
         data = (ROOT / "data" / "laws" / name).read_bytes()
         ingest_document(
-            session, name, data, embedder, chunk_size=chunk_size, chunk_overlap=chunk_overlap
+            session,
+            name,
+            data,
+            embedder,
+            chunk_size=chunk_size,
+            chunk_overlap=chunk_overlap,
+            by_section=by_section,
         )
 
     rows = []
@@ -219,7 +231,7 @@ def main() -> None:
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
     failures = []
     for name in args.config or list(CONFIGS):
-        size, overlap = CONFIGS[name]
+        size, overlap, by_section = CONFIGS[name]
         print(f"{name}: chunk_size={size} overlap={overlap} top_k={args.top_k}")
         with Session(engine) as session:
             rows = run_config(
@@ -227,6 +239,7 @@ def main() -> None:
                 golden,
                 chunk_size=size,
                 chunk_overlap=overlap,
+                by_section=by_section,
                 top_k=args.top_k,
                 generator=generator,
                 judge=judge,
@@ -235,6 +248,7 @@ def main() -> None:
             "config": name,
             "chunk_size": size,
             "chunk_overlap": overlap,
+            "by_section": by_section,
             "top_k": args.top_k,
             "embedding_model": "intfloat/multilingual-e5-small",
             "answer_model": generator.model if generator else None,

@@ -1,4 +1,9 @@
+import re
 from dataclasses import dataclass
+
+# A section starts at the beginning of a line: "1 §", "4 a §". A reference inside a
+# sentence ("enligt 5 § gäller") is not at a line start, so it does not match.
+SECTION_START = re.compile(r"^\d+ (?:[a-z] )?§", re.MULTILINE)
 
 
 @dataclass(frozen=True)
@@ -33,3 +38,34 @@ def chunk_text(text: str, *, size: int, overlap: int, page: int | None = None) -
         if end == len(text):
             return chunks
         start += step
+
+
+def chunk_by_section(
+    text: str, *, max_size: int, overlap: int, page: int | None = None
+) -> list[TextChunk]:
+    """Split law text so each chunk holds one section (§), see tests/test_chunking_section.py.
+
+    - A section starts at a line that begins with its number and "§", like "1 §" or "4 a §".
+      A reference inside a sentence ("enligt 5 § gäller") does not start a section.
+    - Text before the first section (title, chapter heading) is kept, so no text is lost.
+    - A section longer than max_size is split further, for example with chunk_text.
+    - Offsets are relative to `text`, like chunk_text.
+
+    A heading between two sections ("Uttryck i lagen") ends up with the section before it:
+    the simplest split, at the cost of headings not labelling the text they introduce.
+    """
+    # Cut points: the start of the text (keeps the title) and every section start
+    cuts = sorted({0, *(match.start() for match in SECTION_START.finditer(text))})
+    chunks: list[TextChunk] = []
+    for start, end in zip(cuts, [*cuts[1:], len(text)], strict=True):
+        # chunk_text splits long sections; shift its offsets from the section to the whole text
+        for part in chunk_text(text[start:end], size=max_size, overlap=overlap, page=page):
+            chunks.append(
+                TextChunk(
+                    text=part.text,
+                    page=page,
+                    start_offset=start + part.start_offset,
+                    end_offset=start + part.end_offset,
+                )
+            )
+    return chunks

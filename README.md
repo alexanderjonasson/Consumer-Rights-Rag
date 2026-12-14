@@ -77,7 +77,7 @@ Each non-trivial choice has a short record with the alternatives considered:
 
 ## Limitations
 
-- One question in five still misses the right passage at retrieval. Splitting by § instead of by character count is the next thing to try (ADR 0004).
+- One question in five still misses the right passage at retrieval. Splitting by § instead of by character count did not change that (hit@5 0.80 both ways, ADR 0004), so the next thing to try is a larger embedding model or combining vector search with keyword search.
 - The 25 answerable questions give coarse numbers: one question moves a score by 4 points.
 - PDFs keep page headers and line numbers, which hurt search; the evaluation uses the plain-text laws from riksdagen.se.
 - Uploads have no authentication. This is a portfolio project, not a hosted service.
