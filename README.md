@@ -6,6 +6,10 @@ Ask questions about Swedish consumer law in everyday language and get answers th
 
 Built with Python, FastAPI, PostgreSQL + pgvector, local embeddings and the Claude API, with a React/TypeScript frontend and an evaluation suite that measures search and answer quality.
 
+![Asking how long the right of withdrawal lasts for online purchases, then opening the law passage the answer cites](docs/media/demo.gif)
+
+*Recorded against the running app with a real Claude answer; the wait for the answer is cut.*
+
 ## How it works
 
 1. **Ingest:** upload a PDF or text file. It is split into overlapping 1000-character chunks, embedded locally with `multilingual-e5-small` and stored in pgvector.
@@ -13,6 +17,13 @@ Built with Python, FastAPI, PostgreSQL + pgvector, local embeddings and the Clau
 3. **Answer:** Claude gets only those passages and returns JSON with an answer and the ids of the passages it used. Ids it was never shown are dropped, so every citation points at real text.
 
 The frontend shows the answer with numbered sources; click a source to read the law text it came from.
+
+<table>
+  <tr>
+    <td width="62%"><img src="docs/media/answer.png" alt="An answer followed by its numbered sources, the first one opened to show the law text"></td>
+    <td width="38%"><img src="docs/media/mobile.png" alt="The question page on a phone, with three example questions"></td>
+  </tr>
+</table>
 
 ## Evaluation
 
