@@ -11,10 +11,21 @@ export type Citation = {
 
 export type AskOut = { answer: string; citations: Citation[] }
 
+// What the user reads for each error status (the backend's detail text is for developers)
+const STATUS_MESSAGES: Record<number, string> = {
+  413: 'Filen är för stor.',
+  415: 'Bara PDF- och textfiler kan laddas upp.',
+  422: 'Det gick inte att läsa någon text ur filen.',
+  502: 'Det gick inte att ta fram ett svar just nu. Försök igen om en stund.',
+  503: 'Frågetjänsten är inte igång just nu.',
+  504: 'Svaret tog för lång tid. Försök igen.',
+}
+
 const readJson = async <T>(response: Response): Promise<T> => {
   if (!response.ok) {
-    const body = await response.json().catch(() => null)
-    throw new Error(body?.detail ?? `Request failed (${response.status})`)
+    throw new Error(
+      STATUS_MESSAGES[response.status] ?? `Något gick fel (fel ${response.status}). Försök igen.`,
+    )
   }
   return response.json() as Promise<T>
 }

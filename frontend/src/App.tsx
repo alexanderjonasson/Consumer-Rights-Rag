@@ -1,7 +1,44 @@
-import { useEffect, useState, type FormEvent } from 'react'
+import { useEffect, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
 import { ask, listDocuments, uploadDocument, type AskOut, type DocumentOut } from './api'
 
-const errorMessage = (error: unknown) => (error instanceof Error ? error.message : String(error))
+// Must match NOT_FOUND_ANSWER in src/consumer_rights_rag/generation.py
+const NOT_FOUND_ANSWER = 'Det hittades inte i dokumenten.'
+
+const EXAMPLES = [
+  'Hur länge har jag ångerrätt när jag handlar på nätet?',
+  'Min telefon gick sönder efter ett år. Kan jag reklamera?',
+  'Hantverkaren blev klar flera veckor för sent. Vad gäller?',
+]
+
+const LAW_NAMES: Record<string, string> = {
+  '2022:260': 'Konsumentköplagen',
+  '2005:59': 'Distansavtalslagen',
+  '1985:716': 'Konsumenttjänstlagen',
+}
+
+// "sfs-2005-59.txt" -> "SFS 2005:59"; files without an SFS number keep their name
+const sfsNumber = (filename: string) => {
+  const match = /(\d{4})-(\d+)/.exec(filename)
+  return match ? `${match[1]}:${match[2]}` : null
+}
+const sfsLabel = (filename: string) => {
+  const sfs = sfsNumber(filename)
+  return sfs ? `SFS ${sfs}` : filename
+}
+const lawName = (filename: string) => LAW_NAMES[sfsNumber(filename) ?? ''] ?? filename
+
+// The law files wrap lines at about 60 characters; keep only paragraph breaks
+const unwrap = (text: string) => text.replace(/(?<!\n)\n(?!\n)/g, ' ')
+
+const formatScore = (score: number) => score.toFixed(2).replace('.', ',')
+
+// fetch rejects with a TypeError when the server can't be reached at all
+const errorMessage = (error: unknown) =>
+  error instanceof TypeError
+    ? 'Kunde inte nå tjänsten. Kontrollera anslutningen och försök igen.'
+    : error instanceof Error
+      ? error.message
+      : String(error)
 
 const App = () => {
   const [documents, setDocuments] = useState<DocumentOut[]>([])
@@ -16,6 +53,38 @@ const App = () => {
       .then(setDocuments)
       .catch((e: unknown) => setError(errorMessage(e)))
   }, [])
+
+  const runAsk = async (text: string) => {
+    if (!text.trim() || asking) return
+    setAsking(true)
+    setError(null)
+    setResult(null)
+    try {
+      setResult(await ask(text))
+    } catch (e) {
+      setError(errorMessage(e))
+    } finally {
+      setAsking(false)
+    }
+  }
+
+  const handleAsk = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    void runAsk(question)
+  }
+
+  // Enter sends, Shift+Enter adds a line break
+  const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      void runAsk(question)
+    }
+  }
+
+  const askExample = (example: string) => {
+    setQuestion(example)
+    void runAsk(example)
+  }
 
   const handleUpload = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -35,103 +104,140 @@ const App = () => {
     }
   }
 
-  const handleAsk = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    if (!question.trim()) return
-    setAsking(true)
-    setError(null)
-    setResult(null)
-    try {
-      setResult(await ask(question))
-    } catch (e) {
-      setError(errorMessage(e))
-    } finally {
-      setAsking(false)
-    }
-  }
+  const notFound = result?.answer.trim() === NOT_FOUND_ANSWER
 
   return (
-    <main>
-      <h1>Fråga konsumentlagarna</h1>
-      <p className="lead">
-        Svaren bygger bara på de uppladdade lagtexterna och visar vilka stycken de kommer ifrån.
-        Det här är inte juridisk rådgivning.
-      </p>
+    <>
+      <header className="masthead">
+        <span className="wordmark">Konsumenträtt</span>
+        <a href="https://github.com/alexanderjonasson/consumer-rights-rag">Källkod på GitHub</a>
+      </header>
 
-      <section aria-labelledby="ask-heading">
-        <h2 id="ask-heading">Ställ en fråga</h2>
-        <form onSubmit={handleAsk} className="ask-form">
-          <label htmlFor="question">Din fråga</label>
-          <textarea
-            id="question"
-            value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            maxLength={2000}
-            rows={3}
-            placeholder="Till exempel: Hur länge har jag ångerrätt när jag handlar på nätet?"
-          />
-          <button type="submit" disabled={asking || !question.trim()}>
-            {asking ? 'Söker svar…' : 'Fråga'}
-          </button>
-        </form>
-
-        {error && (
-          <p role="alert" className="error">
-            {error}
+      <main>
+        <section className="ask" aria-labelledby="ask-heading">
+          <h1 id="ask-heading">Vad säger lagen om ditt köp?</h1>
+          <p className="lead">
+            Fråga med egna ord. Svaret bygger bara på svensk konsumentlag och visar exakt vilka
+            stycken det kommer ifrån.
           </p>
-        )}
 
-        <div aria-live="polite">
+          <form onSubmit={handleAsk} className="ask-form">
+            <label htmlFor="question" className="visually-hidden">
+              Din fråga
+            </label>
+            <textarea
+              id="question"
+              value={question}
+              onChange={(e) => setQuestion(e.target.value)}
+              onKeyDown={handleKeyDown}
+              maxLength={2000}
+              rows={2}
+              placeholder="Skriv din fråga här"
+            />
+            <button type="submit" disabled={asking || !question.trim()}>
+              {asking ? 'Söker…' : 'Fråga'}
+            </button>
+          </form>
+
+          <div className="examples">
+            <span id="examples-label">Prova till exempel</span>
+            <ul aria-labelledby="examples-label">
+              {EXAMPLES.map((example) => (
+                <li key={example}>
+                  <button type="button" onClick={() => askExample(example)} disabled={asking}>
+                    {example}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <div aria-live="polite" className="outcome">
+          {asking && (
+            <div className="searching" role="status">
+              <span className="searching-bar" aria-hidden="true" />
+              Läser i lagtexterna…
+            </div>
+          )}
+
+          {error && (
+            <p role="alert" className="error">
+              {error}
+            </p>
+          )}
+
           {result && (
-            <article className="answer">
-              <h3>Svar</h3>
-              <p>{result.answer}</p>
+            <article className={notFound ? 'answer answer-empty' : 'answer'}>
+              <h2 className="visually-hidden">Svar</h2>
+              <p className="answer-text">{result.answer}</p>
+              {notFound && (
+                <p className="hint">
+                  Lagtexterna tar inte upp det här. Prova att fråga om köp, ångerrätt, reklamation
+                  eller tjänster som reparationer och hantverk.
+                </p>
+              )}
+
               {result.citations.length > 0 && (
-                <>
-                  <h3>Källor</h3>
-                  <ol className="citations">
-                    {result.citations.map((c) => (
-                      <li key={c.chunk_id}>
+                <section className="sources" aria-labelledby="sources-heading">
+                  <h3 id="sources-heading">Det här bygger svaret på</h3>
+                  <ol>
+                    {result.citations.map((c, index) => (
+                      <li key={c.chunk_id} style={{ '--i': index } as CSSProperties}>
                         <details>
                           <summary>
-                            {c.document}
-                            {c.page !== null && `, sida ${c.page}`}
-                            <span className="score"> (likhet {c.score.toFixed(2)})</span>
+                            <span className="source-law">{lawName(c.document)}</span>
+                            <span className="source-meta">
+                              {sfsLabel(c.document)}
+                              {c.page !== null && `, sida ${c.page}`}, likhet {formatScore(c.score)}
+                            </span>
                           </summary>
-                          <blockquote>{c.text}</blockquote>
+                          <blockquote>{unwrap(c.text)}</blockquote>
                         </details>
                       </li>
                     ))}
                   </ol>
-                </>
+                </section>
               )}
             </article>
           )}
         </div>
-      </section>
 
-      <section aria-labelledby="docs-heading">
-        <h2 id="docs-heading">Dokument</h2>
-        {documents.length === 0 ? (
-          <p>Inga dokument uppladdade än.</p>
-        ) : (
-          <ul className="documents">
-            {documents.map((d) => (
-              <li key={d.id}>
-                {d.filename} <span className="muted">({d.chunk_count} stycken)</span>
-              </li>
-            ))}
-          </ul>
-        )}
-        <form onSubmit={handleUpload} className="upload-form">
-          <label htmlFor="file">Ladda upp PDF eller textfil</label>
-          <input id="file" name="file" type="file" accept=".pdf,.txt" />
-          <button type="submit" disabled={uploading}>
-            {uploading ? 'Laddar upp…' : 'Ladda upp'}
-          </button>
-        </form>
-      </section>
-    </main>
+        <section className="library" aria-labelledby="docs-heading">
+          <h2 id="docs-heading">Lagtexterna</h2>
+          {documents.length === 0 ? (
+            <p className="muted">Inga lagtexter är inlästa än. Ladda upp en nedan.</p>
+          ) : (
+            <ul className="documents">
+              {documents.map((d) => (
+                <li key={d.id}>
+                  <span>{lawName(d.filename)}</span>
+                  <span className="muted">
+                    {sfsLabel(d.filename)}, {d.chunk_count} stycken
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          <details className="upload">
+            <summary>Lägg till en egen lagtext</summary>
+            <form onSubmit={handleUpload} className="upload-form">
+              <label htmlFor="file">PDF eller textfil</label>
+              <input id="file" name="file" type="file" accept=".pdf,.txt" />
+              <button type="submit" disabled={uploading}>
+                {uploading ? 'Laddar upp…' : 'Ladda upp'}
+              </button>
+            </form>
+          </details>
+        </section>
+      </main>
+
+      <footer>
+        Svaren är inte juridisk rådgivning. För hjälp i ett eget ärende, vänd dig till{' '}
+        <a href="https://www.konsumentverket.se/">Konsumentverket</a>.
+      </footer>
+    </>
   )
 }
 

@@ -23,7 +23,7 @@ test('asking a question shows the answer and an expandable source', async ({ pag
   )
 
   await page.goto('/')
-  await expect(page.getByText('sfs-2005-59.txt (52 stycken)')).toBeVisible()
+  await expect(page.getByText('SFS 2005:59, 52 stycken')).toBeVisible()
 
   await page.getByLabel('Din fråga').fill('Hur länge har jag ångerrätt?')
   await page.getByRole('button', { name: 'Fråga' }).click()
@@ -31,7 +31,8 @@ test('asking a question shows the answer and an expandable source', async ({ pag
   await expect(page.getByText('Du har 14 dagars ångerrätt.')).toBeVisible()
   const source = page.getByText('Konsumenten har rätt att frånträda avtalet')
   await expect(source).toBeHidden()
-  await page.getByText('sfs-2005-59.txt (likhet 0.87)').click()
+  const sources = page.getByRole('region', { name: 'Det här bygger svaret på' })
+  await sources.getByText('Distansavtalslagen').click()
   await expect(source).toBeVisible()
 })
 
@@ -45,5 +46,36 @@ test('a backend error is shown to the user', async ({ page }) => {
   await page.getByLabel('Din fråga').fill('Hej?')
   await page.getByRole('button', { name: 'Fråga' }).click()
 
-  await expect(page.getByRole('alert')).toHaveText('ANTHROPIC_API_KEY is not set')
+  await expect(page.getByRole('alert')).toHaveText('Frågetjänsten är inte igång just nu.')
+})
+
+test('a question the laws do not cover gets a hint instead of sources', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+  await page.route('**/api/ask', (route) =>
+    route.fulfill({ json: { answer: 'Det hittades inte i dokumenten.', citations: [] } }),
+  )
+
+  await page.goto('/')
+  await page.getByLabel('Din fråga').fill('Vad kostar en hyreslägenhet i Malmö?')
+  await page.getByRole('button', { name: 'Fråga', exact: true }).click()
+
+  await expect(page.getByText('Det hittades inte i dokumenten.')).toBeVisible()
+  await expect(page.getByText('Lagtexterna tar inte upp det här.')).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Det här bygger svaret på' })).toHaveCount(0)
+})
+
+test('an example question is asked with one click', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+  let asked = ''
+  await page.route('**/api/ask', (route) => {
+    asked = (route.request().postDataJSON() as { question: string }).question
+    return route.fulfill({ json: { answer: 'Du har 14 dagars ångerrätt.', citations: [] } })
+  })
+
+  await page.goto('/')
+  await page.getByRole('button', { name: /ångerrätt när jag handlar på nätet/ }).click()
+
+  await expect(page.getByText('Du har 14 dagars ångerrätt.')).toBeVisible()
+  expect(asked).toBe('Hur länge har jag ångerrätt när jag handlar på nätet?')
+  await expect(page.getByLabel('Din fråga')).toHaveValue(asked)
 })

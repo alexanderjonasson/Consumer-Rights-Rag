@@ -1,54 +1,514 @@
+@import '@fontsource-variable/newsreader/opsz.css';
+@import '@fontsource-variable/public-sans/index.css';
+
+/* The law speaks in serif, the interface in sans. Yellow is the highlighter pen,
+   used only where a source is marked. */
 :root {
-  font-family: system-ui, sans-serif;
-  line-height: 1.5;
-  color: #1a1a1a;
-  background: #f7f7f5;
+  --paper: #f3f5f8;
+  --sheet: #ffffff;
+  --ink: #13233b;
+  --slate: #5a6a7e;
+  --rule: #d3dae3;
+  --field-edge: #7f8d9f; /* 3.1:1 against --paper, WCAG 1.4.11 */
+  --marker: #ffe25a;
+  --error: #b42318;
+
+  --serif: 'Newsreader Variable', Georgia, serif;
+  --sans: 'Public Sans Variable', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  font-family: var(--sans);
+  font-size: 106.25%; /* 17px body */
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  interpolate-size: allow-keywords; /* lets <details> animate to its natural height */
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--marker);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.muted {
+  color: var(--slate);
+}
+
+/* --- frame -------------------------------------------------------------- */
+
+.masthead,
+main,
+footer {
+  width: min(100% - 2.5rem, 42rem);
+  margin-inline: auto;
+}
+
+.masthead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--slate);
+}
+
+.wordmark {
+  font-family: var(--serif);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+  letter-spacing: -0.01em;
 }
 
 main {
-  max-width: 46rem;
-  margin: 0 auto;
-  padding: 2rem 1rem 4rem;
+  padding-bottom: 4rem;
 }
 
-h1 { margin-bottom: 0.25rem; }
-.lead, .muted, .score { color: #555; }
+footer {
+  padding-block: 2rem 3rem;
+  border-top: 1px solid var(--rule);
+  font-size: 0.875rem;
+  color: var(--slate);
+}
 
-section { margin-top: 2rem; }
+/* --- the question ----------------------------------------------------- */
 
-form { display: grid; gap: 0.5rem; justify-items: start; }
-textarea { width: 100%; font: inherit; padding: 0.5rem; box-sizing: border-box; }
-label { font-weight: 600; }
+.ask {
+  padding-top: clamp(2.5rem, 8vh, 5.5rem);
+}
+
+h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.35rem, 1.6rem + 3.2vw, 3.6rem);
+  font-weight: 500;
+  font-variation-settings: 'opsz' 72;
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.lead {
+  max-width: 34rem;
+  margin: 1.1rem 0 2.25rem;
+  font-size: 1.0625rem;
+  color: var(--slate);
+  text-wrap: pretty;
+}
+
+.ask-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.5rem 0.5rem 0.5rem 1.1rem;
+  background: var(--sheet);
+  border: 1px solid var(--field-edge);
+  border-radius: 14px;
+  box-shadow: 0 1px 0 rgb(19 35 59 / 0.04), 0 8px 24px -12px rgb(19 35 59 / 0.18);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+.ask-form:focus-within {
+  border-color: var(--ink);
+  box-shadow: 0 1px 0 rgb(19 35 59 / 0.04), 0 12px 32px -14px rgb(19 35 59 / 0.3);
+}
+
+.ask-form textarea {
+  flex: 1;
+  min-height: 3.2rem;
+  max-height: 14rem;
+  padding: 0.7rem 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 1.125rem;
+  color: inherit;
+  resize: none;
+  field-sizing: content; /* grows with the question where supported */
+}
+.ask-form textarea:focus-visible {
+  outline: none; /* the whole field shows focus instead */
+}
+.ask-form textarea::placeholder {
+  color: var(--slate);
+  opacity: 0.8;
+}
 
 button {
   font: inherit;
-  padding: 0.5rem 1.25rem;
-  border: 0;
-  border-radius: 0.375rem;
-  background: #1d4ed8;
-  color: white;
   cursor: pointer;
 }
-button:disabled { background: #94a3b8; cursor: not-allowed; }
-button:focus-visible, textarea:focus-visible, summary:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-
-.error { color: #b91c1c; }
-
-.answer {
-  margin-top: 1.5rem;
-  padding: 1rem 1.25rem;
-  background: white;
-  border-radius: 0.5rem;
-  border: 1px solid #e5e5e5;
+button:disabled {
+  cursor: not-allowed;
 }
-.answer p { white-space: pre-line; }
 
-.citations summary { cursor: pointer; }
-blockquote {
-  margin: 0.5rem 0 1rem;
-  padding: 0.5rem 0.75rem;
-  border-left: 3px solid #1d4ed8;
-  background: #f1f5f9;
+.ask-form button,
+.upload-form button {
+  flex-shrink: 0;
+  padding: 0.7rem 1.35rem;
+  border: 0;
+  border-radius: 9px;
+  background: var(--ink);
+  color: var(--sheet);
+  font-weight: 600;
+  transition: transform 120ms ease, background-color 160ms ease;
+}
+.ask-form button:hover:not(:disabled),
+.upload-form button:hover:not(:disabled) {
+  background: #203655;
+}
+.ask-form button:active:not(:disabled),
+.upload-form button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.ask-form button:disabled {
+  background: var(--rule);
+  color: var(--slate);
+}
+
+.examples {
+  margin-top: 1.4rem;
+  font-size: 0.875rem;
+  color: var(--slate);
+}
+.examples ul {
+  display: grid;
+  gap: 0.15rem;
+  margin: 0.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.examples button {
+  padding: 0.3rem 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font-size: 0.9375rem;
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-color: var(--field-edge);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  transition: text-decoration-color 160ms ease;
+}
+.examples button:hover:not(:disabled) {
+  text-decoration-color: var(--marker);
+  text-decoration-thickness: 3px;
+}
+.examples button:disabled {
+  color: var(--slate);
+}
+
+/* --- waiting and answering ------------------------------------------ */
+
+.outcome {
+  margin-top: 3rem;
+}
+
+.searching {
+  display: grid;
+  gap: 0.85rem;
+  font-size: 0.9375rem;
+  color: var(--slate);
+}
+.searching-bar {
+  display: block;
+  height: 0.5rem;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--marker) 0 40%, transparent 40%) no-repeat;
+  background-size: 250% 100%;
+  animation: sweep 1.6s var(--ease-out) infinite;
+}
+
+@keyframes sweep {
+  from {
+    background-position: 160% 0;
+  }
+  to {
+    background-position: -60% 0;
+  }
+}
+
+.error {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 3px solid var(--error);
+  color: var(--error);
+}
+
+/* The one orchestrated moment: the answer settles, then its sources follow */
+.answer {
+  animation: settle 420ms var(--ease-out) both;
+}
+
+.answer-text {
+  margin: 0;
+  max-width: 38rem;
+  font-family: var(--serif);
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.375rem);
+  font-variation-settings: 'opsz' 24;
+  line-height: 1.6;
   white-space: pre-line;
-  font-size: 0.9rem;
+  text-wrap: pretty;
+}
+
+.answer-empty .answer-text {
+  color: var(--slate);
+}
+
+.hint {
+  margin: 0.75rem 0 0;
+  color: var(--slate);
+}
+
+.sources {
+  margin-top: 2.5rem;
+}
+.sources h3 {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.sources ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: source;
+  border-top: 1px solid var(--rule);
+}
+.sources li {
+  counter-increment: source;
+  border-bottom: 1px solid var(--rule);
+  animation: settle 420ms var(--ease-out) both;
+  animation-delay: calc(140ms + var(--i, 0) * 70ms);
+}
+
+.sources summary {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr auto;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding: 0.95rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
+}
+.sources summary::-webkit-details-marker {
+  display: none;
+}
+.sources summary::before {
+  content: counter(source);
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 4px;
+  background: var(--marker);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  align-self: center;
+}
+.sources summary::after {
+  content: '';
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.35rem;
+  border-right: 1.5px solid var(--slate);
+  border-bottom: 1.5px solid var(--slate);
+  transform: translateY(-0.2rem) rotate(45deg);
+  transition: transform 220ms var(--ease-out);
+  align-self: center;
+}
+.sources details[open] summary::after {
+  transform: translateY(0.1rem) rotate(-135deg);
+}
+.sources summary:hover .source-law {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.source-law {
+  font-weight: 600;
+}
+.source-meta {
+  grid-column: 2;
+  font-size: 0.8125rem;
+  color: var(--slate);
+}
+
+/* Smooth open/close where ::details-content is supported; instant elsewhere */
+.sources details::details-content,
+.upload::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 280ms var(--ease-out),
+    content-visibility 280ms allow-discrete;
+}
+.sources details[open]::details-content,
+.upload[open]::details-content {
+  block-size: auto;
+}
+
+blockquote {
+  margin: 0 0 1.1rem 2.5rem;
+  padding: 0.9rem 1.1rem;
+  background: var(--sheet);
+  border-left: 3px solid var(--marker);
+  border-radius: 0 6px 6px 0;
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-variation-settings: 'opsz' 14;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --- the laws -------------------------------------------------------- */
+
+.library {
+  margin-top: 5rem;
+}
+.library h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--serif);
+  font-size: 1.5rem;
+  font-weight: 500;
+}
+
+.documents {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.documents li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.documents .muted {
+  font-size: 0.875rem;
+}
+
+.upload {
+  margin-top: 1.25rem;
+}
+.upload summary {
+  width: fit-content;
+  list-style: none;
+  cursor: pointer;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+.upload summary::-webkit-details-marker {
+  display: none;
+}
+.upload summary::before {
+  content: '+';
+  display: inline-block;
+  width: 1rem;
+  text-decoration: none;
+  transition: transform 220ms var(--ease-out);
+}
+.upload[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.upload-form {
+  display: grid;
+  justify-items: start;
+  gap: 0.6rem;
+  padding-top: 1rem;
+}
+.upload-form label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.upload-form input {
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+/* --- small screens and reduced motion ------------------------------- */
+
+@media (max-width: 34rem) {
+  .ask-form {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0.6rem;
+  }
+  .ask-form textarea {
+    padding: 0.4rem 0.5rem;
+  }
+  .masthead a {
+    font-size: 0.8125rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::details-content {
+    animation-duration: 1ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+  .searching-bar {
+    animation: none;
+    background-position: 0 0;
+  }
 }
