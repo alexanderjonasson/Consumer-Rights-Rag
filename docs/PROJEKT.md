@@ -1,6 +1,6 @@
 # Projekt: RAG-tjänst för svensk konsumenträtt
 
-> Status: steg 4 klart (frontend + Playwright). Nästa: steg 5, CI, Docker och README.
+> Status: steg 5 klart (Docker, CI, README). Projektet är färdigt i första version.
 
 ## Valt projekt
 

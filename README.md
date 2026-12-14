@@ -1,32 +1,54 @@
 # consumer-rights-rag
 
-> **Work in progress.** Upload, search, answers with sources, an evaluation suite and a React frontend all work. CI, Docker packaging and a fuller README are next.
+[![CI](https://github.com/alexanderjonasson/consumer-rights-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/alexanderjonasson/consumer-rights-rag/actions/workflows/ci.yml)
 
-Ask questions about Swedish consumer law and get answers that cite the exact passages they come from. If the answer is not in the documents, the service says so instead of guessing.
+Ask questions about Swedish consumer law in everyday language and get answers that cite the exact passages they come from. If the answer is not in the documents, the service says so instead of guessing.
 
-Built with Python, FastAPI, PostgreSQL + pgvector, local embeddings and the Claude API, plus a React/TypeScript frontend.
+Built with Python, FastAPI, PostgreSQL + pgvector, local embeddings and the Claude API, with a React/TypeScript frontend and an evaluation suite that measures search and answer quality.
 
 ## How it works
 
 1. **Ingest:** upload a PDF or text file. It is split into overlapping 1000-character chunks, embedded locally with `multilingual-e5-small` and stored in pgvector.
-2. **Retrieve:** the question is embedded the same way and the 5 closest chunks are fetched by cosine distance.
+2. **Retrieve:** the question is embedded the same way, and the 5 closest chunks are fetched by cosine distance.
 3. **Answer:** Claude gets only those passages and returns JSON with an answer and the ids of the passages it used. Ids it was never shown are dropped, so every citation points at real text.
+
+The frontend shows the answer with numbered sources; click a source to read the law text it came from.
 
 ## Evaluation
 
-31 questions written in everyday language over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable, 6 about things the laws do not cover. Measured 2026-12-10 (`python -m eval.run`):
+31 questions written the way a consumer would ask them, over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable and 6 about things the laws do not cover. Each answerable question has a short verbatim quote from the law as ground truth, so the score does not depend on how the text is chunked. Measured 2026-12-10:
 
 | Metric | Result |
 |---|---|
-| hit@5 (right passage retrieved) | 0.80 |
+| hit@5 (right passage among the 5 retrieved) | 0.80 |
 | Refuses questions outside the laws | 6/6 |
 | Wrongly refuses answerable questions | 3/25 |
 | Citation correctness | 0.91 |
-| Groundedness (LLM judge) | 0.95 |
+| Groundedness (LLM judge, `claude-haiku-5-5`) | 0.95 |
 
-1000-character chunks beat 500 (hit@5 0.80 vs 0.64). A full run of 31 questions cost about 0.52 USD. Details and trade-offs are in [ADR 0007](docs/adr/0007-evaluation-suite.md).
+- 1000-character chunks beat 500 (hit@5 0.80 vs 0.64), so 1000 is the default.
+- All three wrong refusals happened when retrieval missed the passage: the model declined rather than guessed. Retrieval is the part to improve next.
+- A full run of 31 questions cost about 0.52 USD. CI runs the free retrieval part on every push and fails if hit@5 drops below 0.75.
 
-## Run locally
+Details and trade-offs: [ADR 0007](docs/adr/0007-evaluation-suite.md). Rerun it:
+
+```bash
+uv run python -m eval.run                               # retrieval only, free
+uv run python -m eval.run --generate --config chunk1000 # also answers and judge (paid)
+```
+
+## Run with Docker
+
+Needs Docker. One command starts Postgres and the app, which serves the API and the frontend together:
+
+```bash
+cp .env.example .env   # then add your ANTHROPIC_API_KEY
+docker compose up --build
+```
+
+Open http://localhost:8000 and upload the law texts from `data/laws/`. Uploading works without a key; asking questions needs one.
+
+## Develop
 
 Needs Docker, [uv](https://docs.astral.sh/uv/) and Node 24.
 
@@ -34,15 +56,33 @@ Needs Docker, [uv](https://docs.astral.sh/uv/) and Node 24.
 docker compose up -d db
 uv sync
 uv run alembic upgrade head
-cp .env.example .env            # add your ANTHROPIC_API_KEY
 uv run uvicorn consumer_rights_rag.main:app --port 8000
 npm --prefix frontend install && npm --prefix frontend run dev   # http://localhost:5173
 ```
 
-Tests: `uv run pytest` (needs the database) and `npm --prefix frontend run test:e2e`.
+Checks: `uv run ruff check .`, `uv run mypy src tests eval migrations`, `uv run pytest` (needs the database) and `npm --prefix frontend run test:e2e`.
 
 ## Design decisions
 
-Each non-trivial choice has a short record in [docs/adr](docs/adr/), from the toolchain to chunking, embeddings and how answers are generated.
+Each non-trivial choice has a short record with the alternatives considered:
 
-The law texts in `data/laws/` come from riksdagen.se. Swedish statutes are not protected by copyright (1 kap. 9 § upphovsrättslagen).
+1. [Python toolchain](docs/adr/0001-python-toolchain.md): uv, ruff, mypy strict, pytest
+2. [Postgres and pgvector](docs/adr/0002-postgres-pgvector.md) instead of a separate vector database
+3. [Local embedding model](docs/adr/0003-local-embedding-model.md): free, no API calls for search
+4. [Fixed-size chunking](docs/adr/0004-fixed-size-chunking.md) with overlap and exact offsets
+5. [PDF extraction and upload limits](docs/adr/0005-pdf-extraction-and-upload-limits.md)
+6. [Answer generation with Claude](docs/adr/0006-answer-generation-with-claude.md): structured output and checked citations
+7. [Evaluation suite](docs/adr/0007-evaluation-suite.md) and the chunk size it chose
+8. [One container and a CI with no paid calls](docs/adr/0008-single-container-and-ci.md)
+
+## Limitations
+
+- One question in five still misses the right passage at retrieval. Splitting by § instead of by character count is the next thing to try (ADR 0004).
+- The 25 answerable questions give coarse numbers: one question moves a score by 4 points.
+- PDFs keep page headers and line numbers, which hurt search; the evaluation uses the plain-text laws from riksdagen.se.
+- Uploads have no authentication. This is a portfolio project, not a hosted service.
+- Answers are not legal advice.
+
+## License
+
+[MIT](LICENSE). The law texts in `data/laws/` come from riksdagen.se; Swedish statutes are not protected by copyright (1 kap. 9 § upphovsrättslagen).

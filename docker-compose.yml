@@ -17,5 +17,20 @@ services:
       timeout: 3s
       retries: 15
 
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    # .env supplies ANTHROPIC_API_KEY; it is optional so the stack starts without one
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      # Overrides the localhost URL in .env: inside compose the database is "db"
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@db:5432/rag
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:

@@ -198,6 +198,9 @@ def main() -> None:
     parser.add_argument("--generate", action="store_true", help="call Claude (costs money)")
     parser.add_argument("--top-k", type=int, default=get_settings().top_k)
     parser.add_argument("--config", choices=sorted(CONFIGS), action="append")
+    parser.add_argument(
+        "--min-hit-at-k", type=float, help="exit with an error below this (CI regression gate)"
+    )
     args = parser.parse_args()
 
     golden = [json.loads(line) for line in GOLDEN.read_text(encoding="utf-8").splitlines()]
@@ -214,6 +217,7 @@ def main() -> None:
     engine = create_engine(EVAL_DATABASE_URL)
     RESULTS.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    failures = []
     for name in args.config or list(CONFIGS):
         size, overlap = CONFIGS[name]
         print(f"{name}: chunk_size={size} overlap={overlap} top_k={args.top_k}")
@@ -251,7 +255,12 @@ def main() -> None:
         path = RESULTS / f"{stamp}-{name}-k{args.top_k}-{mode}.json"
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(report["summary"]), json.dumps(report["tokens"]), f"-> {path.name}")
+        hit = report["summary"]["hit_at_k"]
+        if args.min_hit_at_k is not None and (hit is None or hit < args.min_hit_at_k):
+            failures.append(f"{name}: hit_at_k {hit} < {args.min_hit_at_k}")
     engine.dispose()
+    if failures:
+        raise SystemExit("; ".join(failures))
 
 
 if __name__ == "__main__":

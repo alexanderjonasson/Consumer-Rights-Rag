@@ -1,0 +1,98 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# No secrets and no paid API calls anywhere in CI: Claude is mocked in tests,
+# and the evaluation here runs the free retrieval part only.
+jobs:
+  backend:
+    name: Lint, types, tests and retrieval eval
+    runs-on: ubuntu-latest
+
+    services:
+      db:
+        image: pgvector/pgvector:pg18
+        env:
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: rag_test
+        ports:
+          - 5437:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 2s
+          --health-timeout 3s
+          --health-retries 15
+
+    env:
+      # Absolute path: Python does not expand "~" in environment variables
+      FASTEMBED_CACHE_PATH: /home/runner/.cache/fastembed
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10
+        with:
+          enable-cache: true
+
+      - run: uv sync --locked
+
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy src tests eval migrations
+      - run: uv run pytest
+
+      # The embedding model is ~0.5 GB; download it once, not on every run
+      - uses: actions/cache@v6
+        with:
+          path: /home/runner/.cache/fastembed
+          key: fastembed-multilingual-e5-small
+
+      # Fails if search quality drops below what ADR 0007 measured (0.80)
+      - run: uv run python -m eval.run --config chunk1000 --min-hit-at-k 0.75
+
+  frontend:
+    name: Frontend build and Playwright
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+
+  docker:
+    name: Docker Compose stack
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # Exactly the README's "Run with Docker" step, so the README can't go stale
+      - run: docker compose up --build --detach
+
+      - name: Wait for the app
+        run: |
+          for attempt in $(seq 1 60); do
+            curl --silent --fail http://localhost:8000/api/health && exit 0
+            sleep 2
+          done
+          docker compose logs app
+          exit 1
+
+      - name: The frontend is served
+        run: curl --silent --fail http://localhost:8000/ | grep -q "Konsumenträtt"
