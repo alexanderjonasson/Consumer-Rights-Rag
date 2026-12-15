@@ -6,8 +6,9 @@ services:
       POSTGRES_PASSWORD: postgres
       POSTGRES_DB: rag
     ports:
-      # 5437 on the host: avoids clashing with other local Postgres containers
-      - "5437:5432"
+      # 5437 on the host: avoids clashing with other local Postgres containers.
+      # 127.0.0.1 keeps the postgres/postgres login off the local network.
+      - "127.0.0.1:5437:5432"
     volumes:
       - pgdata:/var/lib/postgresql
       - ./docker/initdb:/docker-entrypoint-initdb.d:ro
@@ -20,7 +21,8 @@ services:
   app:
     build: .
     ports:
-      - "8000:8000"
+      # Localhost only: uploads have no login, so don't expose them to the network
+      - "127.0.0.1:8000:8000"
     # .env supplies ANTHROPIC_API_KEY; it is optional so the stack starts without one
     env_file:
       - path: .env
