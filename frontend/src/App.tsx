@@ -43,6 +43,8 @@ const errorMessage = (error: unknown) =>
 const App = () => {
   const [documents, setDocuments] = useState<DocumentOut[]>([])
   const [uploading, setUploading] = useState(false)
+  // Separate from `error` so it shows next to the upload form, not above the answer
+  const [uploadError, setUploadError] = useState<string | null>(null)
   const [question, setQuestion] = useState('')
   const [result, setResult] = useState<AskOut | null>(null)
   const [asking, setAsking] = useState(false)
@@ -90,15 +92,19 @@ const App = () => {
     event.preventDefault()
     const form = event.currentTarget
     const file = new FormData(form).get('file')
-    if (!(file instanceof File) || file.size === 0) return
+    // With no file chosen the browser still sends an empty, nameless File
+    if (!(file instanceof File) || file.name === '') {
+      setUploadError('Välj en fil först.')
+      return
+    }
     setUploading(true)
-    setError(null)
+    setUploadError(null)
     try {
       const uploaded = await uploadDocument(file)
       setDocuments((current) => [...current, uploaded])
       form.reset()
     } catch (e) {
-      setError(errorMessage(e))
+      setUploadError(errorMessage(e))
     } finally {
       setUploading(false)
     }
@@ -228,6 +234,11 @@ const App = () => {
               <button type="submit" disabled={uploading}>
                 {uploading ? 'Laddar upp…' : 'Ladda upp'}
               </button>
+              {uploadError && (
+                <p role="alert" className="error">
+                  {uploadError}
+                </p>
+              )}
             </form>
           </details>
         </section>
