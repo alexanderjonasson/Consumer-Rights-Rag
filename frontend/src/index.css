@@ -168,8 +168,8 @@ h1 {
   outline: none; /* the whole field shows focus instead */
 }
 .ask-form textarea::placeholder {
-  color: var(--slate);
-  opacity: 0.8;
+  color: var(--slate); /* 5.5:1 on --sheet; at the old 0.8 opacity it was 3.6:1 */
+  opacity: 1; /* explicit, so no browser default fades it */
 }
 
 button {
