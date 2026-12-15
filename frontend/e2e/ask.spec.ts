@@ -49,6 +49,19 @@ test('a backend error is shown to the user', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText('Frågetjänsten är inte igång just nu.')
 })
 
+test('a failed document list is reported in the library, not as an empty library', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ status: 502, body: '' }))
+
+  await page.goto('/')
+
+  const library = page.getByRole('region', { name: 'Lagtexterna' })
+  await expect(library.getByRole('alert')).toHaveText(
+    'Det gick inte att hämta lagtexterna. Ladda om sidan för att försöka igen.',
+  )
+  await expect(page.getByText('Inga lagtexter är inlästa än')).toHaveCount(0)
+  await expect(page.getByText('Det gick inte att ta fram ett svar')).toHaveCount(0)
+})
+
 test('a question the laws do not cover gets a hint instead of sources', async ({ page }) => {
   await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/ask', (route) =>

@@ -47,11 +47,13 @@ const App = () => {
   const [result, setResult] = useState<AskOut | null>(null)
   const [asking, setAsking] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Shown in the library itself: api.ts words its 502-504 messages for /ask
+  const [libraryFailed, setLibraryFailed] = useState(false)
 
   useEffect(() => {
     listDocuments()
       .then(setDocuments)
-      .catch((e: unknown) => setError(errorMessage(e)))
+      .catch(() => setLibraryFailed(true))
   }, [])
 
   const runAsk = async (text: string) => {
@@ -205,7 +207,11 @@ const App = () => {
 
         <section className="library" aria-labelledby="docs-heading">
           <h2 id="docs-heading">Lagtexterna</h2>
-          {documents.length === 0 ? (
+          {libraryFailed ? (
+            <p role="alert" className="error">
+              Det gick inte att hämta lagtexterna. Ladda om sidan för att försöka igen.
+            </p>
+          ) : documents.length === 0 ? (
             <p className="muted">Inga lagtexter är inlästa än. Ladda upp en nedan.</p>
           ) : (
             <ul className="documents">
