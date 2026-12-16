@@ -79,3 +79,25 @@ test('an example question is asked with one click', async ({ page }) => {
   expect(asked).toBe('Hur länge har jag ångerrätt när jag handlar på nätet?')
   await expect(page.getByLabel('Din fråga')).toHaveValue(asked)
 })
+
+test('status and error messages sit in a single live region each', async ({ page }) => {
+  // A role=status/alert inside an aria-live container can be announced twice
+  const nested = page.locator('[aria-live] [role="status"], [aria-live] [role="alert"]')
+  await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+  let release = () => {}
+  const held = new Promise<void>((resolve) => (release = resolve))
+  await page.route('**/api/ask', async (route) => {
+    await held
+    return route.fulfill({ status: 502, json: { detail: 'The language model could not answer' } })
+  })
+
+  await page.goto('/')
+  await page.getByLabel('Din fråga').fill('Hej?')
+  await page.getByRole('button', { name: 'Fråga', exact: true }).click()
+  await expect(page.getByText('Läser i lagtexterna…')).toBeVisible()
+  await expect(nested).toHaveCount(0)
+
+  release()
+  await expect(page.getByRole('alert')).toBeVisible()
+  await expect(nested).toHaveCount(0)
+})
