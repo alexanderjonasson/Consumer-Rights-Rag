@@ -108,7 +108,10 @@ def test_ask_rejects_empty_question(client: TestClient) -> None:
 
 @pytest.mark.parametrize(
     ("error", "status"),
-    [(GenerationTimeoutError("slow"), 504), (GenerationError("down"), 502)],
+    [
+        (GenerationTimeoutError("upstream says slow"), 504),
+        (GenerationError("upstream says req_123 failed"), 502),
+    ],
 )
 def test_ask_maps_model_errors(
     client: TestClient,
@@ -123,7 +126,8 @@ def test_ask_maps_model_errors(
     response = client.post("/ask", json={"question": "Får jag ångra köpet?"})
 
     assert response.status_code == status
-    assert response.json()["detail"] == str(error)
+    # The upstream error is for the server log, not for API clients
+    assert "upstream" not in response.json()["detail"]
 
 
 def test_ask_without_api_key_is_503(client: TestClient) -> None:
