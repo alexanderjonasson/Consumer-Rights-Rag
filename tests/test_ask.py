@@ -106,6 +106,11 @@ def test_ask_rejects_empty_question(client: TestClient) -> None:
     assert client.post("/ask", json={"question": ""}).status_code == 422
 
 
+def test_ask_rejects_whitespace_only_question(client: TestClient) -> None:
+    # Would otherwise embed a blank string and pay for a model call
+    assert client.post("/ask", json={"question": " \n\t "}).status_code == 422
+
+
 @pytest.mark.parametrize(
     ("error", "status"),
     [
