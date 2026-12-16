@@ -93,6 +93,36 @@ test('an example question is asked with one click', async ({ page }) => {
   await expect(page.getByLabel('Din fråga')).toHaveValue(asked)
 })
 
+test('an upload error is shown next to the upload form', async ({ page }) => {
+  await page.route('**/api/documents', (route) =>
+    route.request().method() === 'POST'
+      ? route.fulfill({ status: 415, json: { detail: 'only .pdf and .txt files are supported' } })
+      : route.fulfill({ json: [] }),
+  )
+
+  await page.goto('/')
+  await page.getByText('Lägg till en egen lagtext').click()
+  await page.getByLabel('PDF eller textfil').setInputFiles({
+    name: 'notes.docx',
+    mimeType: 'application/octet-stream',
+    buffer: Buffer.from('hej'),
+  })
+  await page.getByRole('button', { name: 'Ladda upp' }).click()
+
+  const upload = page.getByRole('group').filter({ hasText: 'Lägg till en egen lagtext' })
+  await expect(upload.getByRole('alert')).toHaveText('Bara PDF- och textfiler kan laddas upp.')
+})
+
+test('uploading without a file asks the user to choose one', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+
+  await page.goto('/')
+  await page.getByText('Lägg till en egen lagtext').click()
+  await page.getByRole('button', { name: 'Ladda upp' }).click()
+
+  await expect(page.getByRole('alert')).toHaveText('Välj en fil först.')
+})
+
 test('Enter that confirms an IME composition does not send the question', async ({ page }) => {
   await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
   let asks = 0
