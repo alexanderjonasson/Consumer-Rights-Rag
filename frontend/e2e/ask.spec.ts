@@ -79,3 +79,23 @@ test('an example question is asked with one click', async ({ page }) => {
   expect(asked).toBe('Hur länge har jag ångerrätt när jag handlar på nätet?')
   await expect(page.getByLabel('Din fråga')).toHaveValue(asked)
 })
+
+test('Enter that confirms an IME composition does not send the question', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+  let asks = 0
+  await page.route('**/api/ask', (route) => {
+    asks += 1
+    return route.fulfill({ json: { answer: 'Svar.', citations: [] } })
+  })
+
+  await page.goto('/')
+  const field = page.getByLabel('Din fråga')
+  await field.fill('ångerrätt')
+  await field.dispatchEvent('keydown', { key: 'Enter', isComposing: true })
+  await expect(page.getByText('Svar.')).toHaveCount(0)
+  expect(asks).toBe(0)
+
+  await field.press('Enter')
+  await expect(page.getByText('Svar.')).toBeVisible()
+  expect(asks).toBe(1)
+})
