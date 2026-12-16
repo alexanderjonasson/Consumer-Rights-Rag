@@ -1,3 +1,4 @@
+import logging
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Request, UploadFile
@@ -25,15 +26,21 @@ from consumer_rights_rag.retrieval import search
 app = FastAPI(title="Consumer Rights RAG")
 
 
-# Map model failures to clear HTTP errors in one place instead of try/except in each endpoint
+logger = logging.getLogger(__name__)
+
+
+# Map model failures to clear HTTP errors in one place instead of try/except in each endpoint.
+# The upstream error text can hold request ids and API details, so it goes to the log only.
 @app.exception_handler(GenerationTimeoutError)
 def generation_timeout(_: Request, error: GenerationTimeoutError) -> JSONResponse:
-    return JSONResponse(status_code=504, content={"detail": str(error)})
+    logger.warning("Model call timed out: %s", error)
+    return JSONResponse(status_code=504, content={"detail": "The language model timed out"})
 
 
 @app.exception_handler(GenerationError)
 def generation_failed(_: Request, error: GenerationError) -> JSONResponse:
-    return JSONResponse(status_code=502, content={"detail": str(error)})
+    logger.error("Model call failed: %s", error)
+    return JSONResponse(status_code=502, content={"detail": "The language model could not answer"})
 
 
 @app.exception_handler(GeneratorNotConfiguredError)
