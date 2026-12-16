@@ -49,6 +49,19 @@ test('a backend error is shown to the user', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText('Frågetjänsten är inte igång just nu.')
 })
 
+test('a failed document list is reported in the library, not as an empty library', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ status: 502, body: '' }))
+
+  await page.goto('/')
+
+  const library = page.getByRole('region', { name: 'Lagtexterna' })
+  await expect(library.getByRole('alert')).toHaveText(
+    'Det gick inte att hämta lagtexterna. Ladda om sidan för att försöka igen.',
+  )
+  await expect(page.getByText('Inga lagtexter är inlästa än')).toHaveCount(0)
+  await expect(page.getByText('Det gick inte att ta fram ett svar')).toHaveCount(0)
+})
+
 test('a question the laws do not cover gets a hint instead of sources', async ({ page }) => {
   await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/ask', (route) =>
@@ -100,6 +113,36 @@ test('status and error messages sit in a single live region each', async ({ page
   release()
   await expect(page.getByRole('alert')).toBeVisible()
   await expect(nested).toHaveCount(0)
+})
+
+test('an upload error is shown next to the upload form', async ({ page }) => {
+  await page.route('**/api/documents', (route) =>
+    route.request().method() === 'POST'
+      ? route.fulfill({ status: 415, json: { detail: 'only .pdf and .txt files are supported' } })
+      : route.fulfill({ json: [] }),
+  )
+
+  await page.goto('/')
+  await page.getByText('Lägg till en egen lagtext').click()
+  await page.getByLabel('PDF eller textfil').setInputFiles({
+    name: 'notes.docx',
+    mimeType: 'application/octet-stream',
+    buffer: Buffer.from('hej'),
+  })
+  await page.getByRole('button', { name: 'Ladda upp' }).click()
+
+  const upload = page.getByRole('group').filter({ hasText: 'Lägg till en egen lagtext' })
+  await expect(upload.getByRole('alert')).toHaveText('Bara PDF- och textfiler kan laddas upp.')
+})
+
+test('uploading without a file asks the user to choose one', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+
+  await page.goto('/')
+  await page.getByText('Lägg till en egen lagtext').click()
+  await page.getByRole('button', { name: 'Ladda upp' }).click()
+
+  await expect(page.getByRole('alert')).toHaveText('Välj en fil först.')
 })
 
 test('Enter that confirms an IME composition does not send the question', async ({ page }) => {

@@ -43,15 +43,19 @@ const errorMessage = (error: unknown) =>
 const App = () => {
   const [documents, setDocuments] = useState<DocumentOut[]>([])
   const [uploading, setUploading] = useState(false)
+  // Separate from `error` so it shows next to the upload form, not above the answer
+  const [uploadError, setUploadError] = useState<string | null>(null)
   const [question, setQuestion] = useState('')
   const [result, setResult] = useState<AskOut | null>(null)
   const [asking, setAsking] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  // Shown in the library itself: api.ts words its 502-504 messages for /ask
+  const [libraryFailed, setLibraryFailed] = useState(false)
 
   useEffect(() => {
     listDocuments()
       .then(setDocuments)
-      .catch((e: unknown) => setError(errorMessage(e)))
+      .catch(() => setLibraryFailed(true))
   }, [])
 
   const runAsk = async (text: string) => {
@@ -91,15 +95,19 @@ const App = () => {
     event.preventDefault()
     const form = event.currentTarget
     const file = new FormData(form).get('file')
-    if (!(file instanceof File) || file.size === 0) return
+    // With no file chosen the browser still sends an empty, nameless File
+    if (!(file instanceof File) || file.name === '') {
+      setUploadError('Välj en fil först.')
+      return
+    }
     setUploading(true)
-    setError(null)
+    setUploadError(null)
     try {
       const uploaded = await uploadDocument(file)
       setDocuments((current) => [...current, uploaded])
       form.reset()
     } catch (e) {
-      setError(errorMessage(e))
+      setUploadError(errorMessage(e))
     } finally {
       setUploading(false)
     }
@@ -209,7 +217,11 @@ const App = () => {
 
         <section className="library" aria-labelledby="docs-heading">
           <h2 id="docs-heading">Lagtexterna</h2>
-          {documents.length === 0 ? (
+          {libraryFailed ? (
+            <p role="alert" className="error">
+              Det gick inte att hämta lagtexterna. Ladda om sidan för att försöka igen.
+            </p>
+          ) : documents.length === 0 ? (
             <p className="muted">Inga lagtexter är inlästa än. Ladda upp en nedan.</p>
           ) : (
             <ul className="documents">
@@ -232,6 +244,11 @@ const App = () => {
               <button type="submit" disabled={uploading}>
                 {uploading ? 'Laddar upp…' : 'Ladda upp'}
               </button>
+              {uploadError && (
+                <p role="alert" className="error">
+                  {uploadError}
+                </p>
+              )}
             </form>
           </details>
         </section>
