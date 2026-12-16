@@ -162,54 +162,57 @@ const App = () => {
           </div>
         </section>
 
-        <div aria-live="polite" className="outcome">
-          {asking && (
-            <div className="searching" role="status">
-              <span className="searching-bar" aria-hidden="true" />
-              Läser i lagtexterna…
-            </div>
-          )}
-
+        <div className="outcome">
+          {/* Outside the polite region: an alert nested in aria-live can be read twice */}
           {error && (
             <p role="alert" className="error">
               {error}
             </p>
           )}
 
-          {result && (
-            <article className={notFound ? 'answer answer-empty' : 'answer'}>
-              <h2 className="visually-hidden">Svar</h2>
-              <p className="answer-text">{result.answer}</p>
-              {notFound && (
-                <p className="hint">
-                  Lagtexterna tar inte upp det här. Prova att fråga om köp, ångerrätt, reklamation
-                  eller tjänster som reparationer och hantverk.
-                </p>
-              )}
+          <div aria-live="polite">
+            {asking && (
+              <div className="searching">
+                <span className="searching-bar" aria-hidden="true" />
+                Läser i lagtexterna…
+              </div>
+            )}
 
-              {result.citations.length > 0 && (
-                <section className="sources" aria-labelledby="sources-heading">
-                  <h3 id="sources-heading">Det här bygger svaret på</h3>
-                  <ol>
-                    {result.citations.map((c, index) => (
-                      <li key={c.chunk_id} style={{ '--i': index } as CSSProperties}>
-                        <details>
-                          <summary>
-                            <span className="source-law">{lawName(c.document)}</span>
-                            <span className="source-meta">
-                              {sfsLabel(c.document)}
-                              {c.page !== null && `, sida ${c.page}`}, likhet {formatScore(c.score)}
-                            </span>
-                          </summary>
-                          <blockquote>{unwrap(c.text)}</blockquote>
-                        </details>
-                      </li>
-                    ))}
-                  </ol>
-                </section>
-              )}
-            </article>
-          )}
+            {result && (
+              <article className={notFound ? 'answer answer-empty' : 'answer'}>
+                <h2 className="visually-hidden">Svar</h2>
+                <p className="answer-text">{result.answer}</p>
+                {notFound && (
+                  <p className="hint">
+                    Lagtexterna tar inte upp det här. Prova att fråga om köp, ångerrätt, reklamation
+                    eller tjänster som reparationer och hantverk.
+                  </p>
+                )}
+
+                {result.citations.length > 0 && (
+                  <section className="sources" aria-labelledby="sources-heading">
+                    <h3 id="sources-heading">Det här bygger svaret på</h3>
+                    <ol>
+                      {result.citations.map((c, index) => (
+                        <li key={c.chunk_id} style={{ '--i': index } as CSSProperties}>
+                          <details>
+                            <summary>
+                              <span className="source-law">{lawName(c.document)}</span>
+                              <span className="source-meta">
+                                {sfsLabel(c.document)}
+                                {c.page !== null && `, sida ${c.page}`}, likhet {formatScore(c.score)}
+                              </span>
+                            </summary>
+                            <blockquote>{unwrap(c.text)}</blockquote>
+                          </details>
+                        </li>
+                      ))}
+                    </ol>
+                  </section>
+                )}
+              </article>
+            )}
+          </div>
         </div>
 
         <section className="library" aria-labelledby="docs-heading">
