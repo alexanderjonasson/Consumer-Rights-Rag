@@ -73,9 +73,10 @@ const App = () => {
     void runAsk(question)
   }
 
-  // Enter sends, Shift+Enter adds a line break
+  // Enter sends, Shift+Enter adds a line break. During IME composition Enter picks a
+  // candidate word instead, so it must not send.
   const handleKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
       event.preventDefault()
       void runAsk(question)
     }
