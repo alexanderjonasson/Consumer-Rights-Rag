@@ -57,7 +57,7 @@ cp .env.example .env   # then add your ANTHROPIC_API_KEY
 docker compose up --build
 ```
 
-Open http://localhost:8000 and upload the law texts from `data/laws/`. Uploading works without a key; asking questions needs one.
+Open http://localhost:8000 and upload the three `.txt` laws from `data/laws/`. `SFS2022-260.pdf` is the same law as `sfs-2022-260.txt`, kept to try PDF upload; uploading both puts konsumentköplagen in the library twice. Uploading works without a key; asking questions needs one.
 
 ## Develop
 
