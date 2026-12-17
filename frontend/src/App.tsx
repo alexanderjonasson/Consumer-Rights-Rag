@@ -118,7 +118,12 @@ const App = () => {
   return (
     <>
       <header className="masthead">
-        <span className="wordmark">Konsumenträtt</span>
+        <span className="wordmark">
+          <span className="wordmark-mark" aria-hidden="true">
+            §
+          </span>
+          Konsumenträtt
+        </span>
         <a href="https://github.com/alexanderjonasson/consumer-rights-rag">Källkod på GitHub</a>
       </header>
 
