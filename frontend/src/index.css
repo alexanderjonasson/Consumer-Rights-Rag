@@ -99,6 +99,15 @@ footer {
   letter-spacing: -0.01em;
 }
 
+/* The section sign from the icon, marked with the same highlighter as the sources */
+.wordmark-mark {
+  display: inline-block;
+  margin-right: 0.4rem;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+  background: var(--marker);
+}
+
 main {
   padding-bottom: 4rem;
 }
