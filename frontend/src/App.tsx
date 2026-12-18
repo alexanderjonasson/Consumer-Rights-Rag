@@ -124,12 +124,15 @@ const App = () => {
           </span>
           Konsumenträtt
         </span>
+        <span className="masthead-note">Utdrag ur svensk konsumentlag</span>
         <a href="https://github.com/alexanderjonasson/consumer-rights-rag">Källkod på GitHub</a>
       </header>
 
       <main>
         <section className="ask" aria-labelledby="ask-heading">
-          <h1 id="ask-heading">Vad säger lagen om ditt köp?</h1>
+          <h1 id="ask-heading">
+            Vad säger <span className="marked">lagen</span> om ditt köp?
+          </h1>
           <p className="lead">
             Fråga med egna ord. Svaret bygger bara på svensk konsumentlag och visar exakt vilka
             stycken det kommer ifrån.
@@ -232,10 +235,9 @@ const App = () => {
             <ul className="documents">
               {documents.map((d) => (
                 <li key={d.id}>
+                  <span className="sfs">{sfsLabel(d.filename)}</span>
                   <span>{lawName(d.filename)}</span>
-                  <span className="muted">
-                    {sfsLabel(d.filename)}, {d.chunk_count} stycken
-                  </span>
+                  <span className="muted">{d.chunk_count} stycken</span>
                 </li>
               ))}
             </ul>

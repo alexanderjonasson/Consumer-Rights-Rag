@@ -23,7 +23,9 @@ test('asking a question shows the answer and an expandable source', async ({ pag
   )
 
   await page.goto('/')
-  await expect(page.getByText('SFS 2005:59, 52 stycken')).toBeVisible()
+  const library = page.getByRole('region', { name: 'Lagtexterna' })
+  await expect(library.getByText('SFS 2005:59')).toBeVisible()
+  await expect(library.getByText('52 stycken')).toBeVisible()
 
   await page.getByLabel('Din fråga').fill('Hur länge har jag ångerrätt?')
   await page.getByRole('button', { name: 'Fråga' }).click()
