@@ -81,14 +81,22 @@ footer {
   margin-inline: auto;
 }
 
+/* Set like the head of a printed statute: a heavy rule over a thin one */
 .masthead {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
   gap: 1rem;
-  padding-block: 1.5rem;
+  padding-block: 1.5rem 0.9rem;
+  border-bottom: 4px double var(--ink);
   font-size: 0.875rem;
   color: var(--slate);
+}
+.masthead a {
+  margin-left: auto;
+}
+.masthead-note {
+  font-variant: all-small-caps;
+  letter-spacing: 0.06em;
 }
 
 .wordmark {
@@ -134,6 +142,22 @@ h1 {
   line-height: 1.04;
   letter-spacing: -0.025em;
   text-wrap: balance;
+}
+
+/* The highlighter pen: drawn under the word once, as if someone marked it */
+.marked,
+.source-law {
+  background: linear-gradient(var(--marker), var(--marker)) no-repeat 0 88% / 100% 0.38em;
+}
+.marked {
+  padding-inline: 0.04em;
+  margin-inline: -0.04em;
+}
+
+@keyframes mark {
+  from {
+    background-size: 0 0.38em;
+  }
 }
 
 .lead {
@@ -375,6 +399,7 @@ button:disabled {
 }
 
 .source-law {
+  justify-self: start; /* the marker covers the name, not the whole row */
   font-weight: 600;
 }
 .source-meta {
@@ -438,13 +463,22 @@ blockquote {
   padding: 0;
   list-style: none;
 }
+/* A register, as at the front of a law book: number, title, size */
+.documents {
+  border-top: 1px solid var(--ink);
+}
 .documents li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
+  display: grid;
+  grid-template-columns: 7.5rem 1fr auto;
+  align-items: baseline;
   gap: 0.25rem 1rem;
   padding: 0.6rem 0;
   border-bottom: 1px solid var(--rule);
+}
+.documents .sfs {
+  font-family: var(--serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--slate);
 }
 .documents .muted {
   font-size: 0.875rem;
@@ -493,7 +527,27 @@ blockquote {
 
 /* --- small screens and reduced motion ------------------------------- */
 
+@media (prefers-reduced-motion: no-preference) {
+  .marked {
+    animation: mark 700ms var(--ease-out) 350ms both;
+  }
+  /* Each source is marked after it has settled into the list */
+  .source-law {
+    animation: mark 600ms var(--ease-out) both;
+    animation-delay: calc(420ms + var(--i, 0) * 160ms);
+  }
+}
+
 @media (max-width: 34rem) {
+  .masthead-note {
+    display: none;
+  }
+  .documents li {
+    grid-template-columns: 1fr auto;
+  }
+  .documents .sfs {
+    grid-column: 1 / -1;
+  }
   .ask-form {
     flex-direction: column;
     align-items: stretch;
