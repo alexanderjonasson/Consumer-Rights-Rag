@@ -1,6 +1,6 @@
 # 0004: Fixed-size character chunking with overlap, per page
 
-**Status.** Accepted. 1000/200 beat 500/100 on hit@5 (0.80 vs 0.64), see ADR 0007. One chunk per § (`chunk_by_section`, 2026-12-14: 262 chunks, mean 535 characters) tied at hit@5 (0.80 vs 0.80) and hit@3 moved by one question (0.64 vs 0.60); two questions were gained and two lost. That is noise on 25 questions, so the app keeps fixed-size chunks and § chunking stays an eval config (`--config section`).
+**Status.** Accepted, but the reason has changed (2026-12-24). 1000/200 was chosen because it beat 500/100 on hit@5 (0.80 vs 0.64). That came from Windows line breaks in the law files (ADR 0007). Measured again, they tie at 0.72, and 500/100 is ahead at hit@3 (0.64 vs 0.52). 1000/200 stays until the sizes are compared on more questions. One chunk per § (`chunk_by_section`, 259 chunks, mean 526 characters) also ties at hit@5 (0.72) and is ahead at hit@3 (0.64 vs 0.52); at hit@5, four questions are gained and four lost. That is noise on 25 questions, so the app keeps fixed-size chunks and § chunking stays an eval config (`--config section`).
 
 **Context.** Laws are too long to embed as one vector, and the model (ADR 0003) truncates input after 512 tokens. Citations must point to an exact page and character range.
 

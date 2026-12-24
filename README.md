@@ -27,19 +27,20 @@ The frontend shows the answer with numbered sources; click a source to read the 
 
 ## Evaluation
 
-31 questions written the way a consumer would ask them, over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable and 6 about things the laws do not cover. Each answerable question has a short verbatim quote from the law as ground truth, so the score does not depend on how the text is chunked. Measured 2026-12-10:
+31 questions written the way a consumer would ask them, over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable and 6 about things the laws do not cover. Each answerable question has a short verbatim quote from the law as ground truth, so the score does not depend on how the text is chunked. hit@5 was measured 2026-12-24, the other rows 2026-12-10, before a fix of how line breaks are read (see below). They have not been measured again, since that costs money:
 
 | Metric | Result |
 |---|---|
-| hit@5 (right passage among the 5 retrieved) | 0.80 |
+| hit@5 (right passage among the 5 retrieved) | 0.72 |
 | Refuses questions outside the laws | 6/6 |
 | Wrongly refuses answerable questions | 3/25 |
 | Citation correctness | 0.91 |
 | Groundedness (LLM judge, `claude-haiku-5-5`) | 0.95 |
 
-- 1000-character chunks beat 500 (hit@5 0.80 vs 0.64), so 1000 is the default.
+- The first number was 0.80, and it was wrong. Git on Windows gave the laws two-character line breaks, which moved every chunk border, so the same laws scored 0.80 there and 0.72 on GitHub. Line breaks are now made the same when a file is read, and both give 0.72.
+- 1000-character chunks looked better than 500 before that fix (hit@5 0.80 vs 0.64). Now they tie at 0.72, and 500 is ahead at hit@3 (0.64 vs 0.52). 1000 is still the default until it is tested on more questions.
 - All three wrong refusals happened when retrieval missed the passage: the model declined rather than guessed. Retrieval is the part to improve next.
-- A full run of 31 questions cost about 0.52 USD. CI runs the free retrieval part on every push and fails if hit@5 drops below 0.70. GitHub's runner measures 0.72 with the same code and data, because the scores are close enough that hardware differences reorder a few results ([ADR 0007](docs/adr/0007-evaluation-suite.md)).
+- A full run of 31 questions cost about 0.52 USD. CI runs the free retrieval part on every push and fails if hit@5 drops below 0.70.
 
 Details and trade-offs: [ADR 0007](docs/adr/0007-evaluation-suite.md). Rerun it:
 
@@ -88,7 +89,7 @@ Each non-trivial choice has a short record with the alternatives considered:
 
 ## Limitations
 
-- One question in five still misses the right passage at retrieval. Splitting by § instead of by character count did not change that (hit@5 0.80 both ways, ADR 0004), so the next thing to try is a larger embedding model or combining vector search with keyword search.
+- More than one question in four misses the right passage at retrieval. Splitting by § instead of by character count did not change that (hit@5 0.72 both ways, ADR 0004), so the next thing to try is a larger embedding model or combining vector search with keyword search.
 - The 25 answerable questions give coarse numbers: one question moves a score by 4 points.
 - PDFs keep page headers and line numbers, which hurt search; the evaluation uses the plain-text laws from riksdagen.se.
 - Uploads have no authentication. This is a portfolio project, not a hosted service.

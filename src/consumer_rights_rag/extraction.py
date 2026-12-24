@@ -8,6 +8,14 @@ class UnsupportedFileError(ValueError):
     pass
 
 
+def clean(text: str) -> str:
+    # PostgreSQL text columns cannot store NUL characters, which some PDFs contain
+    text = text.replace("\x00", "")
+    # Windows ends lines with two characters. The chunker counts characters, so the same
+    # law would be cut in other places and give other search results.
+    return text.replace("\r\n", "\n").replace("\r", "\n")
+
+
 def extract_pages(filename: str, data: bytes) -> list[tuple[int | None, str]]:
     """Return (page_number, text) pairs. PDF pages start at 1; plain text has no pages."""
     name = filename.lower()
@@ -26,5 +34,4 @@ def extract_pages(filename: str, data: bytes) -> list[tuple[int | None, str]]:
     else:
         raise UnsupportedFileError("only .pdf and .txt files are supported")
 
-    # PostgreSQL text columns cannot store NUL characters, which some PDFs contain
-    return [(number, text.replace("\x00", "")) for number, text in pages]
+    return [(number, clean(text)) for number, text in pages]
