@@ -1,11 +1,24 @@
-import { useEffect, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
-import { ask, listDocuments, uploadDocument, type AskOut, type DocumentOut } from './api'
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
+import {
+  ask,
+  IS_DEMO,
+  listDocuments,
+  RECORDED_ANSWERS,
+  RECORDED_DATE,
+  uploadDocument,
+  type AskOut,
+  type DocumentOut,
+} from './api'
 
-const EXAMPLES = [
-  'Hur länge har jag ångerrätt när jag handlar på nätet?',
-  'Min telefon gick sönder efter ett år. Kan jag reklamera?',
-  'Hantverkaren blev klar flera veckor för sent. Vad gäller?',
-]
+const EXAMPLES = IS_DEMO
+  ? RECORDED_ANSWERS.map((answer) => answer.question)
+  : [
+      'Vem betalar returfrakten om jag ångrar ett köp på nätet?',
+      'Får jag häva köpet om leveransen är försenad?',
+      'Hur mycket får en hantverkare gå över ett ungefärligt pris?',
+    ]
+
+const REPO_URL = 'https://github.com/alexanderjonasson/consumer-rights-rag'
 
 const LAW_NAMES: Record<string, string> = {
   '2022:260': 'Konsumentköplagen',
@@ -54,6 +67,12 @@ const App = () => {
       .then(setDocuments)
       .catch(() => setLibraryFailed(true))
   }, [])
+
+  // The list of recorded questions is long, so the answer would show up below the screen
+  const outcome = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (IS_DEMO && result) outcome.current?.scrollIntoView()
+  }, [result])
 
   const runAsk = async (text: string) => {
     if (!text.trim() || asking) return
@@ -120,7 +139,7 @@ const App = () => {
           Konsumenträtt
         </span>
         <span className="masthead-note">Utdrag ur svensk konsumentlag</span>
-        <a href="https://github.com/alexanderjonasson/consumer-rights-rag">Källkod på GitHub</a>
+        <a href={REPO_URL}>Källkod på GitHub</a>
       </header>
 
       <main>
@@ -129,30 +148,40 @@ const App = () => {
             Vad säger <span className="marked">lagen</span> om ditt köp?
           </h1>
           <p className="lead">
-            Fråga med egna ord. Svaret bygger bara på svensk konsumentlag och visar exakt vilka
-            stycken det kommer ifrån.
+            {IS_DEMO ? 'Välj en fråga.' : 'Fråga med egna ord.'} Svaret bygger bara på svensk
+            konsumentlag och visar exakt vilka stycken det kommer ifrån.
           </p>
 
-          <form onSubmit={handleAsk} className="ask-form">
-            <label htmlFor="question" className="visually-hidden">
-              Din fråga
-            </label>
-            <textarea
-              id="question"
-              value={question}
-              onChange={(e) => setQuestion(e.target.value)}
-              onKeyDown={handleKeyDown}
-              maxLength={2000}
-              rows={2}
-              placeholder="Skriv din fråga här"
-            />
-            <button type="submit" disabled={asking || !question.trim()}>
-              {asking ? 'Söker…' : 'Fråga'}
-            </button>
-          </form>
+          {IS_DEMO && (
+            <p className="demo-note">
+              Det här är en demo med svar som Claude gav den {RECORDED_DATE}. De är inspelade och
+              inte ändrade. Vill du ställa egna frågor kan du{' '}
+              <a href={`${REPO_URL}#run-with-docker`}>köra projektet på din dator</a>.
+            </p>
+          )}
+
+          {!IS_DEMO && (
+            <form onSubmit={handleAsk} className="ask-form">
+              <label htmlFor="question" className="visually-hidden">
+                Din fråga
+              </label>
+              <textarea
+                id="question"
+                value={question}
+                onChange={(e) => setQuestion(e.target.value)}
+                onKeyDown={handleKeyDown}
+                maxLength={2000}
+                rows={2}
+                placeholder="Skriv din fråga här"
+              />
+              <button type="submit" disabled={asking || !question.trim()}>
+                {asking ? 'Söker…' : 'Fråga'}
+              </button>
+            </form>
+          )}
 
           <div className="examples">
-            <span id="examples-label">Prova till exempel</span>
+            <span id="examples-label">{IS_DEMO ? 'Inspelade frågor' : 'Prova till exempel'}</span>
             <ul aria-labelledby="examples-label">
               {EXAMPLES.map((example) => (
                 <li key={example}>
@@ -162,10 +191,18 @@ const App = () => {
                 </li>
               ))}
             </ul>
+            {IS_DEMO && (
+              <p className="hint">
+                De två sista visar var det tar stopp. Sökningen missar paragrafen som säger att
+                ångerfristen är 14 dagar, och lagarna här handlar inte om flyg. I ett test med 25
+                frågor hittades rätt stycke för{' '}
+                <a href={`${REPO_URL}#evaluation`}>18 av dem</a>.
+              </p>
+            )}
           </div>
         </section>
 
-        <div className="outcome">
+        <div className="outcome" ref={outcome}>
           {/* Outside the polite region: an alert nested in aria-live can be read twice */}
           {error && (
             <p role="alert" className="error">
@@ -183,7 +220,11 @@ const App = () => {
 
             {result && (
               <article className={result.status === 'answered' ? 'answer' : 'answer answer-empty'}>
-                <h2 className="visually-hidden">Svar</h2>
+                {IS_DEMO ? (
+                  <h2 className="asked">{question}</h2>
+                ) : (
+                  <h2 className="visually-hidden">Svar</h2>
+                )}
                 <p className="answer-text">{result.answer}</p>
                 {result.status === 'not_found' && (
                   <p className="hint">
@@ -241,21 +282,23 @@ const App = () => {
             </ul>
           )}
 
-          <details className="upload">
-            <summary>Lägg till en egen lagtext</summary>
-            <form onSubmit={handleUpload} className="upload-form">
-              <label htmlFor="file">PDF eller textfil</label>
-              <input id="file" name="file" type="file" accept=".pdf,.txt" />
-              <button type="submit" disabled={uploading}>
-                {uploading ? 'Laddar upp…' : 'Ladda upp'}
-              </button>
-              {uploadError && (
-                <p role="alert" className="error">
-                  {uploadError}
-                </p>
-              )}
-            </form>
-          </details>
+          {!IS_DEMO && (
+            <details className="upload">
+              <summary>Lägg till en egen lagtext</summary>
+              <form onSubmit={handleUpload} className="upload-form">
+                <label htmlFor="file">PDF eller textfil</label>
+                <input id="file" name="file" type="file" accept=".pdf,.txt" />
+                <button type="submit" disabled={uploading}>
+                  {uploading ? 'Laddar upp…' : 'Ladda upp'}
+                </button>
+                {uploadError && (
+                  <p role="alert" className="error">
+                    {uploadError}
+                  </p>
+                )}
+              </form>
+            </details>
+          )}
         </section>
       </main>
 

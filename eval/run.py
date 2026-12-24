@@ -20,7 +20,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from consumer_rights_rag.config import get_settings
-from consumer_rights_rag.embedding import get_embedder
+from consumer_rights_rag.embedding import Embedder, get_embedder
 from consumer_rights_rag.generation import (
     ClaudeGenerator,
     GenerationError,
@@ -150,18 +150,14 @@ def prepare_database(url: str) -> None:
     command.upgrade(config, "head")
 
 
-def run_config(
+def load_laws(
     session: Session,
-    golden: list[dict[str, object]],
+    embedder: Embedder,
     *,
     chunk_size: int,
     chunk_overlap: int,
-    by_section: bool,
-    top_k: int,
-    generator: ClaudeGenerator | None,
-    judge: Judge | None,
-) -> list[QuestionResult]:
-    embedder = get_embedder()
+    by_section: bool = False,
+) -> None:
     session.execute(text("TRUNCATE documents RESTART IDENTITY CASCADE"))
     session.commit()
     for name in LAWS:
@@ -175,6 +171,27 @@ def run_config(
             chunk_overlap=chunk_overlap,
             by_section=by_section,
         )
+
+
+def run_config(
+    session: Session,
+    golden: list[dict[str, object]],
+    *,
+    chunk_size: int,
+    chunk_overlap: int,
+    by_section: bool,
+    top_k: int,
+    generator: ClaudeGenerator | None,
+    judge: Judge | None,
+) -> list[QuestionResult]:
+    embedder = get_embedder()
+    load_laws(
+        session,
+        embedder,
+        chunk_size=chunk_size,
+        chunk_overlap=chunk_overlap,
+        by_section=by_section,
+    )
 
     rows = []
     for item in golden:

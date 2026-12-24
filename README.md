@@ -86,6 +86,7 @@ Each non-trivial choice has a short record with the alternatives considered:
 6. [Answer generation with Claude](docs/adr/0006-answer-generation-with-claude.md): structured output and checked citations
 7. [Evaluation suite](docs/adr/0007-evaluation-suite.md) and the chunk size it chose
 8. [One container and a CI with no paid calls](docs/adr/0008-single-container-and-ci.md)
+9. [A public demo with recorded answers](docs/adr/0009-recorded-public-demo.md), so visitors cost nothing
 
 ## Limitations
 
