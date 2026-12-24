@@ -1,6 +1,6 @@
 # 0003: Local embedding model — multilingual-e5-small via fastembed
 
-**Status.** Accepted (2026-12-10). The e5-large comparison is deferred: it needs a 1024-dim column and a migration; e5-small reaches hit@5 0.80 (ADR 0007). Smoke test (2026-12-10, 3 everyday questions vs 4 law-style sentences): 384 dims confirmed, model files 487 MB, 7 texts embedded in 0.04 s on CPU. Top hit correct for 1 of 3 questions; the unrelated sentence always ranked last, but all scores fell between 0.75 and 0.86. Too small a test to choose a model on.
+**Status.** Accepted (2026-12-10). The e5-large comparison is deferred: it needs a 1024-dim column and a migration; e5-small reaches hit@5 0.72 (ADR 0007). Smoke test (2026-12-10, 3 everyday questions vs 4 law-style sentences): 384 dims confirmed, model files 487 MB, 7 texts embedded in 0.04 s on CPU. Top hit correct for 1 of 3 questions; the unrelated sentence always ranked last, but all scores fell between 0.75 and 0.86. Too small a test to choose a model on.
 
 **Context.** Documents and questions are in Swedish. Embeddings must be free to compute (no API key, no cost in CI) and run on a laptop CPU.
 

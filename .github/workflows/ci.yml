@@ -50,8 +50,7 @@ jobs:
           path: /home/runner/.cache/fastembed
           key: fastembed-multilingual-e5-small
 
-      # Regression gate. GitHub's runner measures 0.72 where the dev machine measures 0.80 with
-      # identical code, model and libraries: runner hardware reorders near-tied results (ADR 0007)
+      # Regression gate: hit@5 is 0.72, and one question moves it by 0.04 (ADR 0007)
       - run: uv run python -m eval.run --config chunk1000 --min-hit-at-k 0.70
 
       - uses: actions/upload-artifact@v7
