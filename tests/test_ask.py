@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from consumer_rights_rag.generation import (
     NOT_FOUND_ANSWER,
+    UNSOURCED_ANSWER,
     ClaudeGenerator,
     GeneratedAnswer,
     GenerationError,
@@ -73,6 +74,7 @@ def test_ask_returns_only_cited_chunks(
 
     assert response.status_code == 200
     body = response.json()
+    assert body["status"] == "answered"
     assert body["answer"] == "Du får ångra."
     assert [c["chunk_id"] for c in body["citations"]] == [ids[1]]
     assert body["citations"][0]["text"] == "ett"
@@ -90,7 +92,24 @@ def test_ask_not_found_has_no_citations(
 
     body = client.post("/ask", json={"question": "Vad kostar en pizza?"}).json()
 
-    assert body == {"answer": NOT_FOUND_ANSWER, "citations": []}
+    assert body == {"status": "not_found", "answer": NOT_FOUND_ANSWER, "citations": []}
+
+
+@pytest.mark.parametrize("cited_chunk_ids", [[], [999]])  # 999 was never sent to the model
+def test_ask_withholds_an_answer_without_a_source(
+    client: TestClient,
+    db_session: Session,
+    fake_generator: FakeGenerator,
+    cited_chunk_ids: list[int],
+) -> None:
+    add_chunks(db_session, ["noll"])
+    fake_generator.answer = GeneratedAnswer(
+        answer="Du har tio års garanti.", cited_chunk_ids=cited_chunk_ids
+    )
+
+    body = client.post("/ask", json={"question": "Hur lång är garantin?"}).json()
+
+    assert body == {"status": "unsourced", "answer": UNSOURCED_ANSWER, "citations": []}
 
 
 def test_ask_with_no_documents_skips_the_model(
@@ -98,7 +117,7 @@ def test_ask_with_no_documents_skips_the_model(
 ) -> None:
     body = client.post("/ask", json={"question": "Får jag ångra köpet?"}).json()
 
-    assert body == {"answer": NOT_FOUND_ANSWER, "citations": []}
+    assert body == {"status": "not_found", "answer": NOT_FOUND_ANSWER, "citations": []}
     assert fake_generator.calls == []
 
 

@@ -9,7 +9,12 @@ export type Citation = {
   score: number
 }
 
-export type AskOut = { answer: string; citations: Citation[] }
+export type AskOut = {
+  // unsourced: the model answered without a source, so the backend withholds the answer
+  status: 'answered' | 'not_found' | 'unsourced'
+  answer: string
+  citations: Citation[]
+}
 
 // What the user reads for each error status (the backend's detail text is for developers)
 const STATUS_MESSAGES: Record<number, string> = {

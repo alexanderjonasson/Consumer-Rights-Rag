@@ -13,10 +13,13 @@ from consumer_rights_rag.embedding import Embedder, get_embedder
 from consumer_rights_rag.extraction import UnsupportedFileError
 from consumer_rights_rag.generation import (
     NOT_FOUND_ANSWER,
+    UNSOURCED_ANSWER,
+    AnswerStatus,
     GenerationError,
     GenerationTimeoutError,
     Generator,
     GeneratorNotConfiguredError,
+    answer_status,
     get_generator,
 )
 from consumer_rights_rag.ingestion import NoTextError, ingest_document
@@ -70,6 +73,7 @@ class Citation(BaseModel):
 
 
 class AskOut(BaseModel):
+    status: AnswerStatus
     answer: str
     citations: list[Citation]
 
@@ -129,18 +133,24 @@ def ask(
 ) -> AskOut:
     passages = search(session, embedder.embed_query(body.question), k=settings.top_k)
     if not passages:  # nothing uploaded yet: no need to pay for a model call
-        return AskOut(answer=NOT_FOUND_ANSWER, citations=[])
+        return AskOut(status="not_found", answer=NOT_FOUND_ANSWER, citations=[])
 
     generated = generator.generate(body.question, passages)
     # Keep only ids we actually sent, so the model cannot cite a chunk it never saw
-    cited = set(generated.cited_chunk_ids)
+    cited = [p for p in passages if p.chunk_id in generated.cited_chunk_ids]
+    status = answer_status(generated.answer, cited)
+    if status == "not_found":
+        return AskOut(status=status, answer=NOT_FOUND_ANSWER, citations=[])
+    if status == "unsourced":  # legal information nobody can check is not shown
+        logger.warning("Withheld an answer without a source")
+        return AskOut(status=status, answer=UNSOURCED_ANSWER, citations=[])
     return AskOut(
+        status=status,
         answer=generated.answer,
         citations=[
             Citation(
                 document=p.document, chunk_id=p.chunk_id, page=p.page, text=p.text, score=p.score
             )
-            for p in passages
-            if p.chunk_id in cited
+            for p in cited
         ],
     )

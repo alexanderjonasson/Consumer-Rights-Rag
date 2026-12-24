@@ -8,6 +8,7 @@ test('asking a question shows the answer and an expandable source', async ({ pag
   await page.route('**/api/ask', (route) =>
     route.fulfill({
       json: {
+        status: 'answered',
         answer: 'Du har 14 dagars ångerrätt.',
         citations: [
           {
@@ -67,7 +68,7 @@ test('a failed document list is reported in the library, not as an empty library
 test('a question the laws do not cover gets a hint instead of sources', async ({ page }) => {
   await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/ask', (route) =>
-    route.fulfill({ json: { answer: 'Det hittades inte i dokumenten.', citations: [] } }),
+    route.fulfill({ json: { status: 'not_found', answer: 'Det hittades inte i dokumenten.', citations: [] } }),
   )
 
   await page.goto('/')
@@ -79,12 +80,28 @@ test('a question the laws do not cover gets a hint instead of sources', async ({
   await expect(page.getByRole('region', { name: 'Det här bygger svaret på' })).toHaveCount(0)
 })
 
+test('an answer without a source is withheld and says why', async ({ page }) => {
+  await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+  const answer = 'Svaret visas inte, eftersom det saknar källa i lagtexterna.'
+  await page.route('**/api/ask', (route) =>
+    route.fulfill({ json: { status: 'unsourced', answer, citations: [] } }),
+  )
+
+  await page.goto('/')
+  await page.getByLabel('Din fråga').fill('Hur lång är garantin?')
+  await page.getByRole('button', { name: 'Fråga', exact: true }).click()
+
+  await expect(page.getByText(answer)).toBeVisible()
+  await expect(page.getByText('Prova att ställa frågan på ett annat sätt.')).toBeVisible()
+  await expect(page.getByText('Lagtexterna tar inte upp det här.')).toHaveCount(0)
+})
+
 test('an example question is asked with one click', async ({ page }) => {
   await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
   let asked = ''
   await page.route('**/api/ask', (route) => {
     asked = (route.request().postDataJSON() as { question: string }).question
-    return route.fulfill({ json: { answer: 'Du har 14 dagars ångerrätt.', citations: [] } })
+    return route.fulfill({ json: { status: 'answered', answer: 'Du har 14 dagars ångerrätt.', citations: [] } })
   })
 
   await page.goto('/')
@@ -152,7 +169,7 @@ test('Enter that confirms an IME composition does not send the question', async 
   let asks = 0
   await page.route('**/api/ask', (route) => {
     asks += 1
-    return route.fulfill({ json: { answer: 'Svar.', citations: [] } })
+    return route.fulfill({ json: { status: 'answered', answer: 'Svar.', citations: [] } })
   })
 
   await page.goto('/')

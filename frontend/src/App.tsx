@@ -1,9 +1,6 @@
 import { useEffect, useState, type CSSProperties, type FormEvent, type KeyboardEvent } from 'react'
 import { ask, listDocuments, uploadDocument, type AskOut, type DocumentOut } from './api'
 
-// Must match NOT_FOUND_ANSWER in src/consumer_rights_rag/generation.py
-const NOT_FOUND_ANSWER = 'Det hittades inte i dokumenten.'
-
 const EXAMPLES = [
   'Hur länge har jag ångerrätt när jag handlar på nätet?',
   'Min telefon gick sönder efter ett år. Kan jag reklamera?',
@@ -113,8 +110,6 @@ const App = () => {
     }
   }
 
-  const notFound = result?.answer.trim() === NOT_FOUND_ANSWER
-
   return (
     <>
       <header className="masthead">
@@ -187,14 +182,17 @@ const App = () => {
             )}
 
             {result && (
-              <article className={notFound ? 'answer answer-empty' : 'answer'}>
+              <article className={result.status === 'answered' ? 'answer' : 'answer answer-empty'}>
                 <h2 className="visually-hidden">Svar</h2>
                 <p className="answer-text">{result.answer}</p>
-                {notFound && (
+                {result.status === 'not_found' && (
                   <p className="hint">
                     Lagtexterna tar inte upp det här. Prova att fråga om köp, ångerrätt, reklamation
                     eller tjänster som reparationer och hantverk.
                   </p>
+                )}
+                {result.status === 'unsourced' && (
+                  <p className="hint">Prova att ställa frågan på ett annat sätt.</p>
                 )}
 
                 {result.citations.length > 0 && (
