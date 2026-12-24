@@ -1,3 +1,5 @@
+import demo from './demo.json'
+
 // Mirrors the response models in src/consumer_rights_rag/main.py
 export type DocumentOut = { id: number; filename: string; chunk_count: number }
 
@@ -15,6 +17,12 @@ export type AskOut = {
   answer: string
   citations: Citation[]
 }
+
+// `vite build --mode demo` makes the public demo: recorded answers, no backend, no cost
+export const IS_DEMO = import.meta.env.MODE === 'demo'
+// Behind IS_DEMO, so the normal build leaves the recording out
+export const RECORDED_ANSWERS = (IS_DEMO ? demo.answers : []) as (AskOut & { question: string })[]
+export const RECORDED_DATE = IS_DEMO ? demo.recorded : ''
 
 // What the user reads for each error status (the backend's detail text is for developers)
 const STATUS_MESSAGES: Record<number, string> = {
@@ -36,7 +44,7 @@ const readJson = async <T>(response: Response): Promise<T> => {
 }
 
 export const listDocuments = async (): Promise<DocumentOut[]> =>
-  readJson(await fetch('/api/documents'))
+  IS_DEMO ? demo.documents : readJson(await fetch('/api/documents'))
 
 export const uploadDocument = async (file: File): Promise<DocumentOut> => {
   const form = new FormData()
@@ -44,11 +52,17 @@ export const uploadDocument = async (file: File): Promise<DocumentOut> => {
   return readJson(await fetch('/api/documents', { method: 'POST', body: form }))
 }
 
-export const ask = async (question: string): Promise<AskOut> =>
-  readJson(
+export const ask = async (question: string): Promise<AskOut> => {
+  if (IS_DEMO) {
+    const recorded = RECORDED_ANSWERS.find((answer) => answer.question === question)
+    if (!recorded) throw new Error('Frågan är inte inspelad.')
+    return recorded
+  }
+  return readJson(
     await fetch('/api/ask', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ question }),
     }),
   )
+}

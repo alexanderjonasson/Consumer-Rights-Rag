@@ -98,6 +98,7 @@ test('an answer without a source is withheld and says why', async ({ page }) => 
 
 test('an example question is asked with one click', async ({ page }) => {
   await page.route('**/api/documents', (route) => route.fulfill({ json: [] }))
+  const question = 'Vem betalar returfrakten om jag ångrar ett köp på nätet?'
   let asked = ''
   await page.route('**/api/ask', (route) => {
     asked = (route.request().postDataJSON() as { question: string }).question
@@ -105,10 +106,10 @@ test('an example question is asked with one click', async ({ page }) => {
   })
 
   await page.goto('/')
-  await page.getByRole('button', { name: /ångerrätt när jag handlar på nätet/ }).click()
+  await page.getByRole('button', { name: question }).click()
 
   await expect(page.getByText('Du har 14 dagars ångerrätt.')).toBeVisible()
-  expect(asked).toBe('Hur länge har jag ångerrätt när jag handlar på nätet?')
+  expect(asked).toBe(question)
   await expect(page.getByLabel('Din fråga')).toHaveValue(asked)
 })
 
