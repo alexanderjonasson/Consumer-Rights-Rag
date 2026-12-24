@@ -4,7 +4,7 @@
 
 **Context.** Changes to chunking, top-k or prompt must be judged by numbers, not by trying a few questions. The suite must run locally, and the paid part must be optional.
 
-**Decision.** `eval/golden.jsonl` holds 31 consumer-worded questions over the three consolidated laws (riksdagen.se text): 25 answerable, 6 unanswerable. Each answerable question carries a verbatim evidence snippet of at most 100 characters, checked against the law text by a test. A retrieved chunk is a hit if it contains the snippet (whitespace-insensitive), so ground truth does not depend on chunk boundaries. Metrics: hit@k (free); with `--generate`: refusal rate on unanswerable, false refusals, citation correctness (a cited chunk contains the evidence), groundedness by a `claude-haiku-5-5` judge. Results go to `eval/results/`. The eval uses its own database, `rag_eval`.
+**Decision.** `eval/golden.jsonl` holds 31 consumer-worded questions over the three consolidated laws (riksdagen.se text): 25 answerable, 6 unanswerable. Each answerable question carries a verbatim evidence snippet of at most 100 characters, checked against the law text by a test. A retrieved chunk is a hit if it contains the snippet (whitespace-insensitive), so ground truth does not depend on chunk boundaries. Metrics: hit@k (free); with `--generate`: refusal rate on unanswerable, false refusals, answers without a source (counted as refusals until 2026-12-24; the run below had none), citation correctness (a cited chunk contains the evidence), groundedness by a `claude-haiku-5-5` judge. Results go to `eval/results/`. The eval uses its own database, `rag_eval`.
 
 **Results (e5-small, 20 % overlap, 2026-12-24).** Both the dev machine and GitHub's runner give 0.72 for 1000 characters.
 

@@ -46,6 +46,22 @@ def test_summarize_computes_each_metric_on_the_right_subset() -> None:
     assert summary["errors"] == 1
 
 
+def test_summarize_reports_answers_without_a_source_apart_from_refusals() -> None:
+    rows = [
+        row(hit=True, refused=False, unsourced=False, citation_correct=True, grounded=True),
+        row(hit=True, refused=False, unsourced=True),
+        row(answerable=False, hit=None, refused=True, unsourced=False),
+        row(answerable=False, hit=None, refused=False, unsourced=True),
+    ]
+
+    summary = summarize(rows)
+
+    assert summary["unsourced_rate"] == 0.5
+    assert summary["false_refusal_rate_answerable"] == 0.0
+    assert summary["refusal_rate_unanswerable"] == 0.5
+    assert summary["citation_correctness"] == 1.0  # only answers the user would see
+
+
 def test_summarize_retrieval_only_leaves_answer_metrics_empty() -> None:
     summary = summarize([row(hit=True), row(hit=False), row(answerable=False, hit=None)])
 

@@ -22,9 +22,9 @@ from sqlalchemy.orm import Session
 from consumer_rights_rag.config import get_settings
 from consumer_rights_rag.embedding import get_embedder
 from consumer_rights_rag.generation import (
-    NOT_FOUND_ANSWER,
     ClaudeGenerator,
     GenerationError,
+    answer_status,
     build_user_message,
 )
 from consumer_rights_rag.ingestion import ingest_document
@@ -56,6 +56,7 @@ class QuestionResult:
     answer: str | None = None
     cited_ids: list[int] = field(default_factory=list)
     refused: bool | None = None
+    unsourced: bool | None = None  # answered without a source, so the app withholds it
     citation_correct: bool | None = None
     grounded: bool | None = None
     judge_reason: str | None = None
@@ -78,7 +79,7 @@ def rate(values: list[bool]) -> float | None:
 def summarize(rows: list[QuestionResult]) -> dict[str, float | int | None]:
     answerable = [r for r in rows if r.answerable and r.error is None]
     unanswerable = [r for r in rows if not r.answerable and r.error is None]
-    answered = [r for r in rows if r.refused is False and r.error is None]
+    answered = [r for r in rows if r.refused is False and not r.unsourced and r.error is None]
     return {
         "questions": len(rows),
         "hit_at_k": rate([bool(r.hit) for r in answerable]),
@@ -88,6 +89,7 @@ def summarize(rows: list[QuestionResult]) -> dict[str, float | int | None]:
         "false_refusal_rate_answerable": rate(
             [bool(r.refused) for r in answerable if r.refused is not None]
         ),
+        "unsourced_rate": rate([r.unsourced for r in rows if r.unsourced is not None]),
         "citation_correctness": rate([bool(r.citation_correct) for r in answered if r.answerable]),
         "groundedness": rate([bool(r.grounded) for r in answered if r.grounded is not None]),
         "errors": sum(r.error is not None for r in rows),
@@ -192,16 +194,19 @@ def run_config(
                 cited = [by_id[i] for i in generated.cited_chunk_ids if i in by_id]
                 row.answer = generated.answer
                 row.cited_ids = [p.chunk_id for p in cited]
-                row.refused = not cited or generated.answer.strip() == NOT_FOUND_ANSWER
-                if evidence and not row.refused:
+                status = answer_status(generated.answer, cited)
+                row.refused = status == "not_found"
+                row.unsourced = status == "unsourced"
+                if evidence and status == "answered":
                     row.citation_correct = any(contains_evidence(p.text, evidence) for p in cited)
-                if not row.refused:
+                if status == "answered":
                     verdict = judge.judge(question, passages, generated.answer)
                     row.grounded, row.judge_reason = verdict.grounded, verdict.reason
             except GenerationError as error:
                 row.error = str(error)
         rows.append(row)
-        print(f"  {row.id}: hit={row.hit} refused={row.refused} grounded={row.grounded}")
+        print(f"  {row.id}: hit={row.hit} refused={row.refused}", end="")
+        print(f" unsourced={row.unsourced} grounded={row.grounded}")
     return rows
 
 
