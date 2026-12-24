@@ -1,4 +1,5 @@
 from functools import lru_cache
+from html import escape
 from typing import Literal, Protocol
 
 import anthropic
@@ -50,8 +51,10 @@ class Generator(Protocol):
 
 
 def build_user_message(question: str, passages: list[RetrievedChunk]) -> str:
+    # Escaped, so an uploaded file cannot close its passage and start one of its own
     blocks = "\n\n".join(
-        f'<passage id="{p.chunk_id}" document="{p.document}" page="{p.page}">\n{p.text}\n</passage>'
+        f'<passage id="{p.chunk_id}" document="{escape(p.document)}" page="{p.page}">\n'
+        f"{escape(p.text, quote=False)}\n</passage>"
         for p in passages
     )
     return f"{blocks}\n\nQuestion: {question}"
