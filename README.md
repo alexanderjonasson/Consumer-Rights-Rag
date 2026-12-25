@@ -6,9 +6,11 @@ Ask questions about Swedish consumer law in everyday language and get answers th
 
 Built with Python, FastAPI, PostgreSQL + pgvector, local embeddings and the Claude API, with a React/TypeScript frontend and an evaluation suite that measures search and answer quality.
 
+**[Try the demo](https://consumer-rights-rag.vercel.app/)**: nine questions with recorded answers, so it costs nothing to click around. To ask your own, [run it with Docker](#run-with-docker).
+
 ![Asking how long the right of withdrawal lasts for online purchases, then opening the law passage the answer cites](docs/media/demo.gif)
 
-*Recorded against the running app with a real Claude answer; the wait for the answer is cut.*
+*Recorded against the running app with a real Claude answer; the wait for the answer is cut. This was before the line break fix described under [Evaluation](#evaluation). The search now misses the passage for this question, and the demo shows what happens then.*
 
 ## How it works
 
