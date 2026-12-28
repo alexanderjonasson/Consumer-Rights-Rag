@@ -44,14 +44,14 @@ jobs:
       - run: uv run mypy src tests eval migrations
       - run: uv run pytest
 
-      # The embedding model is ~0.5 GB; download it once, not on every run
+      # The embedding model is ~2.2 GB; download it once, not on every run
       - uses: actions/cache@v6
         with:
           path: /home/runner/.cache/fastembed
-          key: fastembed-multilingual-e5-small
+          key: fastembed-multilingual-e5-large
 
-      # Regression gate: hit@5 is 0.88, and one question moves it by 0.04 (ADR 0010)
-      - run: uv run python -m eval.run --config section --min-hit-at-k 0.86
+      # Regression gate: hit@5 is 0.96, and one question moves it by 0.04 (ADR 0011)
+      - run: uv run python -m eval.run --config section --min-hit-at-k 0.90
 
       - uses: actions/upload-artifact@v7
         if: always()

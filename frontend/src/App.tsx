@@ -193,10 +193,10 @@ const App = () => {
             </ul>
             {IS_DEMO && (
               <p className="hint">
-                De två sista visar var det tar stopp. Sökningen missar paragrafen som säger att
-                varan ska levereras inom 30 dagar, och lagarna här handlar inte om flyg. I ett test
-                med 30 nya frågor hittades rätt stycke för{' '}
-                <a href={`${REPO_URL}#evaluation`}>17 av dem</a>.
+                De två sista visar var det tar stopp. Lagarna här handlar inte om flyg, och när
+                svaren spelades in missade sökningen paragrafen som säger att varan ska levereras
+                inom 30 dagar. Sedan dess har projektet en bättre sökmodell. I ett test med 30 nya
+                frågor hittar den rätt stycke för <a href={`${REPO_URL}#evaluation`}>27 av dem</a>.
               </p>
             )}
           </div>

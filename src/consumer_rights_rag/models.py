@@ -4,8 +4,8 @@ from pgvector.sqlalchemy import VECTOR
 from sqlalchemy import DateTime, ForeignKey, Text, func
 from sqlalchemy.orm import DeclarativeBase, Mapped, mapped_column, relationship
 
-# shortcut: preliminary size; must match the embedding model chosen in step 1c (ADR 0003)
-EMBEDDING_DIM = 384
+# Must match the embedding model (ADR 0011). Changing it needs a migration.
+EMBEDDING_DIM = 1024
 
 
 class Base(DeclarativeBase):
