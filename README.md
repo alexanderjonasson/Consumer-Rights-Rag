@@ -14,7 +14,7 @@ Built with Python, FastAPI, PostgreSQL + pgvector, local embeddings and the Clau
 
 ## How it works
 
-1. **Ingest:** upload a PDF or text file. It is split into one chunk per section (§) of the law, labelled with chapter and section, embedded locally with `multilingual-e5-small` and stored in pgvector.
+1. **Ingest:** upload a PDF or text file. It is split into one chunk per section (§) of the law, labelled with chapter and section, embedded locally with `multilingual-e5-large` and stored in pgvector.
 2. **Retrieve:** the question is embedded the same way, and the 5 closest chunks are fetched by cosine distance.
 3. **Answer:** Claude gets only those passages and returns JSON with an answer and the ids of the passages it used. Ids it was never shown are dropped, so every citation points at real text.
 
@@ -29,12 +29,12 @@ The frontend shows the answer with numbered sources; click a source to read the 
 
 ## Evaluation
 
-31 questions written the way a consumer would ask them, over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable and 6 about things the laws do not cover. Each answerable question has a short verbatim quote from the law as ground truth, so the score does not depend on how the text is chunked. Another 30 answerable questions are held out: no setting was chosen on them, so they show how the search does on questions it was not tuned for. hit@5 was measured 2026-12-28. The other rows are from 2026-12-10, with an earlier way of splitting the text, and have not been measured again, since that costs money:
+31 questions written the way a consumer would ask them, over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable and 6 about things the laws do not cover. Each answerable question has a short verbatim quote from the law as ground truth, so the score does not depend on how the text is chunked. Another 30 answerable questions are held out: no setting was chosen on them, so they show how the search does on questions it was not tuned for. hit@5 was measured 2026-12-28. The other rows are from 2026-12-10, with an earlier way of splitting the text and a smaller embedding model, and have not been measured again, since that costs money:
 
 | Metric | Result |
 |---|---|
-| **hit@5 on held-out questions** (right passage among the 5 retrieved) | **0.57** (17/30) |
-| hit@5 on the questions used for tuning | 0.88 (22/25) |
+| **hit@5 on held-out questions** (right passage among the 5 retrieved) | **0.90** (27/30) |
+| hit@5 on the questions used for tuning | 0.96 (24/25) |
 | Refuses questions outside the laws | 6/6 |
 | Wrongly refuses answerable questions | 3/25 |
 | Citation correctness | 0.91 |
@@ -42,10 +42,11 @@ The frontend shows the answer with numbered sources; click a source to read the 
 
 - The first number was 0.80, and it was wrong. Git on Windows gave the laws two-character line breaks, which moved every chunk border, so the same laws scored 0.80 there and 0.72 on GitHub. Line breaks are now made the same when a file is read.
 - One chunk per section replaced fixed 1000-character chunks. That raised hit@5 from 0.72 to 0.88 on the tuning questions, but only from 0.50 to 0.57 on the held-out ones. Most of the gain did not carry over, which is why the held-out number comes first.
-- All three wrong refusals happened when retrieval missed the passage: the model declined rather than guessed. Retrieval is the part to improve next.
-- A full run of 31 questions cost about 0.52 USD. CI runs the free retrieval part on every push and fails if hit@5 on the tuning questions drops below 0.86.
+- A larger embedding model (e5-large instead of e5-small) then raised the held-out number from 0.57 to 0.90. Adding keyword search was tried too and made the results worse on the tuning questions, so it was left out.
+- All three wrong refusals happened when retrieval missed the passage: the model declined rather than guessed. The search has improved since, but the answers have not been measured again.
+- A full run of 31 questions cost about 0.52 USD. CI runs the free retrieval part on every push and fails if hit@5 on the tuning questions drops below 0.90.
 
-Details and trade-offs: [ADR 0007](docs/adr/0007-evaluation-suite.md) and [ADR 0010](docs/adr/0010-section-chunks-and-heldout.md). Rerun it:
+Details and trade-offs: [ADR 0007](docs/adr/0007-evaluation-suite.md), [ADR 0010](docs/adr/0010-section-chunks-and-heldout.md) and [ADR 0011](docs/adr/0011-larger-embedding-model.md). Rerun it:
 
 ```bash
 uv run python -m eval.run --config section              # retrieval only, free
@@ -92,10 +93,12 @@ Each non-trivial choice has a short record with the alternatives considered:
 8. [One container and a CI with no paid calls](docs/adr/0008-single-container-and-ci.md)
 9. [A public demo with recorded answers](docs/adr/0009-recorded-public-demo.md), so visitors cost nothing
 10. [One chunk per section, and held-out questions](docs/adr/0010-section-chunks-and-heldout.md)
+11. [A larger embedding model](docs/adr/0011-larger-embedding-model.md), and why not keyword search
 
 ## Limitations
 
-- The search misses the right passage for 13 of the 30 held-out questions. The next thing to try is a larger embedding model or combining vector search with keyword search.
+- The search misses the right passage for 3 of the 30 held-out questions.
+- The embedding model is 2.2 GB, so the first Docker build or start takes a while.
 - 25 and 30 answerable questions give coarse numbers: one question moves a score by 3 to 4 points.
 - PDFs keep page headers and line numbers, which hurt search; the evaluation uses the plain-text laws from riksdagen.se.
 - Uploads have no authentication. This is a portfolio project, not a hosted service.

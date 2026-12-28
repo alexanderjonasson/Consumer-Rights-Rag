@@ -1,6 +1,6 @@
 # 0010: One chunk per section, and held-out questions
 
-**Status.** Accepted (2026-12-28). Replaces the chunking in ADR 0004.
+**Status.** Accepted (2026-12-28). The numbers below are with e5-small; ADR 0011 has the newer ones. Replaces the chunking in ADR 0004.
 
 **Context.** A 1000-character chunk held parts of several sections, so a citation could not name one. The last chunk of each law mixed current law with transition rules about old contracts. And the 25 questions behind every choice were also the ones that gave the score.
 

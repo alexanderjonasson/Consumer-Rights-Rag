@@ -21,7 +21,7 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from consumer_rights_rag.config import get_settings
-from consumer_rights_rag.embedding import Embedder, get_embedder
+from consumer_rights_rag.embedding import MODEL_NAME, Embedder, get_embedder
 from consumer_rights_rag.generation import (
     ClaudeGenerator,
     GenerationError,
@@ -278,7 +278,7 @@ def main() -> None:
             "chunk_overlap": overlap,
             "by_section": by_section,
             "top_k": args.top_k,
-            "embedding_model": "intfloat/multilingual-e5-small",
+            "embedding_model": MODEL_NAME,
             "answer_model": generator.model if generator else None,
             "judge_model": JUDGE_MODEL if judge else None,
             "summary": summarize(rows),
