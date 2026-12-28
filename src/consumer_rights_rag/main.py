@@ -68,6 +68,7 @@ class Citation(BaseModel):
     document: str
     chunk_id: int
     page: int | None
+    section: str | None
     text: str
     score: float
 
@@ -149,7 +150,12 @@ def ask(
         answer=generated.answer,
         citations=[
             Citation(
-                document=p.document, chunk_id=p.chunk_id, page=p.page, text=p.text, score=p.score
+                document=p.document,
+                chunk_id=p.chunk_id,
+                page=p.page,
+                section=p.section,
+                text=p.text,
+                score=p.score,
             )
             for p in cited
         ],

@@ -1,6 +1,6 @@
 # 0007: Evaluation suite and the chunk size it chose
 
-**Status.** Accepted. All numbers measured 2026-12-10.
+**Status.** Accepted. ADR 0010 adds held-out questions and newer retrieval numbers. All numbers measured 2026-12-10.
 
 **Context.** Changes to chunking, top-k or prompt must be judged by numbers, not by trying a few questions. The suite must run locally, and the paid part must be optional.
 

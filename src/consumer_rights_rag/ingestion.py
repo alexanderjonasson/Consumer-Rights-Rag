@@ -18,19 +18,18 @@ def ingest_document(
     *,
     chunk_size: int,
     chunk_overlap: int,
-    by_section: bool = False,
+    by_section: bool = True,
 ) -> Document:
     """Extract, chunk, embed and store one file. Raises UnsupportedFileError or NoTextError."""
-    chunker = chunk_by_section if by_section else None
-    text_chunks = [
-        chunk
-        for page_number, page_text in extract_pages(filename, data)
-        for chunk in (
-            chunker(page_text, max_size=chunk_size, overlap=chunk_overlap, page=page_number)
-            if chunker
-            else chunk_text(page_text, size=chunk_size, overlap=chunk_overlap, page=page_number)
-        )
-    ]
+    pages = extract_pages(filename, data)
+    if by_section:
+        text_chunks = chunk_by_section(pages, max_size=chunk_size, overlap=chunk_overlap)
+    else:  # only the evaluation, to compare
+        text_chunks = [
+            chunk
+            for page, text in pages
+            for chunk in chunk_text(text, size=chunk_size, overlap=chunk_overlap, page=page)
+        ]
     if not text_chunks:
         raise NoTextError("No extractable text (scanned PDFs are not supported)")
 
@@ -42,6 +41,7 @@ def ingest_document(
                 chunk_index=index,
                 text=chunk.text,
                 page=chunk.page,
+                section=chunk.section,
                 start_offset=chunk.start_offset,
                 end_offset=chunk.end_offset,
                 embedding=vector,

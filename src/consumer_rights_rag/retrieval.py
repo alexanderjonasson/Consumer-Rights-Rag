@@ -11,6 +11,7 @@ class RetrievedChunk:
     chunk_id: int
     document: str
     page: int | None
+    section: str | None
     text: str
     score: float  # cosine similarity, higher is closer
 
@@ -21,12 +22,19 @@ def search(session: Session, query_embedding: list[float], *, k: int) -> list[Re
     # (ADR 0002) when the table grows.
     distance = Chunk.embedding.cosine_distance(query_embedding)
     rows = session.execute(
-        select(Chunk.id, Document.filename, Chunk.page, Chunk.text, distance)
+        select(Chunk.id, Document.filename, Chunk.page, Chunk.section, Chunk.text, distance)
         .join(Document)
         .order_by(distance)
         .limit(k)
     ).all()
     return [
-        RetrievedChunk(chunk_id=row[0], document=row[1], page=row[2], text=row[3], score=1 - row[4])
+        RetrievedChunk(
+            chunk_id=row[0],
+            document=row[1],
+            page=row[2],
+            section=row[3],
+            text=row[4],
+            score=1 - row[5],
+        )
         for row in rows
     ]

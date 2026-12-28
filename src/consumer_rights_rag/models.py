@@ -35,6 +35,8 @@ class Chunk(Base):
     text: Mapped[str] = mapped_column(Text)
     # None for plain-text files, which have no pages
     page: Mapped[int | None]
+    # "2 kap. 10 §"; None for text outside a section and for files uploaded before ADR 0010
+    section: Mapped[str | None]
     start_offset: Mapped[int]
     end_offset: Mapped[int]
     embedding: Mapped[list[float]] = mapped_column(VECTOR(EMBEDDING_DIM))

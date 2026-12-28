@@ -15,6 +15,7 @@ test('asking a question shows the answer and an expandable source', async ({ pag
             document: 'sfs-2005-59.txt',
             chunk_id: 7,
             page: null,
+            section: '2 kap. 10 §',
             text: 'Konsumenten har rätt att frånträda avtalet (ångerrätt)',
             score: 0.87,
           },
@@ -35,6 +36,7 @@ test('asking a question shows the answer and an expandable source', async ({ pag
   const source = page.getByText('Konsumenten har rätt att frånträda avtalet')
   await expect(source).toBeHidden()
   const sources = page.getByRole('region', { name: 'Det här bygger svaret på' })
+  await expect(sources.getByText('SFS 2005:59, 2 kap. 10 §, likhet 0,87')).toBeVisible()
   await sources.getByText('Distansavtalslagen').click()
   await expect(source).toBeVisible()
 })

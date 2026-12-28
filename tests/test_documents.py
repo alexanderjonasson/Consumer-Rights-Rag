@@ -46,6 +46,7 @@ def test_upload_text_file_stores_chunks_with_offsets(
     for chunk in chunks:
         assert LAW_TEXT[chunk.start_offset : chunk.end_offset] == chunk.text
         assert chunk.page is None
+        assert chunk.section is not None
         assert len(chunk.embedding) == EMBEDDING_DIM
     assert fake_embedder.calls == [[c.text for c in chunks]]
 

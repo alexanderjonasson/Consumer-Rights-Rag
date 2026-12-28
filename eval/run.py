@@ -1,6 +1,7 @@
 """Evaluate retrieval and answers against eval/golden.jsonl.
 
 python -m eval.run              # retrieval only: local and free
+python -m eval.run --heldout    # the same on questions that no setting was chosen on
 python -m eval.run --generate   # also calls Claude (costs money) and an LLM judge
 """
 
@@ -32,6 +33,8 @@ from consumer_rights_rag.retrieval import RetrievedChunk, search
 
 ROOT = Path(__file__).resolve().parent.parent
 GOLDEN = ROOT / "eval" / "golden.jsonl"
+# Never used to choose a setting, so its score is not flattered by the choices (ADR 0010)
+HELDOUT = ROOT / "eval" / "heldout.jsonl"
 RESULTS = ROOT / "eval" / "results"
 LAWS = ["sfs-2022-260.txt", "sfs-2005-59.txt", "sfs-1985-716.txt"]
 EVAL_DATABASE_URL = os.environ.get(
@@ -156,7 +159,7 @@ def load_laws(
     *,
     chunk_size: int,
     chunk_overlap: int,
-    by_section: bool = False,
+    by_section: bool = True,
 ) -> None:
     session.execute(text("TRUNCATE documents RESTART IDENTITY CASCADE"))
     session.commit()
@@ -230,6 +233,7 @@ def run_config(
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--generate", action="store_true", help="call Claude (costs money)")
+    parser.add_argument("--heldout", action="store_true", help="use eval/heldout.jsonl")
     parser.add_argument("--top-k", type=int, default=get_settings().top_k)
     parser.add_argument("--config", choices=sorted(CONFIGS), action="append")
     parser.add_argument(
@@ -237,7 +241,8 @@ def main() -> None:
     )
     args = parser.parse_args()
 
-    golden = [json.loads(line) for line in GOLDEN.read_text(encoding="utf-8").splitlines()]
+    questions = HELDOUT if args.heldout else GOLDEN
+    golden = [json.loads(line) for line in questions.read_text(encoding="utf-8").splitlines()]
     generator = judge = None
     if args.generate:
         key = get_settings().anthropic_api_key
@@ -268,6 +273,7 @@ def main() -> None:
             )
         report = {
             "config": name,
+            "questions": questions.name,
             "chunk_size": size,
             "chunk_overlap": overlap,
             "by_section": by_section,
@@ -288,6 +294,8 @@ def main() -> None:
             generator.input_tokens = generator.output_tokens = 0
             judge.input_tokens = judge.output_tokens = 0
         mode = "full" if generator else "retrieval"
+        if args.heldout:
+            mode = f"heldout-{mode}"
         path = RESULTS / f"{stamp}-{name}-k{args.top_k}-{mode}.json"
         path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
         print(json.dumps(report["summary"]), json.dumps(report["tokens"]), f"-> {path.name}")
