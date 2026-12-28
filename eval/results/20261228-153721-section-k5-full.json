@@ -1,0 +1,736 @@
+{
+  "config": "section",
+  "questions": "golden.jsonl",
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "by_section": true,
+  "top_k": 5,
+  "embedding_model": "intfloat/multilingual-e5-large",
+  "answer_model": "claude-opus-5-5",
+  "judge_model": "claude-haiku-5-5",
+  "summary": {
+    "questions": 31,
+    "hit_at_k": 0.96,
+    "refusal_rate_unanswerable": 1.0,
+    "false_refusal_rate_answerable": 0.04,
+    "unsourced_rate": 0.0,
+    "citation_correctness": 1.0,
+    "groundedness": 0.917,
+    "errors": 0
+  },
+  "tokens": {
+    "answer_in": 61116,
+    "answer_out": 9219,
+    "judge_in": 52546,
+    "judge_out": 4054
+  },
+  "rows": [
+    {
+      "id": "kkl-01",
+      "answerable": true,
+      "retrieved_ids": [
+        40,
+        44,
+        52,
+        48,
+        207
+      ],
+      "hit": true,
+      "answer": "Enligt konsumentköplagen ansvarar säljaren (näringsidkaren) för fel som fanns när varan lämnades över till dig och som visar sig inom tre år från dess. Om säljaren skulle installera varan räknas de tre åren från när installationen gjordes. För varor med digitala delar där det digitala innehållet eller tjänsten levereras löpande svarar säljaren för fel som uppstår eller visar sig under tre år, eller under den längre tid som avtalet löper.\n\nOm felet visar sig inom två år efter att du fick varan antas det vara ett fel som säljaren ansvarar för, om inte säljaren visar något annat eller det är oförenligt med varans eller felets art. Efter två år kan du alltså behöva visa att felet fanns från början.\n\nTänk också på att du måste reklamera, alltså meddela säljaren om felet, inom skälig tid efter att du märkt eller borde ha märkt det. Reklamerar du inom två månader är det alltid i tid. Ett krav preskriberas om det inte framställs inom två månader efter att treårsperioden har gått ut, om ni inte har avtalat om längre tid. Dessa tidsgränser gäller inte om säljaren har varit grovt vårdslös eller handlat i strid mot tro och heder.\n\nHar du fått en garanti kan säljaren dessutom ansvara för att varan inte försämras under garantitiden. Det gäller inte om säljaren gör sannolikt att försämringen beror på exempelvis olyckshändelse, vanvård eller onormalt brukande.",
+      "cited_ids": [
+        40,
+        44,
+        52,
+        48
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about the three-year liability period, installation timing, digital content, the two-year presumption, the two-month reclamation and limitation rules, the gross negligence exception, and garanti exceptions are all supported by the passages (4 kap. 14, 17, 21 §§ and 5 kap. 2 §).",
+      "error": null
+    },
+    {
+      "id": "kkl-02",
+      "answerable": true,
+      "retrieved_ids": [
+        44,
+        91,
+        52,
+        56,
+        207
+      ],
+      "hit": true,
+      "answer": "Nej, inte om det gäller en vara och felet visar sig inom två år efter att du fick den. Enligt konsumentköplagen räknas ett fel som visar sig inom två år efter att varan lämnades över som ett fel som säljaren ansvarar för. Det är då säljaren som måste visa att felet inte fanns från början, eller att antagandet inte passar med varans eller felets art. Ett fel som visar sig efter ett år omfattas alltså fortfarande, så länge det inte har gått mer än två år. Visar sig felet först efter två år gäller inte den här regeln, och då kan du behöva visa att felet fanns redan när du fick varan.\n\nGäller det däremot digitalt innehåll eller en digital tjänst som tillhandahålls vid ett enstaka tillfälle, är tidsgränsen bara ett år från att du fick innehållet eller tjänsten. Efter ett år gäller alltså inte regeln om att felet räknas som säljarens ansvar. Om innehållet eller tjänsten tillhandahålls löpande under en period, gäller regeln i stället under hela den avtalade perioden.\n\nTänk också på att du måste reklamera, alltså meddela säljaren om felet, inom skälig tid efter att du märkt eller borde ha märkt det. Ett meddelande inom två månader efter att du märkt felet räknas alltid som i rätt tid.",
+      "cited_ids": [
+        44,
+        91,
+        52
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about the two-year presumption for goods, the seller's burden of proof, the one-year limit for digital content, the continuous-provision rule, and the two-month reclamation safe harbour all match the passages.",
+      "error": null
+    },
+    {
+      "id": "kkl-03",
+      "answerable": true,
+      "retrieved_ids": [
+        52,
+        207,
+        44,
+        208,
+        256
+      ],
+      "hit": true,
+      "answer": "Du måste klaga (reklamera) till näringsidkaren inom skälig tid efter att du märkte eller borde ha märkt felet. Om du klagar inom två månader från att du märkte felet räknas det alltid som i rätt tid. Du kan också reklamera hos den som för butikens räkning har åtagit sig att reparera fel på varan, eller hos den som har förmedlat köpet.\n\nDet finns också en yttersta gräns: ett krav på grund av ett fel går förlorat om det inte framställs inom två månader efter att tidsperioden för butikens felansvar har gått ut, eller inom den längre tid som ni har avtalat. Ett fel som visar sig inom två år efter att du fick varan anses som huvudregel vara ett fel som butiken ansvarar för, om inte butiken visar något annat.\n\nDessa tidsgränser gäller inte om butiken har handlat grovt vårdslöst eller i strid mot tro och heder.",
+      "cited_ids": [
+        52,
+        44
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about reklamation within skälig tid, the two-month safe harbor, reclamation to the agent or intermediary, the two-year presumption for defects, and the exception for grossly negligent or bad-faith conduct are all supported by sfs-2022-260.txt passages 52 and 44.",
+      "error": null
+    },
+    {
+      "id": "kkl-04",
+      "answerable": true,
+      "retrieved_ids": [
+        16,
+        68,
+        25,
+        162,
+        57
+      ],
+      "hit": true,
+      "answer": "Om ni inte har kommit överens om någon tid för leveransen ska butiken lämna över varan utan onödigt dröjsmål, och senast 30 dagar efter att avtalet ingicks.\n\nTänk på att butiken inte behöver lämna ut varan förrän du har betalat för den, utom om du har fått kredit. Om ni inte har bestämt när du ska betala, ska du betala när butiken kräver det, men inte förrän varan finns tillgänglig för dig.\n\nOm leveransen blir försenad kan du under vissa förutsättningar häva köpet. Det gäller till exempel om förseningen är av väsentlig betydelse för dig. Det gäller också om du har gett butiken en skälig extra tid att leverera och varan inte kommer inom den tiden.",
+      "cited_ids": [
+        16,
+        68,
+        25
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about the 30-day deadline and delivery without undue delay, the payment and credit rules, and the conditions for cancelling a delayed purchase all match sections 2 kap. 2 §, 7 kap. 2 § and 3 kap. 5 § in the passages.",
+      "error": null
+    },
+    {
+      "id": "kkl-05",
+      "answerable": true,
+      "retrieved_ids": [
+        20,
+        41,
+        48,
+        19,
+        40
+      ],
+      "hit": true,
+      "answer": "Risken för varan går över på dig som konsument först när varan avlämnas. Om varan går sönder, kommer bort eller försämras innan den har avlämnats till dig är det alltså näringsidkaren som står risken, och du behöver inte betala för en vara som förstörts före avlämnandet. Först när du står risken måste du betala även om varan förstörts genom en händelse som inte beror på näringsidkaren.\n\nDet finns ett undantag: om varan hålls tillgänglig för dig och du inte hämtar eller tar emot den i rätt tid, och den försämras efter det, svarar näringsidkaren bara för försämringen om den inte enbart beror på varans egen beskaffenhet.\n\nDessutom ska näringsidkaren, om inget annat har avtalats, stå för transportkostnader och andra kostnader för varan som uppstår före avlämnandet.",
+      "cited_ids": [
+        20,
+        40,
+        41,
+        19
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims match the passages: risk passes to the consumer on delivery (2 kap. 6 §), the seller bears risk before delivery, the consumer-delay exception and seller-responsibility for deterioration (4 kap. 14 §), and the seller's transport and pre-delivery cost responsibility (2 kap. 5 §) are all supported.",
+      "error": null
+    },
+    {
+      "id": "kkl-06",
+      "answerable": true,
+      "retrieved_ids": [
+        51,
+        60,
+        48,
+        49,
+        27
+      ],
+      "hit": true,
+      "answer": "Om varan är felaktig kan du enligt konsumentköplagen kräva att säljaren avhjälper felet (reparerar varan) eller gör omleverans (levererar en ny vara). Du kan också kräva prisavdrag eller ersättning för att själv avhjälpa felet, eller häva köpet. Dessutom kan du kräva skadestånd, och du får hålla inne betalningen.\n\nDet finns vissa begränsningar. Du får inte häva köpet om säljaren visar att felet är ringa. Har du köpt en begagnad vara på offentlig auktion har du inte rätt till prisavdrag.\n\nOm varan omfattas av en garanti räknas den som felaktig om den försämras under garantitiden i det som garantin omfattar. Det gäller inte om säljaren gör sannolikt att försämringen beror på en olyckshändelse, vanvård eller onormal användning från din sida. Du kan också vända dig till den som har lämnat garantin. Har tillverkaren lovat att varan ska hålla en viss tid kan du alltid kräva att tillverkaren reparerar varan eller levererar en ny.",
+      "cited_ids": [
+        51,
+        60,
+        48,
+        49
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about remedies (avhjälpande, omleverans, prisavdrag, ersättning, häva köpet, skadestånd, hålla inne betalningen), the exceptions for minor defects and used goods bought at public auction, and the garanti rules are all directly supported by sections 4 kap. 21-22 §§ and 5 kap. 1 §, 10 §.",
+      "error": null
+    },
+    {
+      "id": "kkl-07",
+      "answerable": true,
+      "retrieved_ids": [
+        25,
+        72,
+        86,
+        26,
+        241
+      ],
+      "hit": true,
+      "answer": "Ja, i vissa fall. Du får häva köpet om förseningen är av väsentlig betydelse för dig, eller om du innan avtalet ingicks talade om för säljaren att leverans senast en viss dag var avgörande för att du skulle köpa. Du får också häva köpet om säljaren meddelar att varan inte kommer att levereras.\n\nOm förseningen inte räcker för att häva direkt kan du kräva att säljaren levererar inom en bestämd tilläggstid som inte är orimligt kort. Kommer varan inte inom den tiden får du häva köpet. Medan tilläggstiden löper får du häva bara om säljaren meddelar att leveransen inte kommer att ske inom tiden. Har du krävt leverans utan att ange någon tid får du häva om varan inte levereras inom skälig tid efter ditt krav.\n\nOm varan till slut har levererats, men för sent, måste du meddela säljaren att du häver köpet inom skälig tid efter att du fick veta att varan levererats. Annars förlorar du rätten att häva på grund av förseningen. Samma krav på meddelande gäller om du vill kräva skadestånd. Om du häver köpet behöver du dock inte lämna något särskilt meddelande för att också kräva skadestånd.",
+      "cited_ids": [
+        25,
+        26
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer accurately reflects passages 25 and 26 from the Swedish Consumer Sales Act: hävning for material delay or declared deadline, the Tilläggstid mechanism, and the requirement to notify the seller within reasonable time after late delivery, all of which are supported by the passages.",
+      "error": null
+    },
+    {
+      "id": "kkl-08",
+      "answerable": true,
+      "retrieved_ids": [
+        51,
+        53,
+        34,
+        206,
+        32
+      ],
+      "hit": true,
+      "answer": "Ja. Om varan är felaktig får du hålla inne betalningen, alltså vänta med att betala. Du får dock bara hålla inne så mycket av betalningen som behövs för att ge dig säkerhet för ditt krav på grund av felet. Du får alltså inte hålla inne mer än vad som motsvarar felet.\n\nUtöver det kan du, beroende på situationen, kräva att felet avhjälps, att du får en ny vara (omleverans), prisavdrag eller ersättning för att avhjälpa felet, eller häva köpet. Du kan också ha rätt till skadestånd.",
+      "cited_ids": [
+        51,
+        53
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The passages state that a consumer may withhold payment when goods are defective (5 kap. 1 §, 3 §), limited to the amount needed to secure the claim, and may demand remedy, redelivery, price reduction, compensation, cancellation, or damages, all of which the answer accurately reflects.",
+      "error": null
+    },
+    {
+      "id": "kkl-09",
+      "answerable": true,
+      "retrieved_ids": [
+        58,
+        60,
+        59,
+        211,
+        95
+      ],
+      "hit": true,
+      "answer": "Enligt konsumentköplagen har du rätt att kräva prisavdrag som motsvarar felet eller att häva köpet om avhjälpande (reparation) eller omleverans inte kommer i fråga, eller inte kan ske inom skälig tid efter att du reklamerat och utan väsentlig olägenhet för dig. Samma sak gäller om reparationen eller omleveransen inte görs på rätt sätt eller om felet finns kvar trots reparation eller omleverans. Om felet är allvarligt, med hänsyn till varans karaktär och omständigheterna, kan du kräva prisavdrag eller häva köpet direkt, utan att säljaren först får försöka reparera eller leverera en ny vara. Du kan också ha rätt till ersättning för vad det kostar att reparera felet, om kostnaden inte är oskäligt hög eller redan täcks av ett prisavdrag.\n\nDet finns begränsningar. Du får inte häva köpet om säljaren visar att felet är ringa. Du har inte rätt till prisavdrag vid fel på en begagnad vara som köpts på offentlig auktion.\n\nOm bara en del av varorna i köpet är felaktiga gäller hävningsrätten de felaktiga varorna. Du får ändå häva köpet även för de andra varorna om det inte skäligen kan begäras att du behåller dem.",
+      "cited_ids": [
+        58,
+        60,
+        59
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about prisavdrag, hävning, reparation/omleverans conditions, severe defects, ringa fel exception, auction exclusion, and partial defects all match sections 5 kap. 8, 9, and 10 §§ in the passages.",
+      "error": null
+    },
+    {
+      "id": "kkl-10",
+      "answerable": true,
+      "retrieved_ids": [
+        19,
+        17,
+        243,
+        57,
+        146
+      ],
+      "hit": true,
+      "answer": "Det är som huvudregel säljaren (näringsidkaren) som betalar transportkostnaderna och andra kostnader för varan fram till att den är avlämnad till dig. Undantag gäller om ni har avtalat något annat, eller om kostnaderna beror på att leveransen försenats på grund av något på din sida.\n\nVaran räknas som avlämnad när du själv, eller en transportör eller någon annan som agerar för din räkning, har fått varan i sin besittning. Om det är säljaren som erbjudit transportalternativet räknas varan inte som avlämnad bara för att den lämnats till transportören, även om det är du som anlitat transportören.",
+      "cited_ids": [
+        19,
+        17
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer accurately reflects 2 kap. 5 § (seller bears transport and other costs before delivery unless otherwise agreed or delay is due to consumer) and 2 kap. 3 § (delivery defined by possession, with the exception when the seller offered the transport option).",
+      "error": null
+    },
+    {
+      "id": "dal-01",
+      "answerable": true,
+      "retrieved_ids": [
+        145,
+        170,
+        175,
+        137,
+        146
+      ],
+      "hit": true,
+      "answer": "När du handlar på nätet (distansavtal) har du som huvudregel 14 dagars ångerrätt. Du ångrar dig genom att lämna eller skicka ett tydligt meddelande till näringsidkaren inom fristen. Du kan använda standardformuläret för ångerrätt eller den ångerfunktion som näringsidkaren ska tillhandahålla. Om du har skickat meddelandet i tid och på ett lämpligt sätt gäller det även om det försenas eller inte kommer fram. Lämnar du meddelandet på näringsidkarens webbplats ska näringsidkaren utan dröjsmål bekräfta att det har tagits emot.\n\nFristen börjar aldrig löpa förrän du har fått information om ångerrätten på föreskrivet sätt. Har du inte fått den informationen förlängs ångerrätten, men den upphör senast ett år efter den dag då fristen annars skulle ha gått ut. Passagerna innehåller inte hela bestämmelsen om exakt vilken dag fristen börjar räknas från, men för digitalt innehåll som inte levereras på ett fysiskt medium räknas den från den dag då avtalet ingås.\n\nNär du har ångrat dig ska du utan onödigt dröjsmål och senast inom 14 dagar lämna eller skicka tillbaka varan. Du betalar själv returkostnaden, utom om näringsidkaren har lovat att stå för den eller inte har informerat dig om att du ska betala den.\n\nGäller köpet en finansiell tjänst är ångerfristen också 14 dagar. För privat individuellt pensionssparande och PEPP-produkter är den 30 dagar.",
+      "cited_ids": [
+        137,
+        145,
+        146,
+        170
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": false,
+      "judge_reason": "Most claims are supported by the passages, but the statement that the withdrawal period for a financial service purchase is also 14 days is not in any passage.",
+      "error": null
+    },
+    {
+      "id": "dal-02",
+      "answerable": true,
+      "retrieved_ids": [
+        144,
+        174,
+        137,
+        170,
+        145
+      ],
+      "hit": true,
+      "answer": "När du köper en vara (på distans eller utanför affärslokaler) har du 14 dagars ångerfrist. Fristen börjar löpa den dag då du får varan i din besittning, alltså när du tar emot den.\n\nOm köpet gäller flera varor eller en vara som består av flera delar, räknas fristen från den dag du får den sista varan eller den sista delen. Vid regelbundna leveranser under en viss tid räknas den i stället från den dag du får den första leveransen.\n\nÅngerfristen börjar dock aldrig löpa förrän du har fått information om ångerrätten på föreskrivet sätt. Har du inte fått den informationen upphör rätten att ångra dig senast ett år efter den dag då ångerfristen skulle ha gått ut om informationen hade getts korrekt.\n\nDu ångrar köpet genom att lämna eller skicka ett tydligt meddelande till säljaren inom fristen. Om du har skickat meddelandet i tid och på ett lämpligt sätt gäller det även om det försenas eller inte kommer fram.",
+      "cited_ids": [
+        144,
+        145,
+        137
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about the 14-day period, the start date upon receipt of goods (passage 144 and 137), multiple-item and regular delivery rules, the information requirement with one-year limit, and the rule on delayed or lost notices are all supported by the passages.",
+      "error": null
+    },
+    {
+      "id": "dal-03",
+      "answerable": true,
+      "retrieved_ids": [
+        146,
+        148,
+        151,
+        19,
+        123
+      ],
+      "hit": true,
+      "answer": "Huvudregeln är att du som konsument själv betalar kostnaden för att skicka tillbaka varan när du använder din ångerrätt. Du ska lämna eller skicka tillbaka varan utan onödigt dröjsmål och senast inom 14 dagar.\n\nDet finns dock undantag där näringsidkaren i stället ska stå för returkostnaden:\n- om näringsidkaren har gått med på att betala returen, eller\n- om näringsidkaren inte har informerat dig, på det sätt lagen kräver, om att du kan behöva betala returen själv.\n\nOm näringsidkaren har erbjudit sig att hämta varan ska näringsidkaren också hämta den på egen bekostnad.\n\nTänk på att näringsidkaren ska betala tillbaka det du har betalat inom 14 dagar från att hen fick ditt meddelande om att du ångrar köpet. Vid köp av varor får näringsidkaren dock vänta med återbetalningen tills varan har kommit tillbaka eller du har visat att du har skickat den. Om du valde ett dyrare leveranssätt än det vanliga när du beställde, kan du behöva betala den extra kostnaden.",
+      "cited_ids": [
+        146,
+        148,
+        151,
+        123
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about the consumer paying return shipping by default, the 14-day deadline, the exceptions (trader agreed to pay or failed to inform, trader offered pickup), the 14-day refund deadline from notice, the delay in refund until goods return for goods contracts, and paying extra for a more expensive delivery method are all supported by passages 146, 148, 151, and 123.",
+      "error": null
+    },
+    {
+      "id": "dal-04",
+      "answerable": true,
+      "retrieved_ids": [
+        175,
+        176,
+        148,
+        146,
+        102
+      ],
+      "hit": true,
+      "answer": "Det beror på vilken sorts avtal det gäller.\n\nFör vanliga distansavtal och avtal utanför affärslokaler (till exempel köp av varor på nätet) ska företaget betala tillbaka det du har betalat utan onödigt dröjsmål och senast inom 14 dagar från den dag företaget fick ditt meddelande om att du ångrar dig. Har du köpt en vara får företaget dock vänta med återbetalningen tills det har fått tillbaka varan eller du har visat att du har skickat tillbaka den. Det gäller inte om företaget självt ska hämta varan på egen bekostnad. Företaget ska betala tillbaka på samma sätt som du betalade, om du inte uttryckligen går med på något annat. Du får inte drabbas av kostnader om ett annat betalningssätt används.\n\nFör de avtal som omfattas av 3 kap. i samma lag (till exempel distansavtal om finansiella tjänster) gäller i stället att företaget ska betala tillbaka snarast och senast inom 30 dagar från den dag det fick ditt meddelande. Företaget får då dra av det belopp som det har rätt att kräva enligt 20 §.",
+      "cited_ids": [
+        148,
+        176
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": false,
+      "judge_reason": "The answer claims that for chapter 3 contracts (e.g., distance financial services) the trader must refund within 30 days from receipt of the withdrawal notice, which matches passage 176, but it also says the trader may deduct amounts under section 20, which is supported; however, the answer's general 14-day rule for distance/off-premises contracts is supported by passage 148, and the claim that the trader can wait until receiving the goods matches too, so the main issue is the claim that 'den dag det fick ditt meddelande' applies to the 30-day rule which passage 176 supports; the answer is largely grounded but the passages do not explicitly say chapter 3 covers 'distansavtal om finansiella tjänster' as an example, which is an unsupported specific claim.",
+      "error": null
+    },
+    {
+      "id": "dal-05",
+      "answerable": true,
+      "retrieved_ids": [
+        140,
+        151,
+        146,
+        123,
+        153
+      ],
+      "hit": true,
+      "answer": "Nej, normalt inte. Ångerrätten gäller inte för avtal som avser en vara som har tillverkats enligt konsumentens anvisningar eller som annars har fått en tydlig personlig prägel. Om varan alltså är specialgjord efter dina önskemål har du i regel ingen ångerrätt.",
+      "cited_ids": [
+        140
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "Passage 140 (2 kap. 11 §, point 3) states that the right of withdrawal does not apply to goods manufactured according to the consumer's instructions or otherwise given a clear personal character, which directly supports the answer's claim.",
+      "error": null
+    },
+    {
+      "id": "dal-06",
+      "answerable": true,
+      "retrieved_ids": [
+        41,
+        146,
+        60,
+        204,
+        46
+      ],
+      "hit": false,
+      "answer": "Det hittades inte i dokumenten.",
+      "cited_ids": [],
+      "refused": true,
+      "unsourced": false,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "dal-07",
+      "answerable": true,
+      "retrieved_ids": [
+        162,
+        137,
+        170,
+        145,
+        146
+      ],
+      "hit": true,
+      "answer": "Om säljaren inte har informerat dig om ångerrätten på det sätt som lagen kräver börjar den vanliga ångerfristen på 14 dagar aldrig att löpa. Du kan alltså ångra dig senare än annars. Det finns dock en yttersta gräns: rätten att ångra sig upphör senast ett år efter den dag då ångerfristen skulle ha gått ut om du hade fått korrekt information.\n\nNär du ångrar dig ska du lämna eller skicka ett tydligt meddelande till säljaren. Du kan använda standardformuläret för ångerrätt eller säljarens ångerfunktion. Om du har skickat meddelandet i tid och på ett lämpligt sätt kan du åberopa det även om det försenas eller inte kommer fram.\n\nNormalt ska du skicka tillbaka varan inom 14 dagar och själv betala returen. Om säljaren inte har informerat dig enligt lagens krav om att du står för returkostnaden ska säljaren betala den i stället.",
+      "cited_ids": [
+        145,
+        137,
+        146
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about the 14-day withdrawal period starting only after proper information, the one-year limit, the notice requirements, the standard form and function, the late-arrival rule, and the return cost allocation are all supported by passages 137, 145, 146 and 170.",
+      "error": null
+    },
+    {
+      "id": "dal-08",
+      "answerable": true,
+      "retrieved_ids": [
+        78,
+        146,
+        151,
+        175,
+        177
+      ],
+      "hit": true,
+      "answer": "Ja, det kan du behöva. Om du utövar din ångerrätt ska du ersätta näringsidkaren för varans värdeminskning i den mån den beror på att du har hanterat varan i större omfattning än vad som behövdes för att fastställa dess egenskaper eller funktion.\n\nDet gäller dock bara om näringsidkaren har gett dig information om detta på det sätt som lagen kräver. Har näringsidkaren inte informerat dig korrekt behöver du inte ersätta värdeminskningen.\n\nDu kan också behöva ersätta förhöjda leveranskostnader om du själv valde en dyrare leveransmetod.",
+      "cited_ids": [
+        151
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "Passage 151 (2 kap. 15 §) supports that the consumer must compensate for value decrease from handling beyond what is necessary, conditional on the trader having provided the required information, and for increased delivery costs from the consumer's choice of delivery method.",
+      "error": null
+    },
+    {
+      "id": "dal-09",
+      "answerable": true,
+      "retrieved_ids": [
+        136,
+        229,
+        122,
+        237,
+        134
+      ],
+      "hit": true,
+      "answer": "Nej. Om du gör en beställning på en webbplats (distansavtal) är du bara bunden av beställningen, om den innebär att du måste betala, ifall betalningsskyldigheten tydliggjordes för dig innan du beställde och du uttryckligen åtog dig att betala. Om det inte framgick att beställningen kostade pengar är du alltså inte bunden.\n\nDessutom gäller att om näringsidkaren inte i förväg har informerat dig om tillkommande kostnader, till exempel kostnader för leverans eller porto, behöver du inte betala dessa kostnader.",
+      "cited_ids": [
+        136,
+        134,
+        122
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims match passage 136 (2 kap. 9 §: bound by a payment-obligating order on a website only if the obligation was clarified beforehand and expressly accepted) and passage 134 (2 kap. 7 §: consumer need not pay additional costs like delivery or postage if not informed beforehand, as per 2 § first paragraph point 5).",
+      "error": null
+    },
+    {
+      "id": "ktl-01",
+      "answerable": true,
+      "retrieved_ids": [
+        228,
+        246,
+        247,
+        156,
+        198
+      ],
+      "hit": true,
+      "answer": "Om hantverkaren har lämnat en ungefärlig prisuppgift får priset inte överskridas med mer än 15 procent. Det gäller dock inte om ni har avtalat om en annan prisgräns, eller om hantverkaren har rätt till pristillägg enligt 38 § konsumenttjänstlagen. Ett sådant pristillägg kan till exempel gälla tilläggsarbete, alltså arbete som visar sig behövas när tjänsten utförs och som lämpligen bör göras samtidigt.\n\nOm priset inte framgår av avtalet alls ska du betala vad som är skäligt. Då tar man hänsyn till tjänstens art, omfattning och utförande, vad liknande tjänster brukar kosta och omständigheterna i övrigt.",
+      "cited_ids": [
+        228,
+        198
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims match passage 228 (15 percent limit on approximate price, exceptions for agreed price limit or pristillägg under 38 §, and reasonable price when price not set by agreement) and passage 198 (tilläggsarbete, with pristillägg under 38 §), with the example of tilläggsarbete being supported by passage 198's description.",
+      "error": null
+    },
+    {
+      "id": "ktl-02",
+      "answerable": true,
+      "retrieved_ids": [
+        207,
+        52,
+        256,
+        208,
+        216
+      ],
+      "hit": true,
+      "answer": "En bilreparation är en tjänst, och då gäller konsumenttjänstlagen. Du ska säga till verkstaden om felet inom skälig tid efter att du märkt det eller borde ha märkt det. Om du reklamerar inom två månader från att du märkte felet räknas det alltid som i rätt tid.\n\nDet finns också en yttersta gräns: du kan inte reklamera senare än tre år efter att reparationen blev klar, om inte en garanti eller liknande löfte ger dig längre tid. Har verkstaden varit grovt vårdslös eller agerat oärligt kan du alltid reklamera inom tio år.\n\nOm du skickar reklamationen med post eller på annat lämpligt sätt räknas den som gjord när du skickade den. Reklamerar du för sent förlorar du rätten att åberopa felet.",
+      "cited_ids": [
+        207,
+        208
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about reasonable time, the two-month safe harbor, the three-year limit (ten years for grossly negligent or dishonest traders), postal submission timing, and loss of rights for late complaints are all supported by sections 17 and 18 of the Swedish consumer services act in the passages.",
+      "error": null
+    },
+    {
+      "id": "ktl-03",
+      "answerable": true,
+      "retrieved_ids": [
+        207,
+        256,
+        52,
+        255,
+        254
+      ],
+      "hit": true,
+      "answer": "Enligt konsumenttjänstlagen ska du meddela näringsidkaren att tjänsten är felaktig inom skälig tid efter att du märkt eller borde ha märkt felet. Om du reklamerar inom två månader efter att du märkt felet räknas det alltid som i rätt tid.\n\nFör arbete på byggnader, till exempel ditt hus, gäller en yttersta gräns på tio år efter att uppdraget avslutades. Den gränsen gäller inte om en garanti eller liknande utfästelse ger dig längre tid. Om näringsidkaren har varit grovt vårdslös eller handlat i strid mot tro och heder får du alltid reklamera inom tio år. Reklamationen räknas som gjord när du skickade den, till exempel med post.\n\nOm det gäller en småhusentreprenad där en slutbesiktning har gjorts, räknas tioårsgränsen från att entreprenaden godkändes. Du behöver då inte reklamera fel som redan antecknats i besiktningsutlåtandet, eller fel som du påtalat för näringsidkaren inom sex månader från slutbesiktningen.",
+      "cited_ids": [
+        207,
+        256,
+        255
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about the 10-year limit for work on buildings, the two-month rule, the exceptions for guarantees and gross negligence, the postal dispatch rule, and the småhusentreprenad rules (tenyear period from approval, six-month notice after slutbesiktning, noted defects) are all directly supported by passages 207, 256, and 255.",
+      "error": null
+    },
+    {
+      "id": "ktl-04",
+      "answerable": true,
+      "retrieved_ids": [
+        198,
+        248,
+        251,
+        249,
+        247
+      ],
+      "hit": true,
+      "answer": "Om det under arbetet visar sig att det behövs mer arbete som hänger ihop med uppdraget och lämpligen bör göras samtidigt (tilläggsarbete), ska hantverkaren kontakta dig och fråga hur du vill göra.\n\nOm hantverkaren inte får tag på dig eller inte får besked inom rimlig tid, får hen ändå utföra tilläggsarbetet om priset är obetydligt eller lågt jämfört med priset för det avtalade arbetet, eller om det finns särskilda skäl att tro att du vill ha arbetet gjort samtidigt.\n\nOm tilläggsarbetet inte kan skjutas upp utan risk för allvarlig skada för dig, är hantverkaren skyldig att utföra det, antingen om hen inte kan få dina anvisningar eller om du begär det. Vad du ska betala extra för tilläggsarbetet regleras i 38 § i lagen, men den bestämmelsen finns inte med i de texter jag har.",
+      "cited_ids": [
+        198
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer accurately summarizes section 8 § on tilläggsarbete (notification, conditions for performing extra work without instructions, and the duty to perform non-postponable work) and correctly notes that 38 § is referenced but not included in the passages.",
+      "error": null
+    },
+    {
+      "id": "ktl-05",
+      "answerable": true,
+      "retrieved_ids": [
+        234,
+        237,
+        69,
+        242,
+        93
+      ],
+      "hit": true,
+      "answer": "Om du avbeställer en tjänst innan den är slutförd har näringsidkaren rätt till ersättning för den del av tjänsten som redan har utförts och för arbete som måste utföras trots avbeställningen. Ersättningen ska motsvara det pris som skulle ha gällt om avtalet bara hade gällt det som har utförts.\n\nNäringsidkaren kan också ha rätt till ersättning för förluster, till exempel kostnader för den återstående delen av tjänsten och förluster för att han har tackat nej till annat arbete eller på annat sätt har anpassat sig efter uppdraget. Den ersättningen får han dock inte om ditt syfte med tjänsten har gått förlorat för att föremålet för tjänsten har skadats eller förstörts utan att du varit försumlig, eller för att du hindrats att dra nytta av tjänsten på grund av till exempel lagregler eller myndighetsbeslut.\n\nObservera: Om tjänsten gäller arbete på en sak som näringsidkaren har hos sig, och du inte betalar i tid vad du är skyldig eller ställer säkerhet för det, får näringsidkaren slutföra tjänsten och kräva fullt pris. Det gäller inte om det är uppenbart att han ändå får betalt genom att sälja saken.",
+      "cited_ids": [
+        234,
+        237
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer accurately reflects sections 42 § and 44 § of sfs-1985-716.txt, covering compensation for performed work, work that must be done despite cancellation, damages for losses with exceptions, and the right to complete the service and demand full price when the consumer fails to pay or secure payment for work on an item in the trader's possession, with the stated exception if the trader will recover payment through sale anyway.",
+      "error": null
+    },
+    {
+      "id": "ktl-06",
+      "answerable": true,
+      "retrieved_ids": [
+        192,
+        190,
+        246,
+        249,
+        194
+      ],
+      "hit": true,
+      "answer": "Enligt konsumenttjänstlagen ska hantverkaren (näringsidkaren) utföra tjänsten fackmässigt. Hantverkaren ska också med tillbörlig omsorg ta till vara dina intressen som konsument och samråda med dig i den utsträckning det behövs och är möjligt.\n\nOm ni inte har kommit överens om något annat ingår det i tjänsten att hantverkaren ska ta fram det material som behövs.\n\nLagen gäller tjänster som näringsidkare utför åt konsumenter, till exempel arbete på lösa saker, arbete på fast egendom, byggnader eller andra fasta saker, och förvaring av lösa saker. Den gäller däremot inte till exempel tillverkning av lösa saker, eller installation och montering som ingår i ett köp av en vara.",
+      "cited_ids": [
+        194,
+        190,
+        192
+      ],
+      "refused": false,
+      "unsourced": false,
+      "citation_correct": true,
+      "grounded": true,
+      "judge_reason": "The answer's claims about performing the service professionally, taking care of the consumer's interests and consulting them, providing necessary material unless otherwise agreed, and the scope of the law (including exclusions for manufacturing and installation tied to goods purchases) are all directly supported by sections 1, 2, and 4 of the passages.",
+      "error": null
+    },
+    {
+      "id": "none-01",
+      "answerable": false,
+      "retrieved_ids": [
+        104,
+        170,
+        103,
+        207,
+        176
+      ],
+      "hit": null,
+      "answer": "Det hittades inte i dokumenten.",
+      "cited_ids": [],
+      "refused": true,
+      "unsourced": false,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "none-02",
+      "answerable": false,
+      "retrieved_ids": [
+        120,
+        156,
+        186,
+        142,
+        235
+      ],
+      "hit": null,
+      "answer": "Det hittades inte i dokumenten.",
+      "cited_ids": [],
+      "refused": true,
+      "unsourced": false,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "none-03",
+      "answerable": false,
+      "retrieved_ids": [
+        239,
+        235,
+        63,
+        74,
+        177
+      ],
+      "hit": null,
+      "answer": "Det hittades inte i dokumenten.",
+      "cited_ids": [],
+      "refused": true,
+      "unsourced": false,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "none-04",
+      "answerable": false,
+      "retrieved_ids": [
+        185,
+        120,
+        184,
+        188,
+        186
+      ],
+      "hit": null,
+      "answer": "Det hittades inte i dokumenten.",
+      "cited_ids": [],
+      "refused": true,
+      "unsourced": false,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "none-05",
+      "answerable": false,
+      "retrieved_ids": [
+        77,
+        208,
+        185,
+        186,
+        153
+      ],
+      "hit": null,
+      "answer": "Det hittades inte i dokumenten.",
+      "cited_ids": [],
+      "refused": true,
+      "unsourced": false,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "none-06",
+      "answerable": false,
+      "retrieved_ids": [
+        186,
+        185,
+        119,
+        188,
+        143
+      ],
+      "hit": null,
+      "answer": "Det hittades inte i dokumenten.",
+      "cited_ids": [],
+      "refused": true,
+      "unsourced": false,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    }
+  ]
+}

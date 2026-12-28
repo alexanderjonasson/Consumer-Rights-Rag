@@ -8,6 +8,8 @@
 
 **Results (hit@5).** Golden: 24/25, e5-small 22/25. Held-out: **27/30**, e5-small 17/30. The right passage came first for 19 of 30 held-out questions, up from 11.
 
+**Answers (golden set, `claude-opus-5-5` effort low, one run 2026-12-28; first run 2026-12-10 in brackets).** Refusal on unanswerable 6/6 (6/6). False refusals 1/25 (3/25), the one retrieval miss. Citation correctness 24/24 (20/22). Groundedness 22/24 (21/22): both flagged answers name financial services, which the passages do not. The chunks and the prompt also changed in between (ADR 0010), so the gain is not from the model alone. Tokens: 61 116 in / 9 219 out for answers, 52 546 / 4 054 for the judge, about 0.44 USD.
+
 **Alternatives.** Keyword search (Postgres full text, Swedish) combined with the vectors by reciprocal rank fusion. On the golden set it lowered hit@5 to 19/25 with e5-small and 21–22/25 with e5-large: people ask in everyday words, and the law uses others. A paid embedding API was not tried, since the project should run for free.
 
 **Consequences.** The model is 2.2 GB instead of 0.5, which makes the Docker image and the first CI run larger. On the dev machine a question takes 38 ms to embed instead of 5. Passages are embedded 4 at a time to keep memory down. Vectors from two models cannot be mixed, so the migration deletes uploaded documents and they must be uploaded again. 30 questions is still a small test.
