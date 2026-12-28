@@ -4,9 +4,9 @@
 
 **Context.** Someone who reviews the project should be able to try it without installing anything. Every question to the real app is a paid Claude call, and there is no login or limit that stops a stranger from asking thousands.
 
-**Decision.** `eval/record_demo.py` sends nine questions from the golden set through the real `/ask` code and saves the results in `frontend/src/demo.json`. `vite build --mode demo` builds the same page with those answers, without the question field and the upload. It is a static site with no backend, key or database. The page says that the answers are recorded, and when. The script counts tokens and stops before 0.50 USD; the first recording cost 0.16 USD.
+**Decision.** `eval/record_demo.py` sends nine questions from the golden set through the real `/ask` code and saves the results in `frontend/src/demo.json`. `vite build --mode demo` builds the same page with those answers, without the question field and the upload. It is a static site with no backend, key or database. The page says that the answers are recorded, and when. The script counts tokens and stops before 0.50 USD; the recordings cost 0.16 USD (2026-12-24) and 0.13 USD (2026-12-28, after ADR 0010).
 
-**Two questions show the limits.** The search misses the passage with the 14-day right of withdrawal, and flights are not in the laws. The page explains both, so the demo does not look better than the evaluation (ADR 0007).
+**Two questions show the limits.** The search misses the passage about delivery within 30 days, and flights are not in the laws. (Until 2026-12-28 the miss was the 14-day right of withdrawal, which ADR 0010 fixed.) The page explains both, so the demo does not look better than the evaluation (ADR 0007 and 0010).
 
 **Alternatives.** Host the real app with a rate limit and a spending cap (visitors can ask anything, but it costs money, needs a server with the 0.5 GB model, and must be watched). A video (nothing to click). A free local model (slower, and not what the project uses).
 

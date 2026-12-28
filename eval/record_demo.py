@@ -26,14 +26,14 @@ MAX_CALL_COST = 5_000 * INPUT_PRICE + 4_000 * OUTPUT_PRICE
 # From golden.jsonl. Not only the ones that work: the search misses the right passage for
 # the second last question, and the laws do not cover the last one. The page says so (App.tsx).
 QUESTIONS = [
+    "Hur länge har jag ångerrätt när jag handlar på nätet?",
     "Från vilken dag räknas ångerfristen när jag köper en vara?",
     "Vem betalar returfrakten om jag ångrar ett köp på nätet?",
     "Kan jag ångra ett köp av färsk mat som snabbt blir dålig?",
     "Hur länge har säljaren ansvar för fel på en vara jag har köpt?",
     "Får jag häva köpet om leveransen är försenad?",
-    "Får jag vänta med att betala när varan är felaktig?",
     "Hur mycket får en hantverkare gå över ett ungefärligt pris?",
-    "Hur länge har jag ångerrätt när jag handlar på nätet?",
+    "När måste butiken leverera min vara om vi inte har bestämt något datum?",
     "Har jag rätt till ersättning när mitt flyg blir försenat?",
 ]
 

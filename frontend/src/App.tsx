@@ -194,9 +194,9 @@ const App = () => {
             {IS_DEMO && (
               <p className="hint">
                 De två sista visar var det tar stopp. Sökningen missar paragrafen som säger att
-                ångerfristen är 14 dagar, och lagarna här handlar inte om flyg. I ett test med 25
-                frågor hittades rätt stycke för{' '}
-                <a href={`${REPO_URL}#evaluation`}>18 av dem</a>.
+                varan ska levereras inom 30 dagar, och lagarna här handlar inte om flyg. I ett test
+                med 30 nya frågor hittades rätt stycke för{' '}
+                <a href={`${REPO_URL}#evaluation`}>17 av dem</a>.
               </p>
             )}
           </div>
