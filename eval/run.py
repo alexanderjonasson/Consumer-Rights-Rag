@@ -159,7 +159,7 @@ def load_laws(
     *,
     chunk_size: int,
     chunk_overlap: int,
-    by_section: bool = False,
+    by_section: bool = True,
 ) -> None:
     session.execute(text("TRUNCATE documents RESTART IDENTITY CASCADE"))
     session.commit()

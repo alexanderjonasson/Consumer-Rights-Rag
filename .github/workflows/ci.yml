@@ -50,8 +50,8 @@ jobs:
           path: /home/runner/.cache/fastembed
           key: fastembed-multilingual-e5-small
 
-      # Regression gate: hit@5 is 0.72, and one question moves it by 0.04 (ADR 0007)
-      - run: uv run python -m eval.run --config chunk1000 --min-hit-at-k 0.70
+      # Regression gate: hit@5 is 0.88, and one question moves it by 0.04 (ADR 0010)
+      - run: uv run python -m eval.run --config section --min-hit-at-k 0.86
 
       - uses: actions/upload-artifact@v7
         if: always()

@@ -7,6 +7,7 @@ export type Citation = {
   document: string
   chunk_id: number
   page: number | null
+  section?: string | null // missing in recordings made before sections were stored
   text: string
   score: number
 }

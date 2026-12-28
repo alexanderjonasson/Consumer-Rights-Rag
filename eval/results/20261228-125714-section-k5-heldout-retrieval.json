@@ -1,0 +1,629 @@
+{
+  "config": "section",
+  "questions": "heldout.jsonl",
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "by_section": true,
+  "top_k": 5,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "answer_model": null,
+  "judge_model": null,
+  "summary": {
+    "questions": 30,
+    "hit_at_k": 0.567,
+    "refusal_rate_unanswerable": null,
+    "false_refusal_rate_answerable": null,
+    "unsourced_rate": null,
+    "citation_correctness": null,
+    "groundedness": null,
+    "errors": 0
+  },
+  "tokens": {
+    "answer_in": 0,
+    "answer_out": 0,
+    "judge_in": 0,
+    "judge_out": 0
+  },
+  "rows": [
+    {
+      "id": "held-kkl-01",
+      "answerable": true,
+      "retrieved_ids": [
+        235,
+        63,
+        141,
+        123,
+        62
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-02",
+      "answerable": true,
+      "retrieved_ids": [
+        123,
+        57,
+        141,
+        60,
+        8
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-03",
+      "answerable": true,
+      "retrieved_ids": [
+        50,
+        207,
+        208,
+        256,
+        49
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-04",
+      "answerable": true,
+      "retrieved_ids": [
+        46,
+        63,
+        45,
+        33,
+        60
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-05",
+      "answerable": true,
+      "retrieved_ids": [
+        57,
+        36,
+        49,
+        235,
+        8
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-06",
+      "answerable": true,
+      "retrieved_ids": [
+        69,
+        57,
+        15,
+        17,
+        74
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-07",
+      "answerable": true,
+      "retrieved_ids": [
+        67,
+        51,
+        141,
+        60,
+        140
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-08",
+      "answerable": true,
+      "retrieved_ids": [
+        103,
+        122,
+        141,
+        124,
+        99
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-09",
+      "answerable": true,
+      "retrieved_ids": [
+        30,
+        141,
+        124,
+        34,
+        37
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-10",
+      "answerable": true,
+      "retrieved_ids": [
+        36,
+        235,
+        60,
+        34,
+        8
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-11",
+      "answerable": true,
+      "retrieved_ids": [
+        7,
+        9,
+        141,
+        4,
+        60
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-12",
+      "answerable": true,
+      "retrieved_ids": [
+        141,
+        193,
+        123,
+        132,
+        9
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-kkl-13",
+      "answerable": true,
+      "retrieved_ids": [
+        1,
+        146,
+        107,
+        118,
+        113
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-01",
+      "answerable": true,
+      "retrieved_ids": [
+        130,
+        167,
+        168,
+        141,
+        211
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-02",
+      "answerable": true,
+      "retrieved_ids": [
+        153,
+        141,
+        145,
+        123,
+        149
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-03",
+      "answerable": true,
+      "retrieved_ids": [
+        153,
+        146,
+        138,
+        172,
+        171
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-04",
+      "answerable": true,
+      "retrieved_ids": [
+        145,
+        176,
+        159,
+        175,
+        137
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-05",
+      "answerable": true,
+      "retrieved_ids": [
+        148,
+        176,
+        175,
+        123,
+        146
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-06",
+      "answerable": true,
+      "retrieved_ids": [
+        235,
+        141,
+        100,
+        142,
+        60
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-07",
+      "answerable": true,
+      "retrieved_ids": [
+        131,
+        141,
+        122,
+        132,
+        142
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-08",
+      "answerable": true,
+      "retrieved_ids": [
+        129,
+        123,
+        122,
+        60,
+        153
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-dal-09",
+      "answerable": true,
+      "retrieved_ids": [
+        188,
+        186,
+        187,
+        108,
+        260
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-01",
+      "answerable": true,
+      "retrieved_ids": [
+        49,
+        33,
+        200,
+        199,
+        37
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-02",
+      "answerable": true,
+      "retrieved_ids": [
+        243,
+        213,
+        77,
+        209,
+        142
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-03",
+      "answerable": true,
+      "retrieved_ids": [
+        213,
+        231,
+        56,
+        62,
+        41
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-04",
+      "answerable": true,
+      "retrieved_ids": [
+        205,
+        124,
+        123,
+        199,
+        8
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-05",
+      "answerable": true,
+      "retrieved_ids": [
+        247,
+        246,
+        77,
+        53,
+        122
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-06",
+      "answerable": true,
+      "retrieved_ids": [
+        205,
+        196,
+        41,
+        141,
+        199
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-07",
+      "answerable": true,
+      "retrieved_ids": [
+        192,
+        229,
+        7,
+        123,
+        9
+      ],
+      "hit": true,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    },
+    {
+      "id": "held-ktl-08",
+      "answerable": true,
+      "retrieved_ids": [
+        249,
+        250,
+        248,
+        251,
+        247
+      ],
+      "hit": false,
+      "answer": null,
+      "cited_ids": [],
+      "refused": null,
+      "unsourced": null,
+      "citation_correct": null,
+      "grounded": null,
+      "judge_reason": null,
+      "error": null
+    }
+  ]
+}

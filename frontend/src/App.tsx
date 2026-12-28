@@ -247,6 +247,7 @@ const App = () => {
                               <span className="source-law">{lawName(c.document)}</span>
                               <span className="source-meta">
                                 {sfsLabel(c.document)}
+                                {c.section && `, ${c.section}`}
                                 {c.page !== null && `, sida ${c.page}`}, likhet {formatScore(c.score)}
                               </span>
                             </summary>

@@ -14,7 +14,7 @@ Built with Python, FastAPI, PostgreSQL + pgvector, local embeddings and the Clau
 
 ## How it works
 
-1. **Ingest:** upload a PDF or text file. It is split into overlapping 1000-character chunks, embedded locally with `multilingual-e5-small` and stored in pgvector.
+1. **Ingest:** upload a PDF or text file. It is split into one chunk per section (§) of the law, labelled with chapter and section, embedded locally with `multilingual-e5-small` and stored in pgvector.
 2. **Retrieve:** the question is embedded the same way, and the 5 closest chunks are fetched by cosine distance.
 3. **Answer:** Claude gets only those passages and returns JSON with an answer and the ids of the passages it used. Ids it was never shown are dropped, so every citation points at real text.
 
@@ -29,26 +29,28 @@ The frontend shows the answer with numbered sources; click a source to read the 
 
 ## Evaluation
 
-31 questions written the way a consumer would ask them, over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable and 6 about things the laws do not cover. Each answerable question has a short verbatim quote from the law as ground truth, so the score does not depend on how the text is chunked. hit@5 was measured 2026-12-24, the other rows 2026-12-10, before a fix of how line breaks are read (see below). They have not been measured again, since that costs money:
+31 questions written the way a consumer would ask them, over three laws (konsumentköplagen, distansavtalslagen, konsumenttjänstlagen): 25 answerable and 6 about things the laws do not cover. Each answerable question has a short verbatim quote from the law as ground truth, so the score does not depend on how the text is chunked. Another 30 answerable questions are held out: no setting was chosen on them, so they show how the search does on questions it was not tuned for. hit@5 was measured 2026-12-28. The other rows are from 2026-12-10, with an earlier way of splitting the text, and have not been measured again, since that costs money:
 
 | Metric | Result |
 |---|---|
-| hit@5 (right passage among the 5 retrieved) | 0.72 |
+| **hit@5 on held-out questions** (right passage among the 5 retrieved) | **0.57** (17/30) |
+| hit@5 on the questions used for tuning | 0.88 (22/25) |
 | Refuses questions outside the laws | 6/6 |
 | Wrongly refuses answerable questions | 3/25 |
 | Citation correctness | 0.91 |
 | Groundedness (LLM judge, `claude-haiku-5-5`) | 0.95 |
 
-- The first number was 0.80, and it was wrong. Git on Windows gave the laws two-character line breaks, which moved every chunk border, so the same laws scored 0.80 there and 0.72 on GitHub. Line breaks are now made the same when a file is read, and both give 0.72.
-- 1000-character chunks looked better than 500 before that fix (hit@5 0.80 vs 0.64). Now they tie at 0.72, and 500 is ahead at hit@3 (0.64 vs 0.52). 1000 is still the default until it is tested on more questions.
+- The first number was 0.80, and it was wrong. Git on Windows gave the laws two-character line breaks, which moved every chunk border, so the same laws scored 0.80 there and 0.72 on GitHub. Line breaks are now made the same when a file is read.
+- One chunk per section replaced fixed 1000-character chunks. That raised hit@5 from 0.72 to 0.88 on the tuning questions, but only from 0.50 to 0.57 on the held-out ones. Most of the gain did not carry over, which is why the held-out number comes first.
 - All three wrong refusals happened when retrieval missed the passage: the model declined rather than guessed. Retrieval is the part to improve next.
-- A full run of 31 questions cost about 0.52 USD. CI runs the free retrieval part on every push and fails if hit@5 drops below 0.70.
+- A full run of 31 questions cost about 0.52 USD. CI runs the free retrieval part on every push and fails if hit@5 on the tuning questions drops below 0.86.
 
-Details and trade-offs: [ADR 0007](docs/adr/0007-evaluation-suite.md). Rerun it:
+Details and trade-offs: [ADR 0007](docs/adr/0007-evaluation-suite.md) and [ADR 0010](docs/adr/0010-section-chunks-and-heldout.md). Rerun it:
 
 ```bash
-uv run python -m eval.run                               # retrieval only, free
-uv run python -m eval.run --generate --config chunk1000 # also answers and judge (paid)
+uv run python -m eval.run --config section              # retrieval only, free
+uv run python -m eval.run --config section --heldout    # the held-out questions, free
+uv run python -m eval.run --config section --generate   # also answers and judge (paid)
 ```
 
 ## Run with Docker
@@ -83,12 +85,13 @@ Each non-trivial choice has a short record with the alternatives considered:
 1. [Python toolchain](docs/adr/0001-python-toolchain.md): uv, ruff, mypy strict, pytest
 2. [Postgres and pgvector](docs/adr/0002-postgres-pgvector.md) instead of a separate vector database
 3. [Local embedding model](docs/adr/0003-local-embedding-model.md): free, no API calls for search
-4. [Fixed-size chunking](docs/adr/0004-fixed-size-chunking.md) with overlap and exact offsets
+4. [Fixed-size chunking](docs/adr/0004-fixed-size-chunking.md) with overlap and exact offsets (replaced by 10)
 5. [PDF extraction and upload limits](docs/adr/0005-pdf-extraction-and-upload-limits.md)
 6. [Answer generation with Claude](docs/adr/0006-answer-generation-with-claude.md): structured output and checked citations
 7. [Evaluation suite](docs/adr/0007-evaluation-suite.md) and the chunk size it chose
 8. [One container and a CI with no paid calls](docs/adr/0008-single-container-and-ci.md)
 9. [A public demo with recorded answers](docs/adr/0009-recorded-public-demo.md), so visitors cost nothing
+10. [One chunk per section, and held-out questions](docs/adr/0010-section-chunks-and-heldout.md)
 
 ## Limitations
 
