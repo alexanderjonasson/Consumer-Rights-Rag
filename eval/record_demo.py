@@ -29,11 +29,11 @@ QUESTIONS = [
     "Hur länge har jag ångerrätt när jag handlar på nätet?",
     "Från vilken dag räknas ångerfristen när jag köper en vara?",
     "Vem betalar returfrakten om jag ångrar ett köp på nätet?",
-    "Kan jag ångra ett köp av färsk mat som snabbt blir dålig?",
     "Hur länge har säljaren ansvar för fel på en vara jag har köpt?",
+    "När måste butiken leverera min vara om vi inte har bestämt något datum?",
     "Får jag häva köpet om leveransen är försenad?",
     "Hur mycket får en hantverkare gå över ett ungefärligt pris?",
-    "När måste butiken leverera min vara om vi inte har bestämt något datum?",
+    "Kan jag ångra ett köp av färsk mat som snabbt blir dålig?",
     "Har jag rätt till ersättning när mitt flyg blir försenat?",
 ]
 

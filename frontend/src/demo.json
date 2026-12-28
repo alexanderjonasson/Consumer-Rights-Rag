@@ -22,7 +22,7 @@
     {
       "question": "Hur länge har jag ångerrätt när jag handlar på nätet?",
       "status": "answered",
-      "answer": "Du har rätt att ångra avtalet (ångerrätt) inom 14 dagar. Du ångrar dig genom att lämna eller skicka ett tydligt meddelande till näringsidkaren inom fristen. Du kan använda standardformuläret för ångerrätt eller den särskilda ångerfunktion som lagen hänvisar till. Om du lämnar meddelandet på säljarens webbplats ska säljaren utan dröjsmål bekräfta att det tagits emot. Har du skickat meddelandet i tid och på ett lämpligt sätt gäller det även om det försenas eller inte kommer fram.\n\nVilken dag de 14 dagarna börjar räknas från framgår inte helt av de utdrag jag har. För digitalt innehåll som inte levereras på ett fysiskt medium räknas fristen från den dag avtalet ingås. Fristen börjar aldrig löpa förrän du har fått information om ångerrätten på föreskrivet sätt. Har du inte fått sådan information upphör ångerrätten senast ett år efter att den vanliga fristen skulle ha gått ut.",
+      "answer": "När du handlar på nätet har du som huvudregel ångerrätt i 14 dagar (ångerfristen). Du ångrar köpet genom att lämna eller skicka ett tydligt meddelande till säljaren inom den tiden. Du kan använda det standardformulär för ångerrätt som finns, eller den särskilda ångerfunktion som lagen hänvisar till. Om du lämnar meddelandet på säljarens webbplats ska säljaren utan dröjsmål bekräfta att det tagits emot. Har du skickat meddelandet i tid och på ett lämpligt sätt gäller det även om det försenas eller inte kommer fram.\n\nAngerfristen börjar aldrig löpa förrän du har fått information om ångerrätten på föreskrivet sätt. Har du inte fått sådan information upphör ångerrätten ändå senast ett år efter det att ångerfristen annars skulle ha gått ut.\n\nOm du ångrar dig ska du utan onödigt dröjsmål och senast inom 14 dagar lämna eller skicka tillbaka varan, i regel på egen bekostnad. Säljaren står dock för returkostnaden om säljaren har gått med på det eller inte har informerat dig om att du själv ska betala returen. Om säljaren har erbjudit sig att hämta varan ska säljaren hämta den på egen bekostnad.",
       "citations": [
         {
           "document": "sfs-2005-59.txt",
@@ -30,7 +30,7 @@
           "page": null,
           "section": "2 kap. 12 §",
           "text": "dag då avtalet ingås. \nDetsamma gäller i fråga om avtal om digitalt innehåll som \nlevereras på något annat sätt än på ett fysiskt medium.\n\nÅngerfristen enligt första-tredje styckena börjar aldrig löpa \nförrän konsumenten har fått information om ångerrätten enligt \n2 § första stycket 10 på det sätt som anges i 3 § eller 5 § \nförsta stycket. Rätten att ångra sig upphör dock senast ett år \nefter det att ångerfristen skulle ha löpt ut om information \nhade getts på föreskrivet sätt. Lag (2022:655).\n\n",
-          "score": 0.8951045870780945
+          "score": 0.8856638008133632
         },
         {
           "document": "sfs-2005-59.txt",
@@ -38,53 +38,7 @@
           "page": null,
           "section": "2 kap. 10 §",
           "text": "Konsumentens ångerrätt\n\n10 § Konsumenten har rätt att frånträda avtalet (ångerrätt) \ngenom att till näringsidkaren lämna eller sända ett tydligt \nmeddelande om detta inom 14 dagar från den dag som anges i \n12 § (ångerfrist). Konsumenten kan för detta ändamål använda \ndet standardformulär för utövande av ångerrätten som avses i \n2 a § eller den funktion som avses i 10 a §. Om konsumenten \nlämnar meddelandet på näringsidkarens webbplats, ska \nnäringsidkaren utan dröjsmål bekräfta mottagandet av \nmeddelandet i en läsbar och varaktig form som är tillgänglig \nför konsumenten. Om ångerrätten utövas genom den funktion som \navses i 10 a § ska bekräftelsen lämnas på det sätt som anges \ndär. \n\nOm konsumenten i rätt tid och på ett ändamålsenligt sätt har \nlämnat eller sänt ett meddelande enligt första stycket, får \nmeddelandet åberopas även om det försenas, förvanskas eller \ninte kommer fram. Lag (2026:246).\n\n",
-          "score": 0.8780101799371897
-        }
-      ]
-    },
-    {
-      "question": "Från vilken dag räknas ångerfristen när jag köper en vara?",
-      "status": "answered",
-      "answer": "När du köper en vara börjar ångerfristen löpa den dag då du får varan i din besittning, alltså när du har tagit emot den.\n\nOm köpet gäller flera varor, eller en vara som består av flera delar, börjar fristen löpa först när du har fått den sista varan eller den sista delen. Gäller avtalet regelbunden leverans av varor under en viss tid börjar fristen när du får varorna från den första leveransen.\n\nFristen börjar aldrig löpa förrän du har fått information om ångerrätten på det sätt som lagen kräver. Även om du inte har fått sådan information upphör rätten att ångra dig senast ett år efter den dag då fristen skulle ha löpt ut om informationen hade getts korrekt.",
-      "citations": [
-        {
-          "document": "sfs-2005-59.txt",
-          "chunk_id": 144,
-          "page": null,
-          "section": "2 kap. 12 §",
-          "text": "Ångerfristen\n\n12 § Vid avtal om överlåtelse eller upplåtelse av en vara \nbörjar ångerfristen löpa den dag då konsumenten får varan i \nsin besittning. Vid avtal om en tjänst börjar ångerfristen \nlöpa den dag då avtalet ingås.\n\nOm avtalet avser flera varor eller en vara som består av flera \ndelar, börjar ångerfristen löpa den dag då konsumenten får den \nsista varan respektive den sista delen av varan i sin \nbesittning. I fråga om regelbunden leverans av varor under en \nviss tid börjar ångerfristen dock löpa när konsumenten får \nvarorna från den första leveransen i sin besittning.\n\nI fråga om avtal om leverans av vatten, gas eller el, när \nförsäljningen inte sker i en begränsad volym eller en \nfastställd kvantitet, och i fråga om avtal om leverans av \nfjärrvärme, börjar ångerfristen löpa den dag då avtalet ingås. \nDetsamma gäller i fråga om avtal om digitalt innehåll som \nlevereras på något annat sätt än på ett fysiskt medium.\n\nÅngerfristen enligt första-tredje styckena börjar aldrig löpa",
-          "score": 0.8931223154067993
-        },
-        {
-          "document": "sfs-2005-59.txt",
-          "chunk_id": 145,
-          "page": null,
-          "section": "2 kap. 12 §",
-          "text": "dag då avtalet ingås. \nDetsamma gäller i fråga om avtal om digitalt innehåll som \nlevereras på något annat sätt än på ett fysiskt medium.\n\nÅngerfristen enligt första-tredje styckena börjar aldrig löpa \nförrän konsumenten har fått information om ångerrätten enligt \n2 § första stycket 10 på det sätt som anges i 3 § eller 5 § \nförsta stycket. Rätten att ångra sig upphör dock senast ett år \nefter det att ångerfristen skulle ha löpt ut om information \nhade getts på föreskrivet sätt. Lag (2022:655).\n\n",
-          "score": 0.8852738738059998
-        }
-      ]
-    },
-    {
-      "question": "Vem betalar returfrakten om jag ångrar ett köp på nätet?",
-      "status": "answered",
-      "answer": "Huvudregeln är att du som konsument själv betalar för att skicka tillbaka varan när du använder din ångerrätt. Du ska lämna eller skicka tillbaka varan utan onödigt dröjsmål och senast inom 14 dagar.\n\nNäringsidkaren måste däremot stå för returkostnaden om den har gått med på att betala för returen, eller om den inte har informerat dig på rätt sätt om att du själv måste betala för att skicka tillbaka varan. Om näringsidkaren har erbjudit sig att hämta varan ska den också göra det på egen bekostnad.\n\nNäringsidkaren ska betala tillbaka det du har betalat senast inom 14 dagar från det att den fick ditt meddelande om att du ångrar köpet. Den får dock vänta med återbetalningen tills den har fått tillbaka varan eller du har visat att du har skickat tillbaka den.",
-      "citations": [
-        {
-          "document": "sfs-2005-59.txt",
-          "chunk_id": 148,
-          "page": null,
-          "section": "2 kap. 14 §",
-          "text": "14 § Om konsumenten utövar sin ångerrätt, ska näringsidkaren\nbetala tillbaka vad konsumenten har betalat till\nnäringsidkaren. Återbetalning ska göras utan onödigt dröjsmål\noch senast inom 14 dagar från den dag då näringsidkaren tog\nemot konsumentens meddelande om att avtalet frånträtts.\n\nVid avtal om överlåtelse eller upplåtelse av en vara behöver\nåterbetalning dock inte göras förrän näringsidkaren tagit\nemot varan från konsumenten eller konsumenten visat att varan\nsänts tillbaka. Detta gäller inte om näringsidkaren enligt\n13 § andra stycket på egen bekostnad ska hämta varan.\n\nNäringsidkaren ska använda samma betalningssätt som\nkonsumenten, om inte konsumenten uttryckligen går med på\nnågot annat. Konsumenten får inte drabbas av några kostnader\npå grund av att ett annat betalningssätt används.\nLag (2014:14).\n\n",
-          "score": 0.8721931576728821
-        },
-        {
-          "document": "sfs-2005-59.txt",
-          "chunk_id": 123,
-          "page": null,
-          "section": "2 kap. 2 §",
-          "text": "m konsumenten har att reklamera enligt lag, hur \nreklamation kan göras och gatuadressen till det \nverksamhetsställe dit konsumenten kan vända sig för att \nframställa klagomål, \n\n10. huruvida och under vilka förutsättningar det finns en \nångerrätt, tidsfristen och övriga villkor för ångerrätten, hur \nångerrätten utövas, att det finns ett standardformulär för \nutövande av ångerrätten samt förekomsten av den funktion som \navses i 10 a § och var den finns tillgänglig, \n\n11. den skyldighet konsumenten vid utövande av ångerrätten kan \nha att på egen bekostnad återsända varan samt, vid \ndistansavtal, kostnaden för att återsända varan om den är \nsådan att den inte kan återsändas med post, \n\n12. huruvida konsumenten är skyldig att ersätta näringsidkaren \nenligt 15 § 3 eller 4, \n\n13. åtaganden från näringsidkaren eller tillverkaren om att, \nutöver vad som följer av lag, betala tillbaka det som betalats \nför varan, byta ut eller reparera den eller utföra någon form \nav service på den, ifall varan",
-          "score": 0.8708497285842896
+          "score": 0.876528930382091
         },
         {
           "document": "sfs-2005-59.txt",
@@ -92,60 +46,154 @@
           "page": null,
           "section": "2 kap. 13 §",
           "text": "Verkan av att konsumenten utövar sin ångerrätt\n\n13 § Om konsumenten utövar sin ångerrätt, ska konsumenten utan \nonödigt dröjsmål och senast inom 14 dagar på egen bekostnad \nlämna eller sända tillbaka varan till näringsidkaren. Om \nnäringsidkaren har gått med på att stå för kostnaden för \nåtersändande av varan eller inte har gett konsumenten \ninformation enligt 2 § första stycket 11 på det sätt som anges \ni 3 § eller 5 § första stycket, ska kostnaden bäras av \nnäringsidkaren.\n\nFörsta stycket gäller inte, om näringsidkaren har erbjudit sig \natt hämta varan eller, vid avtal utanför affärslokaler, varan \nlevererats till konsumentens bostad när avtalet ingicks och \ninte lämpligen kan återsändas med post. I sådana fall ska \nnäringsidkaren på egen bekostnad hämta varan. Lag (2022:655).\n\n",
-          "score": 0.8655695915222168
+          "score": 0.8730922807565363
         }
       ]
     },
     {
-      "question": "Kan jag ångra ett köp av färsk mat som snabbt blir dålig?",
+      "question": "Från vilken dag räknas ångerfristen när jag köper en vara?",
       "status": "answered",
-      "answer": "Nej, normalt inte. Enligt lagen om distansavtal och avtal utanför affärslokaler gäller ångerrätten inte för avtal som avser en vara som snabbt kan försämras eller bli för gammal. Färsk mat som snabbt blir dålig omfattas därför av undantaget, och du har ingen ångerrätt för ett sådant köp.",
+      "answer": "När du köper en vara (på distans eller utanför affärslokaler) har du 14 dagars ångerfrist. Fristen börjar räknas den dag du får varan i din besittning, alltså när du har tagit emot den.\n\nOm köpet gäller flera varor, eller en vara som består av flera delar, börjar fristen löpa först när du har fått den sista varan eller den sista delen. Gäller avtalet regelbundna leveranser under en viss tid börjar fristen när du får den första leveransen.\n\nFristen börjar dock aldrig löpa förrän du har fått information om ångerrätten på föreskrivet sätt. Har du inte fått sådan information upphör rätten att ångra dig senast ett år efter den dag då ångerfristen annars skulle ha löpt ut.",
       "citations": [
         {
           "document": "sfs-2005-59.txt",
-          "chunk_id": 140,
+          "chunk_id": 144,
           "page": null,
-          "section": "2 kap. 11 §",
-          "text": "Undantag från ångerrätten\n\n11 § Ångerrätten gäller inte för avtal som\n\n1. avser en tjänst som har fullgjorts \n\n- mot betalning om konsumenten uttryckligen har samtyckt till \natt tjänsten börjar utföras och gått med på att det inte finns \nnågon ångerrätt när tjänsten har fullgjorts, eller \n\n- i utbyte mot endast konsumentens personuppgifter, \n\n2. avser en vara eller tjänst vars pris beror på sådana \nsvängningar på marknaden som näringsidkaren inte kan påverka \noch som kan inträffa under ångerfristen,\n\n3. avser en vara som har tillverkats enligt konsumentens \nanvisningar eller som annars har fått en tydlig personlig \nprägel,\n\n4. avser en vara som snabbt kan försämras eller bli för \ngammal,\n\n5. avser en vara som med bruten försegling inte lämpligen kan \nåterlämnas på grund av hälso- eller hygienskäl och \nförseglingen har brutits av konsumenten,\n\n6. avser en vara som till sin natur är sådan att den efter \nleverans sammanblandas med en annan vara på så sätt att \nvarorna inte kan skiljas frå",
-          "score": 0.8571853637695312
+          "section": "2 kap. 12 §",
+          "text": "Ångerfristen\n\n12 § Vid avtal om överlåtelse eller upplåtelse av en vara \nbörjar ångerfristen löpa den dag då konsumenten får varan i \nsin besittning. Vid avtal om en tjänst börjar ångerfristen \nlöpa den dag då avtalet ingås.\n\nOm avtalet avser flera varor eller en vara som består av flera \ndelar, börjar ångerfristen löpa den dag då konsumenten får den \nsista varan respektive den sista delen av varan i sin \nbesittning. I fråga om regelbunden leverans av varor under en \nviss tid börjar ångerfristen dock löpa när konsumenten får \nvarorna från den första leveransen i sin besittning.\n\nI fråga om avtal om leverans av vatten, gas eller el, när \nförsäljningen inte sker i en begränsad volym eller en \nfastställd kvantitet, och i fråga om avtal om leverans av \nfjärrvärme, börjar ångerfristen löpa den dag då avtalet ingås. \nDetsamma gäller i fråga om avtal om digitalt innehåll som \nlevereras på något annat sätt än på ett fysiskt medium.\n\nÅngerfristen enligt första-tredje styckena börjar aldrig löpa",
+          "score": 0.9003226610132008
+        },
+        {
+          "document": "sfs-2005-59.txt",
+          "chunk_id": 137,
+          "page": null,
+          "section": "2 kap. 10 §",
+          "text": "Konsumentens ångerrätt\n\n10 § Konsumenten har rätt att frånträda avtalet (ångerrätt) \ngenom att till näringsidkaren lämna eller sända ett tydligt \nmeddelande om detta inom 14 dagar från den dag som anges i \n12 § (ångerfrist). Konsumenten kan för detta ändamål använda \ndet standardformulär för utövande av ångerrätten som avses i \n2 a § eller den funktion som avses i 10 a §. Om konsumenten \nlämnar meddelandet på näringsidkarens webbplats, ska \nnäringsidkaren utan dröjsmål bekräfta mottagandet av \nmeddelandet i en läsbar och varaktig form som är tillgänglig \nför konsumenten. Om ångerrätten utövas genom den funktion som \navses i 10 a § ska bekräftelsen lämnas på det sätt som anges \ndär. \n\nOm konsumenten i rätt tid och på ett ändamålsenligt sätt har \nlämnat eller sänt ett meddelande enligt första stycket, får \nmeddelandet åberopas även om det försenas, förvanskas eller \ninte kommer fram. Lag (2026:246).\n\n",
+          "score": 0.8862315273915619
+        },
+        {
+          "document": "sfs-2005-59.txt",
+          "chunk_id": 145,
+          "page": null,
+          "section": "2 kap. 12 §",
+          "text": "dag då avtalet ingås. \nDetsamma gäller i fråga om avtal om digitalt innehåll som \nlevereras på något annat sätt än på ett fysiskt medium.\n\nÅngerfristen enligt första-tredje styckena börjar aldrig löpa \nförrän konsumenten har fått information om ångerrätten enligt \n2 § första stycket 10 på det sätt som anges i 3 § eller 5 § \nförsta stycket. Rätten att ångra sig upphör dock senast ett år \nefter det att ångerfristen skulle ha löpt ut om information \nhade getts på föreskrivet sätt. Lag (2022:655).\n\n",
+          "score": 0.8809652469110226
+        }
+      ]
+    },
+    {
+      "question": "Vem betalar returfrakten om jag ångrar ett köp på nätet?",
+      "status": "answered",
+      "answer": "Huvudregeln är att du som konsument själv betalar kostnaden för att skicka tillbaka varan när du använder din ångerrätt. Du ska lämna eller skicka tillbaka varan utan onödigt dröjsmål och senast inom 14 dagar.\n\nNäringsidkaren ska i stället stå för returkostnaden om den har gått med på att betala den, eller om den inte har informerat dig om att du kan behöva betala returen själv. Om näringsidkaren har erbjudit sig att hämta varan ska den också göra det på egen bekostnad.\n\nNäringsidkaren ska betala tillbaka det du har betalat inom 14 dagar från att den fick ditt meddelande om att du ångrar dig. Den får dock vänta med återbetalningen tills den har fått tillbaka varan eller du har visat att du har skickat den. Om du valde ett dyrare leveranssätt än standard när du beställde kan du behöva betala den extra leveranskostnaden.",
+      "citations": [
+        {
+          "document": "sfs-2005-59.txt",
+          "chunk_id": 146,
+          "page": null,
+          "section": "2 kap. 13 §",
+          "text": "Verkan av att konsumenten utövar sin ångerrätt\n\n13 § Om konsumenten utövar sin ångerrätt, ska konsumenten utan \nonödigt dröjsmål och senast inom 14 dagar på egen bekostnad \nlämna eller sända tillbaka varan till näringsidkaren. Om \nnäringsidkaren har gått med på att stå för kostnaden för \nåtersändande av varan eller inte har gett konsumenten \ninformation enligt 2 § första stycket 11 på det sätt som anges \ni 3 § eller 5 § första stycket, ska kostnaden bäras av \nnäringsidkaren.\n\nFörsta stycket gäller inte, om näringsidkaren har erbjudit sig \natt hämta varan eller, vid avtal utanför affärslokaler, varan \nlevererats till konsumentens bostad när avtalet ingicks och \ninte lämpligen kan återsändas med post. I sådana fall ska \nnäringsidkaren på egen bekostnad hämta varan. Lag (2022:655).\n\n",
+          "score": 0.851701689497047
+        },
+        {
+          "document": "sfs-2005-59.txt",
+          "chunk_id": 148,
+          "page": null,
+          "section": "2 kap. 14 §",
+          "text": "14 § Om konsumenten utövar sin ångerrätt, ska näringsidkaren\nbetala tillbaka vad konsumenten har betalat till\nnäringsidkaren. Återbetalning ska göras utan onödigt dröjsmål\noch senast inom 14 dagar från den dag då näringsidkaren tog\nemot konsumentens meddelande om att avtalet frånträtts.\n\nVid avtal om överlåtelse eller upplåtelse av en vara behöver\nåterbetalning dock inte göras förrän näringsidkaren tagit\nemot varan från konsumenten eller konsumenten visat att varan\nsänts tillbaka. Detta gäller inte om näringsidkaren enligt\n13 § andra stycket på egen bekostnad ska hämta varan.\n\nNäringsidkaren ska använda samma betalningssätt som\nkonsumenten, om inte konsumenten uttryckligen går med på\nnågot annat. Konsumenten får inte drabbas av några kostnader\npå grund av att ett annat betalningssätt används.\nLag (2014:14).\n\n",
+          "score": 0.8389824388155666
+        },
+        {
+          "document": "sfs-2005-59.txt",
+          "chunk_id": 151,
+          "page": null,
+          "section": "2 kap. 15 §",
+          "text": "15 § Om konsumenten utövar sin ångerrätt, ska konsumenten \nersätta näringsidkaren för \n\n1. förhöjda leveranskostnader på grund av konsumentens val av \nleveransmetod,\n\n2. en varas värdeminskning i den mån den beror på att \nkonsumenten hanterat varan i större omfattning än som varit \nnödvändigt för att fastställa dess egenskaper eller funktion, \nunder förutsättning att näringsidkaren har gett konsumenten \ninformation enligt 2 § första stycket 10 på det sätt som anges \ni 3 § eller 5 § första stycket,\n\n3. en proportionell andel av det avtalade priset, i den mån \npriset är skäligt, för en tjänst som delvis utförts innan \nkonsumenten utövade ångerrätten, under förutsättning att \nkonsumenten uttryckligen, och i fråga om avtal utanför \naffärslokaler i en handling eller i någon annan läsbar och \nvaraktig form, har begärt att tjänsten skulle börja utföras \nunder ångerfristen, och näringsidkaren har gett konsumenten \ninformation enligt 2 § första stycket 10 och 12 på det sätt \nsom anges i 3 § ell",
+          "score": 0.8352627145052878
+        },
+        {
+          "document": "sfs-2005-59.txt",
+          "chunk_id": 123,
+          "page": null,
+          "section": "2 kap. 2 §",
+          "text": "m konsumenten har att reklamera enligt lag, hur \nreklamation kan göras och gatuadressen till det \nverksamhetsställe dit konsumenten kan vända sig för att \nframställa klagomål, \n\n10. huruvida och under vilka förutsättningar det finns en \nångerrätt, tidsfristen och övriga villkor för ångerrätten, hur \nångerrätten utövas, att det finns ett standardformulär för \nutövande av ångerrätten samt förekomsten av den funktion som \navses i 10 a § och var den finns tillgänglig, \n\n11. den skyldighet konsumenten vid utövande av ångerrätten kan \nha att på egen bekostnad återsända varan samt, vid \ndistansavtal, kostnaden för att återsända varan om den är \nsådan att den inte kan återsändas med post, \n\n12. huruvida konsumenten är skyldig att ersätta näringsidkaren \nenligt 15 § 3 eller 4, \n\n13. åtaganden från näringsidkaren eller tillverkaren om att, \nutöver vad som följer av lag, betala tillbaka det som betalats \nför varan, byta ut eller reparera den eller utföra någon form \nav service på den, ifall varan",
+          "score": 0.8340722427668038
         }
       ]
     },
     {
       "question": "Hur länge har säljaren ansvar för fel på en vara jag har köpt?",
       "status": "answered",
-      "answer": "Säljaren (näringsidkaren) ansvarar för fel som fanns när varan lämnades över till dig och som visar sig inom tre år från den tidpunkten. Om säljaren som en del av köpet har åtagit sig att installera varan räknas de tre åren i stället från när installationen gjordes.\n\nFör varor med digitala delar där det digitala innehållet eller tjänsten levereras löpande under en period ansvarar säljaren för fel som uppstår eller visar sig under tre år efter att varan lämnades över, eller under den längre tid som avtalet löper.\n\nTänk på att du måste reklamera, alltså meddela säljaren om felet, inom skälig tid efter att du borde ha märkt det. Reklamerar du inom två månader efter att du märkt felet räknas det alltid som i rätt tid. Ett krav på grund av felet preskriberas om det inte framställs inom två månader efter att treårsperioden har gått ut, eller inom den längre tid ni har avtalat. Dessa tidsgränser gäller dock inte om säljaren har varit grovt vårdslös eller agerat i strid mot tro och heder. De gäller inte heller om varan är farlig, till exempel om den säljs i strid mot ett säkerhetsförbud eller om användningen innebär påtaglig fara för liv eller hälsa.",
+      "answer": "Enligt konsumentköplagen ansvarar säljaren (näringsidkaren) för fel som fanns när du fick varan och som visar sig inom tre år från att varan lämnades över till dig. Om säljaren också skulle installera varan räknas de tre åren från när installationen gjordes. För varor med digitala delar där det digitala innehållet eller tjänsten levereras löpande gäller ansvaret i tre år, eller längre om avtalet löper längre.\n\nOm felet visar sig inom två år efter att du fick varan antas det ha funnits redan från början, om inte säljaren kan visa något annat eller det är oförenligt med varans eller felets art. Efter två år kan du alltså behöva visa att felet fanns från början.\n\nTänk på att du måste reklamera, alltså meddela säljaren om felet, inom skälig tid efter att du märkt eller borde ha märkt det. Två månader räknas alltid som i rätt tid. Ett krav preskriberas om det inte framförs inom två månader efter att treårsperioden har gått ut, eller inom den längre tid ni har avtalat. Har du fått en garanti kan säljaren dessutom ansvara för försämringar under garantitiden, om försämringen inte beror på till exempel en olyckshändelse eller vanvård.",
       "citations": [
-        {
-          "document": "sfs-2022-260.txt",
-          "chunk_id": 52,
-          "page": null,
-          "section": "5 kap. 2 §",
-          "text": "Reklamation\n\n2 § Konsumenten får åberopa att varan är felaktig endast om \nhan eller hon lämnar näringsidkaren ett meddelande om felet \ninom skälig tid efter det att konsumenten borde ha märkt felet \n(reklamation). En reklamation får i stället göras hos någon \nsom har åtagit sig att för näringsidkarens räkning avhjälpa \nfel på varan eller hos den som enligt 1 kap. 4 § har förmedlat \nköpet. En reklamation som görs inom två månader efter det att \nkonsumenten märkt felet ska alltid anses ha gjorts i rätt tid.\n\nEtt krav med anledning av ett fel preskriberas om det inte \nframställs inom två månader från utgången av tidsperioden för \nnäringsidkarens felansvar enligt 4 kap. 14 § eller inom den \nlängre tid som parterna har avtalat.\n\nDet som föreskrivs i första och andra styckena gäller inte om \nnäringsidkaren har handlat grovt vårdslöst eller i strid mot \ntro och heder eller om felet är sådant som avses i 4 kap. \n10 §.\n\n",
-          "score": 0.8749096915072034
-        },
         {
           "document": "sfs-2022-260.txt",
           "chunk_id": 40,
           "page": null,
           "section": "4 kap. 14 §",
           "text": "Näringsidkarens ansvar för fel\n\n14 § Näringsidkaren svarar för fel på varan som har funnits \nvid avlämnandet och som visar sig inom tre år från denna \ntidpunkt. Om näringsidkaren har åtagit sig att som ett led i \natt fullgöra köpet installera varan, gäller ansvaret för fel \nfrån när installationen har utförts av näringsidkaren eller av \nnågon annan för dennes räkning.\n\nFör en vara med digitala delar där det digitala innehållet \neller den digitala tjänsten tillhandahålls kontinuerligt under \nen period, svarar näringsidkaren för fel på innehållet eller \ntjänsten som uppstår eller visar sig under tre år efter det \natt varan med digitala delar avlämnades eller den längre tid \nsom avtalet löper.\n\nOm konsumenten inte i rätt tid hämtar eller tar emot en vara \nsom hålls tillgänglig för konsumentens räkning och varan \nförsämras därefter, svarar näringsidkaren för försämringen, om \nden inte enbart beror på varans egen beskaffenhet. Om en \nförsämring av varan uppkommer efter avlämnandet, svarar \n",
-          "score": 0.8740025423169897
+          "score": 0.8799654171342732
         },
         {
           "document": "sfs-2022-260.txt",
-          "chunk_id": 36,
+          "chunk_id": 44,
           "page": null,
-          "section": "4 kap. 10 §",
-          "text": "10 § Varan är felaktig om den\n\n1. säljs i strid mot ett förbud som har meddelats med stöd av \n27 eller 36 § produktsäkerhetslagen (2004:451) eller mot ett \nannat försäljningsförbud som har meddelats i författning eller \nav en myndighet väsentligen i syfte att förebygga att den som \nanvänder varan drabbas av ohälsa eller olycksfall eller för \natt annars hindra användning av en vara som inte är \ntillförlitlig från säkerhetssynpunkt, eller\n\n2. är så bristfällig att dess användning medför påtaglig fara \nför liv eller hälsa.\n\n",
-          "score": 0.8717076701943693
+          "section": "4 kap. 17 §",
+          "text": "17 § Ett fel som visar sig inom två år efter det att varan \navlämnades, eller i fall som avses i 14 § andra stycket inom \nden tid som anges där, ska anses vara ett fel som \nnäringsidkaren svarar för, om inte näringsidkaren visar något \nannat eller detta är oförenligt med varans eller felets art.\n\n",
+          "score": 0.8742599777081975
+        },
+        {
+          "document": "sfs-2022-260.txt",
+          "chunk_id": 52,
+          "page": null,
+          "section": "5 kap. 2 §",
+          "text": "Reklamation\n\n2 § Konsumenten får åberopa att varan är felaktig endast om \nhan eller hon lämnar näringsidkaren ett meddelande om felet \ninom skälig tid efter det att konsumenten borde ha märkt felet \n(reklamation). En reklamation får i stället göras hos någon \nsom har åtagit sig att för näringsidkarens räkning avhjälpa \nfel på varan eller hos den som enligt 1 kap. 4 § har förmedlat \nköpet. En reklamation som görs inom två månader efter det att \nkonsumenten märkt felet ska alltid anses ha gjorts i rätt tid.\n\nEtt krav med anledning av ett fel preskriberas om det inte \nframställs inom två månader från utgången av tidsperioden för \nnäringsidkarens felansvar enligt 4 kap. 14 § eller inom den \nlängre tid som parterna har avtalat.\n\nDet som föreskrivs i första och andra styckena gäller inte om \nnäringsidkaren har handlat grovt vårdslöst eller i strid mot \ntro och heder eller om felet är sådant som avses i 4 kap. \n10 §.\n\n",
+          "score": 0.8728996025385687
+        },
+        {
+          "document": "sfs-2022-260.txt",
+          "chunk_id": 48,
+          "page": null,
+          "section": "4 kap. 21 §",
+          "text": "Garantier\n\n21 § En vara är felaktig om näringsidkaren eller någon annan \nför näringsidkarens räkning genom en garanti eller liknande \nutfästelse har åtagit sig att under en viss tid svara för \nvaran eller en del av varan eller för en egenskap hos varan, \noch varan under den angivna tiden försämras i det avseende som \nutfästelsen omfattar.\n\nFörsta stycket gäller inte om näringsidkaren gör sannolikt att \nförsämringen beror på en olyckshändelse eller därmed jämförlig \nhändelse eller på vanvård, onormalt brukande eller något \nliknande förhållande på konsumentens sida. \n\n",
+          "score": 0.8630706257181029
+        }
+      ]
+    },
+    {
+      "question": "När måste butiken leverera min vara om vi inte har bestämt något datum?",
+      "status": "answered",
+      "answer": "Om ni inte har kommit överens om någon tid för leveransen ska butiken lämna ut varan utan onödigt dröjsmål och senast 30 dagar efter att avtalet ingicks.\n\nTänk på att butiken inte behöver lämna ut varan förrän du har betalat för den, utom om du har fått kredit. Du å andra sidan behöver inte betala förrän varan finns tillgänglig för dig, om inget annat har avtalats.\n\nOm butiken är försenad kan du i vissa fall häva köpet. Det gäller till exempel om förseningen har väsentlig betydelse för dig, eller om du har krävt leverans inom en rimlig extra tid som butiken sedan inte håller.",
+      "citations": [
+        {
+          "document": "sfs-2022-260.txt",
+          "chunk_id": 16,
+          "page": null,
+          "section": "2 kap. 2 §",
+          "text": "Tiden för avlämnandet\n\n2 § Om tiden för avlämnande av varan inte följer av avtalet, \nska avlämnandet ske utan onödigt dröjsmål och senast 30 dagar \nefter det att avtalet ingicks. \n\nNäringsidkaren är inte skyldig att lämna ut varan förrän \nkonsumenten betalar för den, utom när konsumenten har fått \nkredit.\n\n",
+          "score": 0.854041267806597
+        },
+        {
+          "document": "sfs-2022-260.txt",
+          "chunk_id": 68,
+          "page": null,
+          "section": "7 kap. 2 §",
+          "text": "Tidpunkten för betalningen\n\n2 § Om tidpunkten för betalningen inte följer av avtalet, ska \nkonsumenten betala när näringsidkaren kräver det, dock inte \nförrän varan hålls konsumenten tillhanda.\n\n",
+          "score": 0.8378991963060327
+        },
+        {
+          "document": "sfs-2022-260.txt",
+          "chunk_id": 25,
+          "page": null,
+          "section": "3 kap. 5 §",
+          "text": "Rätt att häva köpet\n\n5 § Konsumenten får häva köpet om näringsidkarens dröjsmål är \nav väsentlig betydelse för konsumenten eller om konsumenten \nföre avtalets ingående har meddelat näringsidkaren att \navlämnande av varan senast en viss dag är avgörande för att \nhan eller hon ska ingå avtalet. Konsumenten får också häva \nköpet om näringsidkaren meddelar att varan inte kommer att \navlämnas. \n\nOm konsumenten har krävt att näringsidkaren avlämnar varan \ninom en bestämd tilläggstid och om tilläggstiden inte är \noskäligt kort, får konsumenten häva köpet om varan inte \navlämnas inom tilläggstiden. Medan tilläggstiden löper får \nkonsumenten häva köpet endast om näringsidkaren meddelar att \nköpet inte kommer att fullgöras inom denna tid.\n\nOm konsumenten har krävt att köpet ska fullgöras utan att ange \nnågon tilläggstid, får konsumenten häva köpet om varan inte \navlämnas inom en skälig tid efter det att kravet framställdes.\n\n",
+          "score": 0.8355949886508267
         }
       ]
     },
     {
       "question": "Får jag häva köpet om leveransen är försenad?",
       "status": "answered",
-      "answer": "Ja, i vissa fall. Du får häva köpet om förseningen är av väsentlig betydelse för dig, eller om du innan avtalet ingicks talade om för säljaren att leverans senast en viss dag var avgörande för att du skulle köpa. Du får också häva om säljaren meddelar att varan inte kommer att levereras.\n\nOm förseningen inte räcker för att häva direkt kan du ge säljaren en bestämd extra tid (tilläggstid) att leverera, som inte får vara orimligt kort. Levereras varan inte inom den tiden får du häva köpet. Under tilläggstiden får du bara häva om säljaren säger att leveransen inte kommer att ske inom den tiden. Har du krävt leverans utan att ange någon tid får du häva om varan inte levereras inom skälig tid efter ditt krav.\n\nOm varan till slut har levererats för sent måste du meddela säljaren att du häver köpet inom skälig tid efter att du fick veta om leveransen. Samma krav på meddelande gäller om du vill ha skadestånd, men om du häver köpet behöver du inte lämna något särskilt meddelande för att också kräva skadestånd.",
+      "answer": "Ja, i vissa fall. Enligt konsumentköplagen får du häva köpet om förseningen är av väsentlig betydelse för dig, eller om du innan avtalet ingicks talade om för säljaren att leverans senast en viss dag var avgörande för att du skulle köpa. Du får också häva om säljaren meddelar att varan inte kommer att levereras.\n\nOm förseningen inte räcker för att häva direkt kan du ge säljaren en bestämd extra tid (tilläggstid) som inte är orimligt kort. Levereras varan inte inom den tiden får du häva. Under tilläggstiden får du bara häva om säljaren säger att leveransen inte kommer att ske inom den tiden. Har du krävt leverans utan att ange någon tid får du häva om varan inte levereras inom skälig tid efter ditt krav.\n\nTänk på att om varan redan har levererats, fast för sent, måste du meddela säljaren att du häver köpet inom skälig tid efter att du fick veta om leveransen. Annars förlorar du rätten att häva på grund av förseningen. Samma krav på meddelande gäller för skadestånd, men om du häver köpet behöver du inte lämna något extra meddelande för att också kräva skadestånd.",
       "citations": [
         {
           "document": "sfs-2022-260.txt",
@@ -153,7 +201,7 @@
           "page": null,
           "section": "3 kap. 5 §",
           "text": "Rätt att häva köpet\n\n5 § Konsumenten får häva köpet om näringsidkarens dröjsmål är \nav väsentlig betydelse för konsumenten eller om konsumenten \nföre avtalets ingående har meddelat näringsidkaren att \navlämnande av varan senast en viss dag är avgörande för att \nhan eller hon ska ingå avtalet. Konsumenten får också häva \nköpet om näringsidkaren meddelar att varan inte kommer att \navlämnas. \n\nOm konsumenten har krävt att näringsidkaren avlämnar varan \ninom en bestämd tilläggstid och om tilläggstiden inte är \noskäligt kort, får konsumenten häva köpet om varan inte \navlämnas inom tilläggstiden. Medan tilläggstiden löper får \nkonsumenten häva köpet endast om näringsidkaren meddelar att \nköpet inte kommer att fullgöras inom denna tid.\n\nOm konsumenten har krävt att köpet ska fullgöras utan att ange \nnågon tilläggstid, får konsumenten häva köpet om varan inte \navlämnas inom en skälig tid efter det att kravet framställdes.\n\n",
-          "score": 0.8737705014279638
+          "score": 0.8927535532203806
         },
         {
           "document": "sfs-2022-260.txt",
@@ -161,14 +209,14 @@
           "page": null,
           "section": "3 kap. 6 §",
           "text": "Meddelande om hävning och skadestånd\n\n6 § Har varan avlämnats för sent, får konsumenten häva köpet \npå grund av dröjsmålet endast om konsumenten inom skälig tid \nefter det att han eller hon fick kännedom om avlämnandet \nmeddelar näringsidkaren att köpet hävs. Ett motsvarande krav \npå meddelande gäller för att konsumenten ska få kräva \nskadestånd. Om köpet hävs, behöver dock konsumenten inte lämna \nnågot särskilt meddelande för att han eller hon dessutom ska \nfå kräva skadestånd. \n\nEtt meddelande om hävning eller skadestånd får, i fall som \navses i 1 kap. 4 §, i stället lämnas till den som har \nförmedlat köpet.\n\n",
-          "score": 0.8695439359409793
+          "score": 0.8745236093866474
         }
       ]
     },
     {
       "question": "Hur mycket får en hantverkare gå över ett ungefärligt pris?",
       "status": "answered",
-      "answer": "Om hantverkaren (näringsidkaren) har lämnat en ungefärlig prisuppgift får priset inte överskridas med mer än 15 procent. Det gäller dock inte om ni har kommit överens om en annan prisgräns, eller om hantverkaren har rätt till pristillägg enligt 38 § konsumenttjänstlagen.\n\nOm priset inte framgår av avtalet alls ska du betala vad som är skäligt. Det bedöms bland annat utifrån tjänstens art, omfattning och utförande samt vad som är gängse pris för motsvarande tjänster när avtalet ingicks.",
+      "answer": "Om hantverkaren (näringsidkaren) har lämnat en ungefärlig prisuppgift får det priset inte överskridas med mer än 15 procent. Undantag gäller om ni har avtalat om en annan prisgräns, eller om hantverkaren har rätt till pristillägg enligt 38 § konsumenttjänstlagen. Ett sådant pristillägg kan till exempel gälla tilläggsarbete, alltså arbete som visar sig behövas under uppdraget och som lämpligen bör göras samtidigt. Då ska hantverkaren normalt först kontakta dig och be om dina anvisningar.\n\nOm inget pris alls följer av avtalet ska du betala vad som är skäligt. Hänsyn tas då till tjänstens art, omfattning och utförande, vad som är ett vanligt pris för motsvarande tjänster och omständigheterna i övrigt.",
       "citations": [
         {
           "document": "sfs-1985-716.txt",
@@ -176,12 +224,20 @@
           "page": null,
           "section": "36 §",
           "text": "Priset\n\n36 § I den mån priset inte följer av avtalet, skall konsumenten betala\nvad som är skäligt med hänsyn till tjänstens art, omfattning och\nutförande, gängse pris eller prisberäkningssätt för motsvarande tjänster\nvid avtalstillfället samt omständigheterna i övrigt.\n\nHar näringsidkaren lämnat en ungefärlig prisuppgift får det uppgivna\npriset dock inte överskridas med mer än 15 procent, såvida inte någon\nannan prisgräns har avtalats eller näringsidkaren har rätt till\npristillägg enligt 38 §.\n\n",
-          "score": 0.8415581238734167
+          "score": 0.8397931551727547
+        },
+        {
+          "document": "sfs-1985-716.txt",
+          "chunk_id": 198,
+          "page": null,
+          "section": "8 §",
+          "text": "Tilläggsarbete\n\n8 § Om det när tjänsten utförs framkommer behov av arbete som på grund\nav sitt samband med uppdraget lämpligen bör utföras samtidigt med detta\n(tilläggsarbete), skall näringsidkaren underrätta konsumenten och begära\ndennes anvisningar.\n\nKan konsumenten inte anträffas eller får näringsidkaren av annan orsak\ninte anvisningar av honom inom rimlig tid, får näringsidkaren utföra\ntilläggsarbetet\n\n1. om priset för detta är obetydligt eller om det är lågt i förhållande\ntill priset för den avtalade tjänsten, eller\n\n2. om det finns särskilda skäl att anta att konsumenten önskar få\ntilläggsarbetet utfört i samband med uppdraget.\n\nNäringsidkaren är skyldig att utföra sådant tilläggsarbete som inte kan\nuppskjutas utan fara för allvarlig skada för konsumenten, om\nkonsumentens anvisningar inte kan inhämtas eller om konsumenten begär\ndet.\n\nI fråga om pristillägg för tilläggsarbete gäller 38 §.\n\n",
+          "score": 0.818773871458639
         }
       ]
     },
     {
-      "question": "När måste butiken leverera min vara om vi inte har bestämt något datum?",
+      "question": "Kan jag ångra ett köp av färsk mat som snabbt blir dålig?",
       "status": "not_found",
       "answer": "Det hittades inte i dokumenten.",
       "citations": []
