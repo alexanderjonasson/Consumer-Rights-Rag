@@ -1,6 +1,14 @@
 @import '@fontsource-variable/newsreader/opsz.css';
 @import '@fontsource-variable/public-sans/index.css';
 
+/* Arial made as wide as Public Sans (876 px against 844 px for the same line), so lines wrap
+   in the same places before the font has loaded and nothing below them moves */
+@font-face {
+  font-family: 'Public Sans Fallback';
+  src: local('Arial');
+  size-adjust: 103.8%;
+}
+
 /* The law speaks in serif, the interface in sans. Yellow is the highlighter pen,
    used only where a source is marked. */
 :root {
@@ -14,7 +22,7 @@
   --error: #b42318;
 
   --serif: 'Newsreader Variable', Georgia, serif;
-  --sans: 'Public Sans Variable', system-ui, sans-serif;
+  --sans: 'Public Sans Variable', 'Public Sans Fallback', system-ui, sans-serif;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
